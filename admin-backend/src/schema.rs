@@ -1,8 +1,9 @@
 use rusqlite::Connection;
+use serde::Serialize;
 
 use crate::error::AppError;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct ColumnMeta {
     pub name: String,
     pub decl_type: String,
@@ -10,7 +11,7 @@ pub struct ColumnMeta {
     pub primary_key: bool,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct TableMeta {
     pub name: String,
     pub columns: Vec<ColumnMeta>,

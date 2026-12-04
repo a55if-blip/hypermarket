@@ -1,0 +1,54 @@
+/* organism-guide skeleton styles. Accessibility (WCAG contrast, keyboard,
+   reduced motion, focus, RTL) is preserved; golden-ratio purity yields to
+   readability. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+main {
+  padding: 1rem;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  inset-inline-start: 0.5rem;
+  padding: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

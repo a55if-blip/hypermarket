@@ -1,0 +1,9 @@
+[package]
+name = "organism-wasm"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Thin wasm-bindgen shell over organism-core; no unsafe."
+
+[lib]
+crate-type = ["cdylib", "rlib"]

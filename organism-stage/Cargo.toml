@@ -1,0 +1,6 @@
+[package]
+name = "organism-stage"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Isolated Ruffle/Rash stage adapter; pinned later; no unsafe; no external network by default."

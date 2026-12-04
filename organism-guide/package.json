@@ -1,0 +1,10 @@
+{
+  "name": "organism-guide",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Rust + WASM living-organism design guide (scaffold). No external round trips; no silent profiling.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

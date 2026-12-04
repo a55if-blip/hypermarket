@@ -1,0 +1,6 @@
+[package]
+name = "organism-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Pure Rust living-organism state and math; no unsafe; no host I/O."

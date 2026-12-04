@@ -4,18 +4,107 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Living Organism — Rust + WASM design guide</title>
+    <title>Living Organism — Rust + WASM Maldives Spatial Guide</title>
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <noscript><p>JavaScript and WebAssembly are optional enhancements. Static content and controls remain available; no external telemetry.</p></noscript>
     <main id="main">
-      <h1>Living Organism</h1>
+      <h1>Living Organism &amp; Partner Spatial Guide</h1>
       <p>
-        A Rust + WebAssembly design guide scaffold. No Flash Player; no real
-        consciousness; no external round trips. Interactive specimens and
-        accessible text readouts are added by later tasks.
+        Rust + WebAssembly golden-ratio layout, homeostatic auto-healing, and
+        live Maldives atoll + partner property SVG layer. No Flash Player; no
+        invented prices; no external round trips.
       </p>
+
+      <section id="organism-guide-root" class="organism-stage" aria-label="Organism Stage">
+        <div id="phi-primary-pane" class="organism-pane-primary">
+          <div id="ruffle-stage-host" class="spatial-host" aria-label="Interactive Spatial Stage">
+            <svg id="atolls-spatial-svg" class="atolls-svg"></svg>
+            <svg id="rash-diegetic-svg" class="rash-overlay" aria-hidden="true"></svg>
+          </div>
+          <p id="atolls-attribution" class="attribution-note"></p>
+        </div>
+
+        <aside id="phi-secondary-pane" class="organism-pane-secondary" aria-label="Partner Dashboard and Controls">
+          <section id="partner-dashboard-panel" aria-label="Partner Dashboard">
+            <h2>Partner Dashboard (Rust/WASM)</h2>
+            <dl class="dashboard-metrics">
+              <dt>LOD Level</dt>
+              <dd id="dash-lod-level">Level 1: Macro Atoll Envelope</dd>
+              <dt>Selected Atoll</dt>
+              <dd id="dash-selected-atoll">ALL</dd>
+              <dt>Properties / Islands</dt>
+              <dd id="dash-properties-count">0 / 0</dd>
+              <dt>Offers</dt>
+              <dd id="dash-offers-count">0 listed / 0 unlisted</dd>
+              <dt>Mean Listed Rate</dt>
+              <dd id="dash-mean-mvr">Not stated</dd>
+            </dl>
+            <button id="btn-clear-atoll" class="organism-control" type="button">
+              Show All Atolls
+            </button>
+          </section>
+
+          <h2>Telemetry &amp; Controls</h2>
+          <p id="organism-live-readout" aria-live="polite">
+            Waiting for WASM initialization.
+          </p>
+
+          <div class="organism-controls">
+            <button id="btn-pause-adaptation" class="organism-control" type="button" aria-pressed="false">
+              Pause Adaptation
+            </button>
+            <button id="btn-reduced-motion" class="organism-control" type="button" aria-pressed="false">
+              Reduced Motion
+            </button>
+            <button id="btn-high-contrast" class="organism-control" type="button" aria-pressed="false">
+              High Contrast
+            </button>
+            <button id="btn-reset-organism" class="organism-control" type="button">
+              Reset Organism
+            </button>
+            <button id="btn-clear-profile" class="organism-control" type="button">
+              Clear Profile
+            </button>
+          </div>
+
+          <h2>Layout States</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Ratio</th>
+                <th>Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SpecimenStage</td>
+                <td>61.8 : 38.2</td>
+                <td>Balanced golden-ratio specimen presentation.</td>
+              </tr>
+              <tr>
+                <td>DeepStudy</td>
+                <td>71.8 : 28.2</td>
+                <td>Expanded primary reading pane during calm dwell.</td>
+              </tr>
+              <tr>
+                <td>KineticExplorer</td>
+                <td>55.0 : 45.0</td>
+                <td>Nimble split during rapid pointer or scroll motion.</td>
+              </tr>
+              <tr>
+                <td>WayfinderRecovery</td>
+                <td>61.8 : 38.2</td>
+                <td>Exact inverse-phi recovery on bounds snap or frame overrun.</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </section>
     </main>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -5,14 +5,23 @@ import { assessLivingGuide } from "./verification.ts";
 
 test("test_baseline_requires_still_offline_and_no_claims", () => {
   const specText = readFileSync(
-    "specs/002-rust-flash-organism-guide/spec.md",
+    new URL(
+      "../../specs/002-rust-flash-organism-guide/spec.md",
+      import.meta.url,
+    ),
     "utf8",
   );
   const checklistText = readFileSync(
-    "specs/002-rust-flash-organism-guide/checklists/requirements.md",
+    new URL(
+      "../../specs/002-rust-flash-organism-guide/checklists/requirements.md",
+      import.meta.url,
+    ),
     "utf8",
   );
-  const implementationText = readFileSync("organism-guide/src/main.ts", "utf8");
+  const implementationText = readFileSync(
+    new URL("./main.ts", import.meta.url),
+    "utf8",
+  );
 
   const report = assessLivingGuide(
     specText + "\n" + checklistText,

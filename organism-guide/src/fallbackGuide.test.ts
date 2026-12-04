@@ -33,7 +33,7 @@ test("test_no_js_no_wasm_still_content", () => {
   assert.equal(root.attrs.get("aria-hidden"), undefined);
   assert.equal(root.attrs.get("data-still-mode"), "true");
 
-  const html = readFileSync("organism-guide/index.html", "utf8");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(html.includes("<noscript>"));
   assert.ok(!html.includes("noscript hidden"));
 });

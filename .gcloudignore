@@ -1,0 +1,44 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local dev artifacts (not needed in container)
+aggregator/aggregator.db-wal
+aggregator/aggregator.db-shm
+zero-wazan-kernel/__pycache__/
+zero-wazan-kernel/out/
+target/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ECC / harness
+.gstack/
+.impeccable/
+.openidea/
+.specify/
+.superpowers/
+
+# Docs / research not needed at runtime
+docs/
+research/
+specs/

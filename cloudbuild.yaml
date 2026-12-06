@@ -1,0 +1,44 @@
+# Cloud Build config: builds the Zero Wazan broker image and deploys to Cloud Run.
+# Usage: gcloud builds submit --config cloudbuild.yaml
+# Required substitutions: _PROJECT_ID, _SERVICE_NAME, _REGION
+
+substitutions:
+  _PROJECT_ID: PROJECT_ID_PLACEHOLDER
+  _SERVICE_NAME: zero-wazan-broker
+  _REGION: us-central1
+
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-t', 'gcr.io/$_PROJECT_ID/$_SERVICE_NAME:$COMMIT_SHA',
+      '-t', 'gcr.io/$_PROJECT_ID/$_SERVICE_NAME:latest',
+      '.'
+    ]
+    id: 'Build image'
+
+  # Push the image to Artifact Registry / GCR
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$_PROJECT_ID/$_SERVICE_NAME:latest']
+    id: 'Push image'
+    waitFor: ['Build image']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google-cloud-sdk'
+    args: [
+      'run', 'deploy', '$_SERVICE_NAME',
+      '--image', 'gcr.io/$_PROJECT_ID/$_SERVICE_NAME:latest',
+      '--region', '$_REGION',
+      '--platform', 'managed',
+      '--allow-unauthenticated',
+      '--port', '8080',
+      '--memory', '256Mi',
+      '--cpu', '1',
+      '--max-instances', '10',
+    ]
+    id: 'Deploy to Cloud Run'
+    waitFor: ['Push image']
+
+options:
+  substitution_option: 'ALLOW_LOOSE'

@@ -12,6 +12,7 @@ pub mod audit;
 pub mod auth;
 pub mod config;
 pub mod error;
+pub mod escrow_store;
 pub mod events;
 pub mod ledger;
 pub mod ledger_store;
@@ -41,6 +42,7 @@ pub fn build_router(state: AppState) -> Router {
         let _ = events::ensure_events_table(&conn);
         let _ = registry::ensure_logistics_registry_tables(&conn);
         let _ = ledger_store::ensure_ledger_tables(&conn);
+        let _ = escrow_store::ensure_escrow_tables(&conn);
     }
     Router::new()
         .route("/health", get(read::health))
@@ -78,6 +80,18 @@ pub fn build_router(state: AppState) -> Router {
         .route(
             "/api/ledger/journals/{journal_id}/reversal",
             post(post_ledger_reversal_handler),
+        )
+        .route(
+            "/api/escrow/obligations",
+            post(create_escrow_obligation_handler),
+        )
+        .route(
+            "/api/escrow/obligations/{obligation_id}",
+            get(get_escrow_obligation_handler),
+        )
+        .route(
+            "/api/escrow/obligations/{obligation_id}/transition",
+            post(advance_escrow_obligation_handler),
         )
         .with_state(state)
 }
@@ -233,6 +247,42 @@ pub async fn get_ledger_journal_handler(
     let conn = state.registry.connect(store::Store::Tracking)?;
     auth::authorize(&headers, &conn)?;
     Ok(Json(ledger_store::get_journal(&conn, &journal_id)?))
+}
+
+pub async fn create_escrow_obligation_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<escrow_store::NewObligationRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    auth::authorize(&headers, &conn)?;
+    Ok(Json(escrow_store::create_obligation(&conn, &req)?))
+}
+
+pub async fn get_escrow_obligation_handler(
+    State(state): State<AppState>,
+    Path((obligation_id,)): Path<(String,)>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    auth::authorize(&headers, &conn)?;
+    Ok(Json(escrow_store::get_obligation(&conn, &obligation_id)?))
+}
+
+pub async fn advance_escrow_obligation_handler(
+    State(state): State<AppState>,
+    Path((obligation_id,)): Path<(String,)>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<escrow_store::TransitionRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    Ok(Json(escrow_store::advance(
+        &conn,
+        &obligation_id,
+        &req.status,
+        &identity.id,
+    )?))
 }
 
 pub async fn run(config: config::Config) -> Result<(), error::AppError> {

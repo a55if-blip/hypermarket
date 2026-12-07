@@ -19,6 +19,7 @@ pub mod ledger;
 pub mod ledger_store;
 pub mod mutate;
 pub mod read;
+pub mod recon_store;
 pub mod registry;
 pub mod schema;
 pub mod store;
@@ -44,6 +45,7 @@ pub fn build_router(state: AppState) -> Router {
         let _ = registry::ensure_logistics_registry_tables(&conn);
         let _ = ledger_store::ensure_ledger_tables(&conn);
         let _ = escrow_store::ensure_escrow_tables(&conn);
+        let _ = recon_store::ensure_recon_tables(&conn);
     }
     Router::new()
         .route("/health", get(read::health))
@@ -93,6 +95,11 @@ pub fn build_router(state: AppState) -> Router {
         .route(
             "/api/escrow/obligations/{obligation_id}/transition",
             post(advance_escrow_obligation_handler),
+        )
+        .route("/api/psp/statements", post(import_psp_statement_handler))
+        .route(
+            "/api/psp/statements/reconcile",
+            post(reconcile_psp_statements_handler),
         )
         .with_state(state)
 }
@@ -284,6 +291,49 @@ pub async fn advance_escrow_obligation_handler(
         &req.status,
         &identity.id,
     )?))
+}
+
+pub async fn import_psp_statement_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<recon_store::NewStatementRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    auth::authorize(&headers, &conn)?;
+    Ok(Json(recon_store::import_statement(&conn, &req)?))
+}
+
+pub async fn reconcile_psp_statements_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<recon_store::ReconcileRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    auth::authorize(&headers, &conn)?;
+    let day = recon_store::reconcile_day(&conn, &req.statement_date, req.identified_surplus_minor)?;
+    if req.provider.is_some() || req.currency.is_some() {
+        let filtered = day["results"]
+            .as_array()
+            .map(|items| {
+                items
+                    .iter()
+                    .filter(|item| {
+                        req.provider.as_deref().map(|p| item["provider"] == p).unwrap_or(true)
+                            && req.currency.as_deref()
+                                .map(|c| item["reconciliation"]["detail"]["currency"] == c)
+                                .unwrap_or(true)
+                    })
+                    .cloned()
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default();
+        return Ok(Json(serde_json::json!({
+            "statement_date": req.statement_date,
+            "count": filtered.len(),
+            "results": filtered,
+        })));
+    }
+    Ok(Json(day))
 }
 
 pub async fn run(config: config::Config) -> Result<(), error::AppError> {

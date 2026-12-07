@@ -199,3 +199,55 @@ fn to_sqlite_i64_roundtrips_in_range_and_rejects_out_of_range() {
         Err(LedgerError::Overflow)
     );
 }
+
+#[test]
+fn split_commission_conserves_the_gross_exactly() {
+    for gross in [1i128, 99, 100, 550, 100_000, 12_345_678] {
+        for bps in [0u32, 1, 500, 2_500, 9_999, 10_000] {
+            let split = ledger::split_commission(gross, bps).expect("valid split");
+            assert_eq!(split.fee + split.net, gross, "gross={gross} bps={bps}");
+            assert!(split.fee >= 0 && split.net >= 0);
+        }
+    }
+}
+
+#[test]
+fn split_commission_uses_a4_ties_to_even() {
+    // 5% of 10 = 0.5 -> ties to even -> 0; 5% of 30 = 1.5 -> 2.
+    assert_eq!(ledger::split_commission(10, 500), Ok(ledger::CommissionSplit { fee: 0, net: 10 }));
+    assert_eq!(ledger::split_commission(30, 500), Ok(ledger::CommissionSplit { fee: 2, net: 28 }));
+    // 5% of 100_000 = 5000 exactly.
+    assert_eq!(
+        ledger::split_commission(100_000, 500),
+        Ok(ledger::CommissionSplit { fee: 5_000, net: 95_000 })
+    );
+}
+
+#[test]
+fn split_commission_rejects_invalid_inputs() {
+    assert_eq!(
+        ledger::split_commission(0, 500),
+        Err(LedgerError::NonPositiveAmount)
+    );
+    assert_eq!(
+        ledger::split_commission(-1, 500),
+        Err(LedgerError::NonPositiveAmount)
+    );
+    assert_eq!(
+        ledger::split_commission(100, 10_001),
+        Err(LedgerError::InvalidBasisPoints { bps: 10_001 })
+    );
+    // i128::MAX * 500 overflows before rounding: loud, never wrapped.
+    assert_eq!(
+        ledger::split_commission(i128::MAX, 500),
+        Err(LedgerError::Overflow)
+    );
+}
+
+#[test]
+fn split_commission_at_full_rate_leaves_nothing_to_the_seller() {
+    assert_eq!(
+        ledger::split_commission(777, 10_000),
+        Ok(ledger::CommissionSplit { fee: 777, net: 0 })
+    );
+}

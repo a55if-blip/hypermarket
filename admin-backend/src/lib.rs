@@ -85,6 +85,10 @@ pub fn build_router(state: AppState) -> Router {
             post(post_ledger_reversal_handler),
         )
         .route(
+            "/api/ledger/commission-splits",
+            post(post_commission_split_handler),
+        )
+        .route(
             "/api/escrow/obligations",
             post(create_escrow_obligation_handler),
         )
@@ -257,6 +261,20 @@ pub async fn get_ledger_journal_handler(
     Ok(Json(ledger_store::get_journal(&conn, &journal_id)?))
 }
 
+pub async fn post_commission_split_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<ledger_store::NewCommissionSplitRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    Ok(Json(ledger_store::append_commission_split(
+        &conn,
+        &req,
+        &identity.id,
+    )?))
+}
+
 pub async fn create_escrow_obligation_handler(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -310,6 +328,8 @@ pub async fn reconcile_psp_statements_handler(
 ) -> Result<Json<Value>, error::AppError> {
     let conn = state.registry.connect(store::Store::Tracking)?;
     auth::authorize(&headers, &conn)?;
+    // One date: reconcile every imported statement (the daily FR-008 pass);
+    // an optional provider narrows it to a single institution.
     let day = recon_store::reconcile_day(&conn, &req.statement_date, req.identified_surplus_minor)?;
     if req.provider.is_some() || req.currency.is_some() {
         let filtered = day["results"]
@@ -318,8 +338,13 @@ pub async fn reconcile_psp_statements_handler(
                 items
                     .iter()
                     .filter(|item| {
-                        req.provider.as_deref().map(|p| item["provider"] == p).unwrap_or(true)
-                            && req.currency.as_deref()
+                        req.provider
+                            .as_deref()
+                            .map(|p| item["provider"] == p)
+                            .unwrap_or(true)
+                            && req
+                                .currency
+                                .as_deref()
                                 .map(|c| item["reconciliation"]["detail"]["currency"] == c)
                                 .unwrap_or(true)
                     })

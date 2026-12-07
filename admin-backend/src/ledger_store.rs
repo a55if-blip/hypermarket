@@ -114,6 +114,11 @@ pub fn ensure_ledger_tables(conn: &Connection) -> Result<(), AppError> {
         );
         CREATE INDEX IF NOT EXISTS idx_ledger_entries_journal ON ledger_entries(journal_id);
         CREATE INDEX IF NOT EXISTS idx_ledger_entries_account ON ledger_entries(account_id);
+        CREATE TABLE IF NOT EXISTS ledger_settings (
+            key   TEXT PRIMARY KEY,
+            value INTEGER NOT NULL
+        );
+        INSERT OR IGNORE INTO ledger_settings (key, value) VALUES ('commission_bps', 500);
 
         -- A6: one journal may never mix client_liability with operating money,
         -- nor span the mal_dev and wazan legal entities. Enforced here so raw
@@ -160,6 +165,26 @@ pub fn ensure_ledger_tables(conn: &Connection) -> Result<(), AppError> {
     )
     .map_err(|err| AppError::Db(err.to_string()))?;
     Ok(())
+}
+
+/// Read the configured commission rate (basis points). Defaults are seeded by
+/// `ensure_ledger_tables`; a missing row is an explicit configuration error.
+pub fn get_commission_bps(conn: &Connection) -> Result<u32, AppError> {
+    let bps: i64 = conn
+        .query_row(
+            "SELECT value FROM ledger_settings WHERE key = 'commission_bps'",
+            [],
+            |row| row.get(0),
+        )
+        .map_err(|err| match err {
+            rusqlite::Error::QueryReturnedNoRows => {
+                AppError::Internal("ledger_settings missing commission_bps".to_string())
+            }
+            other => AppError::Db(other.to_string()),
+        })?;
+    u32::try_from(bps).map_err(|_| {
+        AppError::Internal(format!("commission_bps out of range: {bps}"))
+    })
 }
 
 /// Register one ledger account inside a single audited transaction.
@@ -292,7 +317,9 @@ struct JournalEventContext<'a> {
     causation_id: Option<&'a str>,
 }
 
-fn post_journal(
+/// Post a validated journal's rows inside an already-open transaction.
+/// Caller owns the transaction boundary (used to compose multi-journal atomics).
+fn post_journal_in_tx(
     conn: &Connection,
     journal_id: &str,
     accounts: &HashMap<String, AccountSnapshot>,
@@ -303,65 +330,77 @@ fn post_journal(
 ) -> Result<Value, AppError> {
     let debits = ledger::to_sqlite_i64(totals.debits).map_err(ledger_error)?;
     let credits = ledger::to_sqlite_i64(totals.credits).map_err(ledger_error)?;
-    in_immediate_transaction(conn, || {
-        for (index, (account_id, direction, amount, reversal_of)) in rows.iter().enumerate() {
-            let account = accounts
-                .get(account_id)
-                .ok_or_else(|| AppError::BadRequest("unknown account".to_string()))?;
-            let amount_i64 = ledger::to_sqlite_i64(*amount).map_err(ledger_error)?;
-            conn.execute(
-                "INSERT INTO ledger_entries
-                   (id, journal_id, account_id, direction, amount_minor, currency, reversal_of, created_at)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
-                rusqlite::params![
-                    format!("{journal_id}:{index}"),
-                    journal_id,
-                    account_id,
-                    direction.as_str(),
-                    amount_i64,
-                    account.currency,
-                    reversal_of,
-                    now_epoch_str(),
-                ],
-            )
-            .map_err(|err| AppError::Db(err.to_string()))?;
-        }
-        audit::record(
-            conn,
-            actor_id,
-            event_context.action,
-            &format!("journal:{journal_id}"),
-            "success",
-        )?;
-        let event_type = if event_context.action == "append_reversal" {
-            "ledger.journal_reversed"
-        } else {
-            "ledger.journal_posted"
-        };
-        let event_id = format!("{event_type}_{journal_id}");
-        events::emit_in_tx(
-            conn,
-            &event_id,
-            "maldiv.ledger",
-            event_type,
-            &json!({
-                "journal_id": journal_id,
-                "entries": rows.len(),
-                "debits_minor": debits,
-                "credits_minor": credits,
-                "reversal_of": event_context.causation_id,
-                "actor_id": actor_id,
-            }),
-            Some(journal_id),
-            event_context.causation_id,
-        )?;
-        Ok(json!({
-            "ok": true,
+    for (index, (account_id, direction, amount, reversal_of)) in rows.iter().enumerate() {
+        let account = accounts
+            .get(account_id)
+            .ok_or_else(|| AppError::BadRequest("unknown account".to_string()))?;
+        let amount_i64 = ledger::to_sqlite_i64(*amount).map_err(ledger_error)?;
+        conn.execute(
+            "INSERT INTO ledger_entries
+               (id, journal_id, account_id, direction, amount_minor, currency, reversal_of, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+            rusqlite::params![
+                format!("{journal_id}:{index}"),
+                journal_id,
+                account_id,
+                direction.as_str(),
+                amount_i64,
+                account.currency,
+                reversal_of,
+                now_epoch_str(),
+            ],
+        )
+        .map_err(|err| AppError::Db(err.to_string()))?;
+    }
+    audit::record(
+        conn,
+        actor_id,
+        event_context.action,
+        &format!("journal:{journal_id}"),
+        "success",
+    )?;
+    let event_type = if event_context.action == "append_reversal" {
+        "ledger.journal_reversed"
+    } else {
+        "ledger.journal_posted"
+    };
+    let event_id = format!("{event_type}_{journal_id}");
+    events::emit_in_tx(
+        conn,
+        &event_id,
+        "maldiv.ledger",
+        event_type,
+        &json!({
             "journal_id": journal_id,
             "entries": rows.len(),
             "debits_minor": debits,
             "credits_minor": credits,
-        }))
+            "reversal_of": event_context.causation_id,
+            "actor_id": actor_id,
+        }),
+        Some(journal_id),
+        event_context.causation_id,
+    )?;
+    Ok(json!({
+        "ok": true,
+        "journal_id": journal_id,
+        "entries": rows.len(),
+        "debits_minor": debits,
+        "credits_minor": credits,
+    }))
+}
+
+fn post_journal(
+    conn: &Connection,
+    journal_id: &str,
+    accounts: &HashMap<String, AccountSnapshot>,
+    rows: &[JournalRow],
+    totals: ledger::JournalTotals,
+    actor_id: &str,
+    event_context: JournalEventContext<'_>,
+) -> Result<Value, AppError> {
+    in_immediate_transaction(conn, || {
+        post_journal_in_tx(conn, journal_id, accounts, rows, totals, actor_id, event_context)
     })
 }
 
@@ -480,6 +519,209 @@ pub fn append_reversal(
             causation_id: Some(journal_id),
         },
     )
+}
+
+/// HTTP body for POST /api/ledger/commission-splits.
+#[derive(Debug, Clone, Deserialize)]
+pub struct NewCommissionSplitRequest {
+    pub gross_minor: MinorUnits,
+    pub escrow_account_id: String,
+    pub seller_account_id: String,
+    pub clearing_account_id: String,
+    pub revenue_account_id: String,
+}
+
+fn account_kind(conn: &Connection, account_id: &str) -> Result<String, AppError> {
+    conn.query_row(
+        "SELECT kind FROM ledger_accounts WHERE id = ?1",
+        [account_id],
+        |row| row.get(0),
+    )
+    .map_err(|err| match err {
+        rusqlite::Error::QueryReturnedNoRows => {
+            AppError::BadRequest(format!("unknown account {account_id}"))
+        }
+        other => AppError::Db(other.to_string()),
+    })
+}
+
+fn require_role(
+    accounts: &HashMap<String, AccountSnapshot>,
+    account_id: &str,
+    expected_class: AccountClass,
+    label: &str,
+) -> Result<(), AppError> {
+    let Some(account) = accounts.get(account_id) else {
+        return Err(AppError::BadRequest(format!("unknown account {account_id}")));
+    };
+    if account.class != expected_class {
+        return Err(AppError::BadRequest(format!(
+            "{label} account {account_id} must have class {}, got {}",
+            expected_class.as_str(),
+            account.class.as_str()
+        )));
+    }
+    Ok(())
+}
+
+/// Post the two-journal commission split atomically (client side + operating side)
+/// bridged by a clearing account. The commission rate is read from ledger_settings
+/// inside the transaction so it can change without redeploy.
+pub fn append_commission_split(
+    conn: &Connection,
+    req: &NewCommissionSplitRequest,
+    actor_id: &str,
+) -> Result<Value, AppError> {
+    let gross = req.gross_minor;
+    let escrow = req.escrow_account_id.trim();
+    let seller = req.seller_account_id.trim();
+    let clearing = req.clearing_account_id.trim();
+    let revenue = req.revenue_account_id.trim();
+    if escrow.is_empty() || seller.is_empty() || clearing.is_empty() || revenue.is_empty() {
+        return Err(AppError::BadRequest(
+            "escrow_account_id, seller_account_id, clearing_account_id, and revenue_account_id are required".to_string(),
+        ));
+    }
+
+    in_immediate_transaction(conn, || {
+        let bps = get_commission_bps(conn)?;
+        let split = ledger::split_commission(gross, bps).map_err(ledger_error)?;
+        let fee = split.fee;
+        let net = split.net;
+
+        // Build J1 (client side): DR escrow gross, CR seller net, CR clearing fee.
+        let mut j1_legs: Vec<JournalLeg> = Vec::new();
+        j1_legs.push(JournalLeg {
+            account_id: escrow.to_string(),
+            direction: LegDirection::Debit,
+            amount_minor: gross,
+        });
+        if net > 0 {
+            j1_legs.push(JournalLeg {
+                account_id: seller.to_string(),
+                direction: LegDirection::Credit,
+                amount_minor: net,
+            });
+        }
+        if fee > 0 {
+            j1_legs.push(JournalLeg {
+                account_id: clearing.to_string(),
+                direction: LegDirection::Credit,
+                amount_minor: fee,
+            });
+        }
+
+        // Build J2 (operating side): DR clearing fee, CR revenue fee.
+        let mut j2_legs: Vec<JournalLeg> = Vec::new();
+        if fee > 0 {
+            j2_legs.push(JournalLeg {
+                account_id: clearing.to_string(),
+                direction: LegDirection::Debit,
+                amount_minor: fee,
+            });
+            j2_legs.push(JournalLeg {
+                account_id: revenue.to_string(),
+                direction: LegDirection::Credit,
+                amount_minor: fee,
+            });
+        }
+
+        // Build posting legs union for journal validation/posting.
+        let mut all_legs = j1_legs.clone();
+        all_legs.extend(j2_legs.clone());
+
+        // Always validate all four role accounts up front, even when a zero-amount
+        // edge case means one of them is not posted in this split.
+        let role_lookup: Vec<JournalLeg> = [escrow, seller, clearing, revenue]
+            .into_iter()
+            .map(|id| JournalLeg {
+                account_id: id.to_string(),
+                direction: LegDirection::Debit,
+                amount_minor: 1,
+            })
+            .collect();
+        let role_accounts = load_accounts(conn, &role_lookup)?;
+        for id in [escrow, seller, clearing, revenue] {
+            if !role_accounts.contains_key(id) {
+                return Err(AppError::BadRequest(format!("unknown account {id}")));
+            }
+        }
+        require_role(&role_accounts, escrow, AccountClass::ClientLiability, "escrow")?;
+        require_role(&role_accounts, seller, AccountClass::ClientLiability, "seller")?;
+        require_role(&role_accounts, clearing, AccountClass::Clearing, "clearing")?;
+        require_role(&role_accounts, revenue, AccountClass::Operating, "revenue")?;
+        let rev_kind = account_kind(conn, revenue)?;
+        if rev_kind != "revenue" {
+            return Err(AppError::BadRequest(format!(
+                "revenue account {revenue} must have kind revenue, got {rev_kind}"
+            )));
+        }
+
+        let accounts = load_accounts(conn, &all_legs)?;
+        for leg in &all_legs {
+            if !accounts.contains_key(&leg.account_id) {
+                return Err(AppError::BadRequest(format!("unknown account {}", leg.account_id)));
+            }
+        }
+
+        // Pure validation before any write.
+        let j1_totals = validate_journal(&j1_legs, &accounts).map_err(ledger_error)?;
+        let j2_totals = if !j2_legs.is_empty() {
+            Some(validate_journal(&j2_legs, &accounts).map_err(ledger_error)?)
+        } else {
+            None
+        };
+
+        let nanos = epoch_nanos();
+        let client_journal_id = format!("jrn_{nanos}");
+        let j1_rows: Vec<JournalRow> = j1_legs
+            .iter()
+            .map(|leg| (leg.account_id.clone(), leg.direction, leg.amount_minor, None))
+            .collect();
+        post_journal_in_tx(
+            conn,
+            &client_journal_id,
+            &accounts,
+            &j1_rows,
+            j1_totals,
+            actor_id,
+            JournalEventContext {
+                action: "append_journal",
+                causation_id: None,
+            },
+        )?;
+
+        let mut operating_journal_id: Option<String> = None;
+        if let Some(j2_totals) = j2_totals {
+            let op_id = format!("jrnc_{nanos}");
+            let j2_rows: Vec<JournalRow> = j2_legs
+                .iter()
+                .map(|leg| (leg.account_id.clone(), leg.direction, leg.amount_minor, None))
+                .collect();
+            post_journal_in_tx(
+                conn,
+                &op_id,
+                &accounts,
+                &j2_rows,
+                j2_totals,
+                actor_id,
+                JournalEventContext {
+                    action: "append_journal",
+                    causation_id: Some(client_journal_id.as_str()),
+                },
+            )?;
+            operating_journal_id = Some(op_id);
+        }
+
+        Ok(json!({
+            "ok": true,
+            "gross_minor": gross,
+            "fee_minor": fee,
+            "net_minor": net,
+            "client_journal_id": client_journal_id,
+            "operating_journal_id": operating_journal_id,
+        }))
+    })
 }
 
 /// All accounts with signed balance (debits − credits) in minor units.

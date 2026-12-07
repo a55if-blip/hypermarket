@@ -32,6 +32,8 @@ pub enum LedgerError {
     CurrencyConflict,
     /// A leg references an account that does not exist.
     UnknownAccount,
+    /// A commission rate outside 0..=10000 basis points was requested.
+    InvalidBasisPoints { bps: u32 },
 }
 
 impl std::fmt::Display for LedgerError {
@@ -51,6 +53,9 @@ impl std::fmt::Display for LedgerError {
             }
             LedgerError::CurrencyConflict => write!(f, "journal spans multiple currencies"),
             LedgerError::UnknownAccount => write!(f, "journal references an unknown account"),
+            LedgerError::InvalidBasisPoints { bps } => {
+                write!(f, "commission rate {bps} bps is outside 0..=10000")
+            }
         }
     }
 }
@@ -109,6 +114,37 @@ pub fn round_half_even_ratio(num: i128, den: i128) -> Result<i128, LedgerError> 
         q
     };
     rounded.checked_mul(sign).ok_or(LedgerError::Overflow)
+}
+
+/// Platform commission and the seller's remainder of a gross amount.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CommissionSplit {
+    /// Platform fee in minor units.
+    pub fee: MinorUnits,
+    /// Seller remainder in minor units; `fee + net == gross` exactly.
+    pub net: MinorUnits,
+}
+
+/// Highest valid commission rate (100%).
+pub const MAX_COMMISSION_BPS: u32 = 10_000;
+
+/// Split `gross` minor units into a platform fee at `bps` basis points and the
+/// seller remainder, using the A4 rounding rule (ties to even) so the split is
+/// deterministic and a reversal mirrors it exactly. `fee + net == gross` always.
+pub fn split_commission(gross: MinorUnits, bps: u32) -> Result<CommissionSplit, LedgerError> {
+    if gross <= 0 {
+        return Err(LedgerError::NonPositiveAmount);
+    }
+    if bps > MAX_COMMISSION_BPS {
+        return Err(LedgerError::InvalidBasisPoints { bps });
+    }
+    let scaled = gross
+        .checked_mul(i128::from(bps))
+        .ok_or(LedgerError::Overflow)?;
+    let fee = round_half_even_ratio(scaled, i128::from(MAX_COMMISSION_BPS))?
+        .clamp(0, gross);
+    let net = gross.checked_sub(fee).ok_or(LedgerError::Overflow)?;
+    Ok(CommissionSplit { fee, net })
 }
 
 /// Checked narrowing of a minor-unit amount to SQLite's 64-bit INTEGER storage.

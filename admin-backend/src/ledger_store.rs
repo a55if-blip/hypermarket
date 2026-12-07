@@ -481,3 +481,126 @@ pub fn append_reversal(
         },
     )
 }
+
+/// All accounts with signed balance (debits − credits) in minor units.
+pub fn list_balances(conn: &Connection) -> Result<Value, AppError> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT a.id, a.legal_entity, a.kind, a.class, a.currency,
+                    COALESCE(SUM(CASE WHEN e.direction = 'debit'
+                                      THEN e.amount_minor ELSE -e.amount_minor END), 0) AS balance,
+                    COUNT(e.id) AS entries
+               FROM ledger_accounts a
+               LEFT JOIN ledger_entries e ON e.account_id = a.id
+              GROUP BY a.id
+              ORDER BY a.id",
+        )
+        .map_err(|err| AppError::Db(err.to_string()))?;
+    let rows = stmt
+        .query_map([], |row| {
+            Ok(json!({
+                "id": row.get::<_, String>(0)?,
+                "legal_entity": row.get::<_, String>(1)?,
+                "kind": row.get::<_, String>(2)?,
+                "class": row.get::<_, String>(3)?,
+                "currency": row.get::<_, String>(4)?,
+                "balance_minor": row.get::<_, i64>(5)?,
+                "entries": row.get::<_, i64>(6)?,
+            }))
+        })
+        .map_err(|err| AppError::Db(err.to_string()))?
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|err| AppError::Db(err.to_string()))?;
+    Ok(json!({ "accounts": rows, "count": rows.len() }))
+}
+
+/// One account with its signed balance, or 404.
+pub fn get_account_balance(conn: &Connection, account_id: &str) -> Result<Value, AppError> {
+    let row = conn
+        .query_row(
+            "SELECT a.legal_entity, a.kind, a.class, a.currency, a.created_at,
+                    COALESCE(SUM(CASE WHEN e.direction = 'debit'
+                                      THEN e.amount_minor ELSE -e.amount_minor END), 0),
+                    COUNT(e.id)
+               FROM ledger_accounts a
+               LEFT JOIN ledger_entries e ON e.account_id = a.id
+              WHERE a.id = ?1
+              GROUP BY a.id",
+            [account_id],
+            |row| {
+                Ok(json!({
+                    "id": account_id,
+                    "legal_entity": row.get::<_, String>(0)?,
+                    "kind": row.get::<_, String>(1)?,
+                    "class": row.get::<_, String>(2)?,
+                    "currency": row.get::<_, String>(3)?,
+                    "created_at": row.get::<_, String>(4)?,
+                    "balance_minor": row.get::<_, i64>(5)?,
+                    "entries": row.get::<_, i64>(6)?,
+                }))
+            },
+        )
+        .map_err(|err| match err {
+            rusqlite::Error::QueryReturnedNoRows => {
+                AppError::NotFound(format!("account {account_id} not found"))
+            }
+            other => AppError::Db(other.to_string()),
+        })?;
+    Ok(json!({ "account": row }))
+}
+
+/// One journal with its legs, totals and reversal state, or 404.
+pub fn get_journal(conn: &Connection, journal_id: &str) -> Result<Value, AppError> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT id, account_id, direction, amount_minor, currency, reversal_of, created_at
+               FROM ledger_entries WHERE journal_id = ?1 ORDER BY id",
+        )
+        .map_err(|err| AppError::Db(err.to_string()))?;
+    let entries = stmt
+        .query_map([journal_id], |row| {
+            Ok(json!({
+                "id": row.get::<_, String>(0)?,
+                "account_id": row.get::<_, String>(1)?,
+                "direction": row.get::<_, String>(2)?,
+                "amount_minor": row.get::<_, i64>(3)?,
+                "currency": row.get::<_, String>(4)?,
+                "reversal_of": row.get::<_, Option<String>>(5)?,
+                "created_at": row.get::<_, String>(6)?,
+            }))
+        })
+        .map_err(|err| AppError::Db(err.to_string()))?
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|err| AppError::Db(err.to_string()))?;
+    if entries.is_empty() {
+        return Err(AppError::NotFound(format!(
+            "journal {journal_id} not found"
+        )));
+    }
+    let (debits, credits): (i64, i64) = entries
+        .iter()
+        .filter(|e| e["reversal_of"].is_null())
+        .fold((0, 0), |(d, c), e| {
+            let amt = e["amount_minor"].as_i64().unwrap_or(0);
+            if e["direction"] == "debit" {
+                (d + amt, c)
+            } else {
+                (d, c + amt)
+            }
+        });
+    let reversed: bool = conn
+        .query_row(
+            "SELECT COUNT(*) > 0 FROM ledger_entries
+              WHERE reversal_of IN (SELECT id FROM ledger_entries WHERE journal_id = ?1)",
+            [journal_id],
+            |row| row.get(0),
+        )
+        .map_err(|err| AppError::Db(err.to_string()))?;
+    Ok(json!({
+        "journal_id": journal_id,
+        "entries": entries,
+        "debits_minor": debits,
+        "credits_minor": credits,
+        "reversed": reversed,
+    }))
+}

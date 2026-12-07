@@ -286,3 +286,67 @@ async fn ledger_tables_readable_through_generic_read_api() {
     let (status, _) = send(&app, "GET", "/api/tracking/ledger_entries", Some("dev-admin-key"), None).await;
     assert_eq!(status, StatusCode::OK);
 }
+
+#[tokio::test]
+async fn balances_and_account_detail_reflect_postings() {
+    let (app, _dbs) = test_app();
+    seed_pair(&app).await;
+    post_one_journal(&app).await;
+
+    let (status, body) = send(&app, "GET", "/api/ledger/balances", Some("dev-admin-key"), None).await;
+    assert_eq!(status, StatusCode::OK, "body: {body}");
+    let recv = body["accounts"]
+        .as_array()
+        .expect("accounts array")
+        .iter()
+        .find(|a| a["id"] == "acct_api_recv")
+        .expect("recv account present")
+        .clone();
+    assert_eq!(recv["balance_minor"], 2500, "debit balance: {recv}");
+
+    let (status, body) = send(
+        &app,
+        "GET",
+        "/api/ledger/accounts/acct_api_pay",
+        Some("dev-admin-key"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "body: {body}");
+    assert_eq!(body["account"]["balance_minor"], -2500);
+
+    let (status, _) = send(
+        &app,
+        "GET",
+        "/api/ledger/accounts/acct_missing",
+        Some("dev-admin-key"),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn journal_detail_reports_legs_and_reversal_state() {
+    let (app, _dbs) = test_app();
+    seed_pair(&app).await;
+    let journal_id = post_one_journal(&app).await;
+
+    let uri = format!("/api/ledger/journals/{journal_id}");
+    let (status, body) = send(&app, "GET", &uri, Some("dev-admin-key"), None).await;
+    assert_eq!(status, StatusCode::OK, "body: {body}");
+    assert_eq!(body["entries"].as_array().expect("legs").len(), 2);
+    assert_eq!(body["debits_minor"], 2500);
+    assert_eq!(body["credits_minor"], 2500);
+    assert_eq!(body["reversed"], false);
+
+    let rev = format!("/api/ledger/journals/{journal_id}/reversal");
+    let (status, _) = send(&app, "POST", &rev, Some("dev-admin-key"), None).await;
+    assert_eq!(status, StatusCode::OK);
+    let (status, body) = send(&app, "GET", &uri, Some("dev-admin-key"), None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["reversed"], true, "body: {body}");
+
+    let (status, _) = send(&app, "GET", "/api/ledger/journals/jrn_missing", Some("dev-admin-key"), None).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+}

@@ -65,6 +65,15 @@ pub fn build_router(state: AppState) -> Router {
             post(register_shipping_line_handler),
         )
         .route("/api/ledger/accounts", post(create_ledger_account_handler))
+        .route("/api/ledger/balances", get(list_ledger_balances_handler))
+        .route(
+            "/api/ledger/accounts/{account_id}",
+            get(get_ledger_account_handler),
+        )
+        .route(
+            "/api/ledger/journals/{journal_id}",
+            get(get_ledger_journal_handler),
+        )
         .route("/api/ledger/journals", post(post_ledger_journal_handler))
         .route(
             "/api/ledger/journals/{journal_id}/reversal",
@@ -195,6 +204,35 @@ pub async fn post_ledger_reversal_handler(
     let identity = auth::authorize(&headers, &conn)?;
     let result = ledger_store::append_reversal(&conn, &journal_id, &identity.id)?;
     Ok(Json(result))
+}
+
+pub async fn list_ledger_balances_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    auth::authorize(&headers, &conn)?;
+    Ok(Json(ledger_store::list_balances(&conn)?))
+}
+
+pub async fn get_ledger_account_handler(
+    State(state): State<AppState>,
+    Path((account_id,)): Path<(String,)>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    auth::authorize(&headers, &conn)?;
+    Ok(Json(ledger_store::get_account_balance(&conn, &account_id)?))
+}
+
+pub async fn get_ledger_journal_handler(
+    State(state): State<AppState>,
+    Path((journal_id,)): Path<(String,)>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    auth::authorize(&headers, &conn)?;
+    Ok(Json(ledger_store::get_journal(&conn, &journal_id)?))
 }
 
 pub async fn run(config: config::Config) -> Result<(), error::AppError> {

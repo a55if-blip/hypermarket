@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import classify, forecast, safety
+import classify, forecast, safety, opex
 
 # --- classification ------------------------------------------------------- #
 
@@ -216,6 +216,17 @@ def test_held_out_blocks_thin_series_without_validation():
     ev = forecast.evaluate_held_out(actual=[5.0], forecast=[6.0])
     assert ev.sufficient is False
     assert forecast.held_out_allows(ev) is False
+
+
+# --- FR-013: opex per 1,000 observations ---------------------------------- #
+
+def test_opex_per_1000_known_value():
+    # 50 minor units over 100 observations -> 500 per 1,000 observations.
+    assert abs(opex.opex_per_1000(observations=100, cost_minor=50.0) - 500.0) < 1e-9
+
+
+def test_opex_per_1000_none_when_no_observations():
+    assert opex.opex_per_1000(observations=0, cost_minor=50.0) is None
 
 
 if __name__ == "__main__":

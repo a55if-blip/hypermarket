@@ -2,16 +2,16 @@ use std::{
     fs,
     path::PathBuf,
     sync::{
-        atomic::{AtomicU64, Ordering},
         Arc,
+        atomic::{AtomicU64, Ordering},
     },
 };
 
-use admin_backend::{config::Config, store::Registry, AppState};
+use admin_backend::{AppState, config::Config, store::Registry};
 use axum::{
-    body::{to_bytes, Body},
-    http::{Request, StatusCode},
     Router,
+    body::{Body, to_bytes},
+    http::{Request, StatusCode},
 };
 use serde_json::Value;
 use tower::ServiceExt;
@@ -65,11 +65,11 @@ fn test_app() -> (Router, TestDbs) {
     let state = AppState {
         registry: Arc::new(Registry::from_config(&cfg)),
         audit_path: cfg.tracking_path.clone(),
+        liabilities_by_currency: std::collections::HashMap::new(),
+        custodian_balances_by_currency: std::collections::HashMap::new(),
+        identified_surplus_by_currency: std::collections::HashMap::new(),
     };
-    (
-        admin_backend::build_router(state),
-        TestDbs { paths },
-    )
+    (admin_backend::build_router(state), TestDbs { paths })
 }
 
 async fn get(app: &Router, uri: &str, key: Option<&str>) -> (StatusCode, Value) {
@@ -99,7 +99,7 @@ async fn health_and_stores_are_accessible() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(body.get("status").and_then(Value::as_str), Some("ok"));
 
-    let (status, body) = get(&app, "/api/stores", Some(&key)).await;
+    let (status, body) = get(&app, "/api/stores", Some(key)).await;
     assert_eq!(status, StatusCode::OK, "{body}");
     let names: Vec<&str> = body
         .get("stores")
@@ -133,7 +133,7 @@ async fn list_rows_returns_columns_and_filters() {
     let (status, body) = get(
         &app,
         "/api/aggregator/offers?price_status=not_listed&limit=5",
-        Some(&key),
+        Some(key),
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{body}");
@@ -141,7 +141,10 @@ async fn list_rows_returns_columns_and_filters() {
     assert!(!rows.is_empty(), "expected not_listed rows");
     assert!(rows.len() <= 5);
     for row in rows {
-        assert_eq!(row.get("price_status").and_then(Value::as_str), Some("not_listed"));
+        assert_eq!(
+            row.get("price_status").and_then(Value::as_str),
+            Some("not_listed")
+        );
     }
     assert!(body.get("columns").and_then(Value::as_array).is_some());
 }
@@ -153,7 +156,7 @@ async fn null_price_stays_null() {
     let (status, body) = get(
         &app,
         "/api/aggregator/offers?price_status=not_listed&limit=5",
-        Some(&key),
+        Some(key),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -168,23 +171,30 @@ async fn null_price_stays_null() {
 async fn unknown_table_is_rejected_without_query_execution() {
     let (app, _dbs) = test_app();
     let key = "dev-admin-key";
-    let (status, _) = get(&app, "/api/aggregator/offers%3BDROP+TABLE+offers", Some(&key)).await;
+    let (status, _) = get(
+        &app,
+        "/api/aggregator/offers%3BDROP+TABLE+offers",
+        Some(key),
+    )
+    .await;
     assert!(status == StatusCode::NOT_FOUND || status == StatusCode::BAD_REQUEST);
 
-    let (status, body) = get(&app, "/api/aggregator/offers?limit=1", Some(&key)).await;
+    let (status, body) = get(&app, "/api/aggregator/offers?limit=1", Some(key)).await;
     assert_eq!(status, StatusCode::OK, "{body}");
-    assert!(!body
-        .get("rows")
-        .and_then(Value::as_array)
-        .expect("rows")
-        .is_empty());
+    assert!(
+        !body
+            .get("rows")
+            .and_then(Value::as_array)
+            .expect("rows")
+            .is_empty()
+    );
 }
 
 #[tokio::test]
 async fn detail_by_primary_key() {
     let (app, _dbs) = test_app();
     let key = "dev-admin-key";
-    let (status, body) = get(&app, "/api/aggregator/offers?limit=1", Some(&key)).await;
+    let (status, body) = get(&app, "/api/aggregator/offers?limit=1", Some(key)).await;
     assert_eq!(status, StatusCode::OK);
     let id = body
         .get("rows")
@@ -195,7 +205,17 @@ async fn detail_by_primary_key() {
         .expect("first row has an id")
         .to_string();
 
-    let (status, body) = get(&app, &format!("/api/aggregator/offers/{id}"), Some(&key)).await;
+    let (status, body) = get(
+        &app,
+        format!("/api/aggregator/offers/{id}").as_str(),
+        Some(key),
+    )
+    .await;
     assert_eq!(status, StatusCode::OK, "{body}");
-    assert_eq!(body.get("row").and_then(|r| r.get("id")).and_then(Value::as_str), Some(id.as_str()));
+    assert_eq!(
+        body.get("row")
+            .and_then(|r| r.get("id"))
+            .and_then(Value::as_str),
+        Some(id.as_str())
+    );
 }

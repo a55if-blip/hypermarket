@@ -6,7 +6,7 @@ use std::{
 
 use admin_backend::{
     config::Config,
-    schema::{quote_ident, ColumnMeta, TableMeta},
+    schema::{ColumnMeta, TableMeta, quote_ident},
     store::{Registry, Store},
 };
 
@@ -64,10 +64,20 @@ fn all_three_stores_expose_expected_tables() {
     let registry = Registry::from_config(&cfg);
 
     let expected: &[(Store, &[&str])] = &[
-        (Store::Aggregator, &["sellers", "products", "offers", "price_snapshots"]),
+        (
+            Store::Aggregator,
+            &["sellers", "products", "offers", "price_snapshots"],
+        ),
         (
             Store::Tracking,
-            &["handlers", "locations", "orders", "packages", "scan_events", "webhook_outbox"],
+            &[
+                "handlers",
+                "locations",
+                "orders",
+                "packages",
+                "scan_events",
+                "webhook_outbox",
+            ],
         ),
         (Store::Inventory, &["sellers", "products", "runs"]),
     ];
@@ -76,7 +86,10 @@ fn all_three_stores_expose_expected_tables() {
         let tables: Vec<TableMeta> = registry.tables(*store).expect("introspect store");
         let names: Vec<&str> = tables.iter().map(|t| t.name.as_str()).collect();
         for name in *wanted {
-            assert!(names.contains(name), "{store:?} missing table {name}: {names:?}");
+            assert!(
+                names.contains(name),
+                "{store:?} missing table {name}: {names:?}"
+            );
         }
     }
 }
@@ -85,17 +98,36 @@ fn all_three_stores_expose_expected_tables() {
 fn column_metadata_matches_tracking_scan_events() {
     let (_a, _t, _i, cfg) = config_with_copies();
     let registry = Registry::from_config(&cfg);
-    let tables = registry.tables(Store::Tracking).expect("introspect tracking");
+    let tables = registry
+        .tables(Store::Tracking)
+        .expect("introspect tracking");
     let scans = tables
         .iter()
         .find(|t| t.name == "scan_events")
         .expect("scan_events table");
 
-    let names: Vec<&str> = scans.columns.iter().map(|c: &ColumnMeta| c.name.as_str()).collect();
-    for name in ["package_id", "client_event_id", "handler_id", "event_type", "device_time"] {
-        assert!(names.contains(&name), "scan_events missing {name}: {names:?}");
+    let names: Vec<&str> = scans
+        .columns
+        .iter()
+        .map(|c: &ColumnMeta| c.name.as_str())
+        .collect();
+    for name in [
+        "package_id",
+        "client_event_id",
+        "handler_id",
+        "event_type",
+        "device_time",
+    ] {
+        assert!(
+            names.contains(&name),
+            "scan_events missing {name}: {names:?}"
+        );
     }
-    assert!(scans.primary_key.contains(&"id".to_string()), "{:?}", scans.primary_key);
+    assert!(
+        scans.primary_key.contains(&"id".to_string()),
+        "{:?}",
+        scans.primary_key
+    );
 }
 
 #[test]

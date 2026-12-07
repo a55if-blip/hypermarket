@@ -1,11 +1,23 @@
-use std::{path::PathBuf, sync::Arc};
+use std::{collections::HashMap, path::PathBuf, sync::Arc};
 
-use axum::{routing::get, Router};
+use axum::{
+    Json, Router,
+    extract::{Json as JsonExtract, Path, State},
+    http::HeaderMap,
+    routing::{get, post},
+};
+use serde_json::Value;
 
+pub mod audit;
 pub mod auth;
 pub mod config;
 pub mod error;
+pub mod events;
+pub mod ledger;
+pub mod ledger_store;
+pub mod mutate;
 pub mod read;
+pub mod registry;
 pub mod schema;
 pub mod store;
 
@@ -17,15 +29,172 @@ pub struct AppState {
     /// Path of the tracking store, where the admin audit table lives.
     /// Wired in Task 4 and consumed by the typed mutation routes.
     pub audit_path: PathBuf,
+    /// FR-005b per-currency ledger state (liabilities vs custodian balances vs identified surplus).
+    pub liabilities_by_currency: HashMap<String, ledger::MinorUnits>,
+    pub custodian_balances_by_currency: HashMap<String, ledger::MinorUnits>,
+    pub identified_surplus_by_currency: HashMap<String, ledger::MinorUnits>,
 }
 
 pub fn build_router(state: AppState) -> Router {
+    if let Ok(conn) = state.registry.connect(store::Store::Tracking) {
+        let _ = audit::ensure_audit_table(&conn);
+        let _ = events::ensure_events_table(&conn);
+        let _ = registry::ensure_logistics_registry_tables(&conn);
+        let _ = ledger_store::ensure_ledger_tables(&conn);
+    }
     Router::new()
         .route("/health", get(read::health))
         .route("/api/stores", get(read::stores))
         .route("/api/{store}/{table}", get(read::list))
         .route("/api/{store}/{table}/{id}", get(read::detail))
+        .route(
+            "/api/admin/sellers/{seller_id}/status",
+            post(set_seller_status_handler),
+        )
+        .route("/api/admin/scans", post(append_scan_handler))
+        .route(
+            "/api/admin/handlers/{handler_id}/rotate",
+            post(rotate_handler_key_handler),
+        )
+        .route(
+            "/api/admin/godowns",
+            post(register_godown_handler).get(list_logistics_registry_handler),
+        )
+        .route(
+            "/api/admin/shipping-lines",
+            post(register_shipping_line_handler),
+        )
+        .route("/api/ledger/accounts", post(create_ledger_account_handler))
+        .route("/api/ledger/journals", post(post_ledger_journal_handler))
+        .route(
+            "/api/ledger/journals/{journal_id}/reversal",
+            post(post_ledger_reversal_handler),
+        )
         .with_state(state)
+}
+
+pub async fn set_seller_status_handler(
+    State(state): State<AppState>,
+    Path((seller_id,)): Path<(String,)>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<mutate::SellerStatusRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let tracking_conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &tracking_conn)?;
+    let agg_conn = state.registry.connect(store::Store::Aggregator)?;
+    let result = mutate::set_seller_status(
+        &agg_conn,
+        &tracking_conn,
+        &seller_id,
+        &req.status,
+        &identity.id,
+    )?;
+    Ok(Json(result))
+}
+
+pub async fn append_scan_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<mutate::ScanRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    let result = mutate::append_scan(
+        &conn,
+        &req,
+        &identity.id,
+        &state.liabilities_by_currency,
+        &state.custodian_balances_by_currency,
+        &state.identified_surplus_by_currency,
+    )?;
+    Ok(Json(result))
+}
+
+pub async fn rotate_handler_key_handler(
+    State(state): State<AppState>,
+    Path((handler_id,)): Path<(String,)>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<mutate::RotateRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    let new_hash = auth::sha256_hex(&req.new_key);
+    let result = mutate::rotate_handler_key(
+        &conn,
+        &handler_id,
+        &new_hash,
+        &identity.id,
+        &state.liabilities_by_currency,
+        &state.custodian_balances_by_currency,
+        &state.identified_surplus_by_currency,
+    )?;
+    Ok(Json(result))
+}
+
+pub async fn register_godown_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<registry::RegisterGodownRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    let result = registry::register_godown(&conn, &req, &identity.id)?;
+    Ok(Json(result))
+}
+
+pub async fn register_shipping_line_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<registry::RegisterShippingLineRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    let result = registry::register_shipping_line(&conn, &req, &identity.id)?;
+    Ok(Json(result))
+}
+
+pub async fn list_logistics_registry_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let _identity = auth::authorize(&headers, &conn)?;
+    let result = registry::list_logistics_registry(&conn)?;
+    Ok(Json(result))
+}
+
+pub async fn create_ledger_account_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<ledger_store::NewAccountRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    let result = ledger_store::create_account(&conn, &req, &identity.id)?;
+    Ok(Json(result))
+}
+
+pub async fn post_ledger_journal_handler(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): JsonExtract<ledger_store::NewJournalRequest>,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    let legs = req.to_legs()?;
+    let result = ledger_store::append_journal(&conn, &legs, &identity.id)?;
+    Ok(Json(result))
+}
+
+pub async fn post_ledger_reversal_handler(
+    State(state): State<AppState>,
+    Path((journal_id,)): Path<(String,)>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, error::AppError> {
+    let conn = state.registry.connect(store::Store::Tracking)?;
+    let identity = auth::authorize(&headers, &conn)?;
+    let result = ledger_store::append_reversal(&conn, &journal_id, &identity.id)?;
+    Ok(Json(result))
 }
 
 pub async fn run(config: config::Config) -> Result<(), error::AppError> {
@@ -33,6 +202,9 @@ pub async fn run(config: config::Config) -> Result<(), error::AppError> {
     let state = AppState {
         registry,
         audit_path: config.tracking_path.clone(),
+        liabilities_by_currency: HashMap::new(),
+        custodian_balances_by_currency: HashMap::new(),
+        identified_surplus_by_currency: HashMap::new(),
     };
     let app = build_router(state);
     let listener = tokio::net::TcpListener::bind(&config.bind)

@@ -55,7 +55,10 @@ fn wrong_or_missing_key_is_rejected() {
     let conn = Connection::open(&db.path).expect("open temp copy");
 
     let missing = auth::authorize(&HeaderMap::new(), &conn);
-    assert!(matches!(missing, Err(AppError::Unauthorized)), "{missing:?}");
+    assert!(
+        matches!(missing, Err(AppError::Unauthorized)),
+        "{missing:?}"
+    );
 
     let wrong = auth::authorize(&headers_with("not-the-key"), &conn);
     assert!(matches!(wrong, Err(AppError::Unauthorized)), "{wrong:?}");
@@ -73,13 +76,16 @@ fn inactive_or_non_admin_handler_is_rejected() {
     )
     .expect("insert courier handler");
     let courier = auth::authorize(&headers_with("courier-key"), &conn);
-    assert!(matches!(courier, Err(AppError::Unauthorized)), "{courier:?}");
+    assert!(
+        matches!(courier, Err(AppError::Unauthorized)),
+        "{courier:?}"
+    );
 
-    conn.execute(
-        "UPDATE handlers SET active = 0 WHERE role = 'admin'",
-        [],
-    )
-    .expect("deactivate admin");
+    conn.execute("UPDATE handlers SET active = 0 WHERE role = 'admin'", [])
+        .expect("deactivate admin");
     let inactive = auth::authorize(&headers_with("dev-admin-key"), &conn);
-    assert!(matches!(inactive, Err(AppError::Unauthorized)), "{inactive:?}");
+    assert!(
+        matches!(inactive, Err(AppError::Unauthorized)),
+        "{inactive:?}"
+    );
 }

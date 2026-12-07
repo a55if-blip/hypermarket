@@ -28,8 +28,14 @@ async fn error_mapping_is_honest() {
         (AppError::Unauthorized, StatusCode::UNAUTHORIZED),
         (AppError::NotFound("missing".into()), StatusCode::NOT_FOUND),
         (AppError::Db("db".into()), StatusCode::INTERNAL_SERVER_ERROR),
-        (AppError::Config("cfg".into()), StatusCode::INTERNAL_SERVER_ERROR),
-        (AppError::Internal("internal".into()), StatusCode::INTERNAL_SERVER_ERROR),
+        (
+            AppError::Config("cfg".into()),
+            StatusCode::INTERNAL_SERVER_ERROR,
+        ),
+        (
+            AppError::Internal("internal".into()),
+            StatusCode::INTERNAL_SERVER_ERROR,
+        ),
     ];
     for (err, expected_status) in cases {
         let response = err.into_response();

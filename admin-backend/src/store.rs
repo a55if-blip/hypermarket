@@ -1,9 +1,4 @@
-use std::{
-    collections::HashMap,
-    fmt,
-    path::PathBuf,
-    str::FromStr,
-};
+use std::{collections::HashMap, fmt, path::PathBuf, str::FromStr};
 
 use rusqlite::Connection;
 
@@ -42,6 +37,30 @@ impl FromStr for Store {
             "tracking" => Ok(Store::Tracking),
             "inventory" => Ok(Store::Inventory),
             _ => Err(()),
+        }
+    }
+}
+
+/// Run `body` inside one `BEGIN IMMEDIATE ... COMMIT` transaction (FR-014):
+/// any error rolls the whole mutation back, so a row can never commit without
+/// its audit twin. Validation rejections are audited before this boundary and
+/// are intentionally not rolled back.
+pub(crate) fn in_immediate_transaction<T>(
+    conn: &Connection,
+    body: impl FnOnce() -> Result<T, AppError>,
+) -> Result<T, AppError> {
+    conn.execute("BEGIN IMMEDIATE", [])
+        .map_err(|err| AppError::Db(err.to_string()))?;
+    match body() {
+        Ok(value) => {
+            conn.execute("COMMIT", [])
+                .map_err(|err| AppError::Db(err.to_string()))?;
+            Ok(value)
+        }
+        Err(err) => {
+            conn.execute("ROLLBACK", [])
+                .map_err(|err| AppError::Db(err.to_string()))?;
+            Err(err)
         }
     }
 }

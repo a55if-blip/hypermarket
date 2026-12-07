@@ -1,19 +1,22 @@
 use std::collections::HashMap;
 
 use axum::{
+    Json,
     extract::{Path, Query, State},
     http::HeaderMap,
-    Json,
 };
-use rusqlite::{types::{Value as SqlValue, ValueRef}, Row, Statement};
-use serde_json::{json, Map, Value};
+use rusqlite::{
+    Row, Statement,
+    types::{Value as SqlValue, ValueRef},
+};
+use serde_json::{Map, Value, json};
 
 use crate::{
+    AppState,
     auth::authorize,
     error::AppError,
-    schema::{find_table, quote_ident, TableMeta},
+    schema::{TableMeta, find_table, quote_ident},
     store::{Registry, Store},
-    AppState,
 };
 
 fn require_admin(state: &AppState, headers: &HeaderMap) -> Result<(), AppError> {
@@ -24,19 +27,21 @@ fn require_admin(state: &AppState, headers: &HeaderMap) -> Result<(), AppError> 
 
 fn parse_limit_offset(params: &HashMap<String, String>) -> Result<(i64, i64), AppError> {
     let limit = match params.get("limit") {
-        Some(raw) => raw.parse::<i64>().map_err(|_| {
-            AppError::BadRequest(format!("limit must be an integer, got {raw}"))
-        })?,
+        Some(raw) => raw
+            .parse::<i64>()
+            .map_err(|_| AppError::BadRequest(format!("limit must be an integer, got {raw}")))?,
         None => 50,
     };
     let offset = match params.get("offset") {
-        Some(raw) => raw.parse::<i64>().map_err(|_| {
-            AppError::BadRequest(format!("offset must be an integer, got {raw}"))
-        })?,
+        Some(raw) => raw
+            .parse::<i64>()
+            .map_err(|_| AppError::BadRequest(format!("offset must be an integer, got {raw}")))?,
         None => 0,
     };
     if !(1..=500).contains(&limit) {
-        return Err(AppError::BadRequest("limit must be between 1 and 500".into()));
+        return Err(AppError::BadRequest(
+            "limit must be between 1 and 500".into(),
+        ));
     }
     if offset < 0 {
         return Err(AppError::BadRequest("offset must be non-negative".into()));
@@ -64,12 +69,14 @@ fn row_to_json(columns: &[String], row: &Row<'_>) -> Result<Map<String, Value>, 
 }
 
 fn column_names(stmt: &Statement<'_>) -> Vec<String> {
-    stmt.column_names()
-        .map(str::to_string)
-        .collect()
+    stmt.column_names().map(str::to_string).collect()
 }
 
-fn resolve(store_name: &str, table_name: &str, registry: &Registry) -> Result<(Store, String, Vec<TableMeta>), AppError> {
+fn resolve(
+    store_name: &str,
+    table_name: &str,
+    registry: &Registry,
+) -> Result<(Store, String, Vec<TableMeta>), AppError> {
     let store = store_name
         .parse::<Store>()
         .map_err(|_| AppError::NotFound(format!("unknown store: {store_name}")))?;
@@ -77,7 +84,10 @@ fn resolve(store_name: &str, table_name: &str, registry: &Registry) -> Result<(S
     let table = find_table(&tables, table_name)
         .ok_or_else(|| AppError::NotFound(format!("unknown table: {table_name}")))?;
     let quoted = quote_ident(&table.name).ok_or_else(|| {
-        AppError::Internal(format!("database has an unsupported table name: {}", table.name))
+        AppError::Internal(format!(
+            "database has an unsupported table name: {}",
+            table.name
+        ))
     })?;
     Ok((store, quoted, tables))
 }
@@ -110,9 +120,8 @@ pub async fn list(
     require_admin(&state, &headers)?;
     let (limit, offset) = parse_limit_offset(&params)?;
     let (store, quoted, tables) = resolve(&store_name, &table_name, &state.registry)?;
-    let table = find_table(&tables, &table_name).ok_or_else(|| {
-        AppError::NotFound(format!("unknown table: {table_name}"))
-    })?;
+    let table = find_table(&tables, &table_name)
+        .ok_or_else(|| AppError::NotFound(format!("unknown table: {table_name}")))?;
 
     let mut filters: Vec<(String, String)> = Vec::new();
     for (key, value) in &params {
@@ -120,11 +129,12 @@ pub async fn list(
             continue;
         }
         if !table.columns.iter().any(|c| &c.name == key) {
-            return Err(AppError::BadRequest(format!("unknown filter column: {key}")));
+            return Err(AppError::BadRequest(format!(
+                "unknown filter column: {key}"
+            )));
         }
-        let column = quote_ident(key).ok_or_else(|| {
-            AppError::BadRequest(format!("invalid filter column: {key}"))
-        })?;
+        let column = quote_ident(key)
+            .ok_or_else(|| AppError::BadRequest(format!("invalid filter column: {key}")))?;
         filters.push((column, value.clone()));
     }
 
@@ -137,7 +147,11 @@ pub async fn list(
     let sql = if where_clause.is_empty() {
         format!("SELECT * FROM {quoted} LIMIT ?1 OFFSET ?2")
     } else {
-        format!("SELECT * FROM {quoted} WHERE {where_clause} LIMIT ?{} OFFSET ?{}", filters.len() + 1, filters.len() + 2)
+        format!(
+            "SELECT * FROM {quoted} WHERE {where_clause} LIMIT ?{} OFFSET ?{}",
+            filters.len() + 1,
+            filters.len() + 2
+        )
     };
 
     let mut bind_values: Vec<SqlValue> = filters
@@ -173,9 +187,8 @@ pub async fn detail(
 ) -> Result<Json<Value>, AppError> {
     require_admin(&state, &headers)?;
     let (store, quoted, tables) = resolve(&store_name, &table_name, &state.registry)?;
-    let table = find_table(&tables, &table_name).ok_or_else(|| {
-        AppError::NotFound(format!("unknown table: {table_name}"))
-    })?;
+    let table = find_table(&tables, &table_name)
+        .ok_or_else(|| AppError::NotFound(format!("unknown table: {table_name}")))?;
     let pk = table
         .primary_key
         .first()
@@ -191,7 +204,11 @@ pub async fn detail(
     let mut rows = stmt.query([&id])?;
     let row = match rows.next()? {
         Some(row) => row_to_json(&columns, row)?,
-        None => return Err(AppError::NotFound(format!("{table_name} row {id} not found"))),
+        None => {
+            return Err(AppError::NotFound(format!(
+                "{table_name} row {id} not found"
+            )));
+        }
     };
 
     Ok(Json(json!({

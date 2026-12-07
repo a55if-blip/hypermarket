@@ -33,7 +33,8 @@ fn rank(status: &str) -> Option<u8> {
 }
 
 /// Allowed edges of the release graph: from -> to.
-fn allowed(from: &str, to: &str) -> bool {
+/// Single source of truth: `advance()` and `escrow_state::step` both gate on it.
+pub fn allowed(from: &str, to: &str) -> bool {
     matches!(
         (from, to),
         (STATUS_PENDING_ACCEPTANCE, STATUS_ACCEPTED)

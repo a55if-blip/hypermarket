@@ -12,6 +12,7 @@ pub mod audit;
 pub mod auth;
 pub mod config;
 pub mod error;
+pub mod escrow_state;
 pub mod escrow_store;
 pub mod events;
 pub mod ledger;

@@ -111,6 +111,27 @@ def test_two_server_instances_fan_out_the_same_events():
         second.shutdown()
 
 
+def test_auth_without_handlers_table_is_401_not_crash():
+    # A fresh deployment DB has live tables but no tracking `handlers` table.
+    fd, path = tempfile.mkstemp(suffix=".db")
+    os.close(fd)
+    conn = sqlite3.connect(path)
+    store.ensure_tables(conn)
+    conn.close()
+    server = sse_server.serve(path, poll_seconds=0, max_events=1)
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        for url in (base + "/rooms", base + "/rooms/room_1/events"):
+            try:
+                _get(url)
+            except urllib.error.HTTPError as err:
+                assert err.code == 401, (url, err.code)
+            else:
+                raise AssertionError(f"expected a clean 401 for {url}")
+    finally:
+        server.shutdown()
+
+
 def test_rooms_and_events_require_admin_key():
     path, _room = _seeded_db()
     server = sse_server.serve(path, poll_seconds=0, max_events=1)

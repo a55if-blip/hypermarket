@@ -25,8 +25,13 @@ def authorize(headers, conn: sqlite3.Connection) -> str | None:
             break
     if not supplied:
         return None
-    row = conn.execute(
-        "SELECT id FROM handlers WHERE api_key_hash = ? AND active = 1 AND role = 'admin'",
-        (sha256_hex(supplied),),
-    ).fetchone()
+    try:
+        row = conn.execute(
+            "SELECT id FROM handlers WHERE api_key_hash = ? AND active = 1 AND role = 'admin'",
+            (sha256_hex(supplied),),
+        ).fetchone()
+    except sqlite3.Error:
+        # A fresh deployment DB may not have the tracking `handlers` table yet:
+        # that is an authentication failure (401), never a dropped connection.
+        return None
     return row[0] if row else None

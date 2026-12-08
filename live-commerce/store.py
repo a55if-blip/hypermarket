@@ -81,10 +81,44 @@ def ensure_tables(conn: sqlite3.Connection) -> None:
     )
 
 
+def project_events(events: list[dict]) -> tuple[dict[str, dict], set[str]]:
+    """Derive (pins, bans) from the event log - the single source of truth."""
+    pins: dict[str, dict] = {}
+    banned: set[str] = set()
+    for event in events:
+        payload = event.get("payload") or {}
+        if event["type"] == "product.pinned":
+            listing = payload.get("listing_id")
+            if listing:
+                pins[listing] = {"unit_price_minor": payload.get("unit_price_minor"),
+                                 "pinned_at_seq": event["seq"]}
+        elif event["type"] == "product.unpinned":
+            pins.pop(payload.get("listing_id"), None)
+        elif event["type"] == "viewer.banned":
+            viewer = payload.get("viewer_id")
+            if viewer:
+                banned.add(viewer)
+    return pins, banned
+
+
 def save_room(conn: sqlite3.Connection, room: LiveRoom) -> None:
-    """Persist a room: upsert projection, append events, refresh pins/bans."""
+    """Persist a room: reject stale writes, append events, project from the log."""
     now = _now()
     with conn:
+        # Optimistic guard: a same-seq event with different content means another
+        # writer already committed that step. Reject instead of silently dropping.
+        for event in room.events:
+            row = conn.execute(
+                "SELECT type, actor_id, payload FROM live_events WHERE room_id = ? AND seq = ?",
+                (room.room_id, event["seq"]),
+            ).fetchone()
+            if row is not None:
+                stored = (row[0], row[1], json.loads(row[2]))
+                incoming = (event["type"], event["actor_id"], event.get("payload", {}))
+                if stored != incoming:
+                    raise ValueError(
+                        f"stale room write: seq {event['seq']} is already recorded"
+                    )
         conn.execute(
             """INSERT INTO live_rooms (room_id, seller_id, title, status, seq, created_at)
                VALUES (?, ?, ?, ?, ?, ?)
@@ -103,17 +137,19 @@ def save_room(conn: sqlite3.Connection, room: LiveRoom) -> None:
                 (room.room_id, event["seq"], event["type"], event["actor_id"],
                  json.dumps(event.get("payload", {}), sort_keys=True), now),
             )
+        # Projections are rebuilt from the log, so they can never disagree with it.
+        pins, banned = project_events(events_after(conn, room.room_id, 0))
         conn.execute("DELETE FROM live_pins WHERE room_id = ?", (room.room_id,))
         conn.executemany(
             """INSERT INTO live_pins (room_id, listing_id, unit_price_minor, pinned_at_seq)
                VALUES (?, ?, ?, ?)""",
-            [(room.room_id, pin.listing_id, pin.unit_price_minor, pin.pinned_at_seq)
-             for pin in room.pins],
+            [(room.room_id, listing, pin["unit_price_minor"], pin["pinned_at_seq"])
+             for listing, pin in sorted(pins.items())],
         )
         conn.execute("DELETE FROM live_bans WHERE room_id = ?", (room.room_id,))
         conn.executemany(
             "INSERT INTO live_bans (room_id, viewer_id) VALUES (?, ?)",
-            [(room.room_id, viewer_id) for viewer_id in sorted(room.banned)],
+            [(room.room_id, viewer_id) for viewer_id in sorted(banned)],
         )
 
 

@@ -121,6 +121,29 @@ def test_list_rooms_summarises():
          "status": "live", "seq": 1}]
 
 
+def test_stale_same_seq_writer_is_rejected_and_projection_follows_log():
+    conn = _db()
+    room = _room()
+    room.pin_product("seller_a", lr.ROLE_SELLER, "base", 100)
+    store.save_room(conn, room)
+    a = store.load_room(conn, "room_1")
+    b = store.load_room(conn, "room_1")
+    a.pin_product("seller_a", lr.ROLE_SELLER, "a", 10)
+    b.pin_product("seller_a", lr.ROLE_SELLER, "b", 20)
+    assert a.seq == b.seq, "both writers advanced independently to the same seq"
+    store.save_room(conn, a)
+    try:
+        store.save_room(conn, b)
+    except ValueError as err:
+        assert "stale room write" in str(err), err
+    else:
+        raise AssertionError("a stale same-seq write must be rejected")
+    final = store.load_room(conn, "room_1")
+    assert {pin.listing_id for pin in final.pins} == {"base", "a"}
+    log_pins, _ = store.project_events(store.events_after(conn, "room_1", 0))
+    assert set(log_pins) == {pin.listing_id for pin in final.pins}
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

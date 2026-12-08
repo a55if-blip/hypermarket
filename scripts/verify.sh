@@ -10,6 +10,14 @@ cd "$ROOT"
 QUIET=0
 [ "${1:-}" = "--quiet" ] && QUIET=1
 
+# Baseline for the hermeticity gate: a test run must not change the tree.
+have_git=0
+baseline_status=""
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  have_git=1
+  baseline_status=$(git status --porcelain)
+fi
+
 failures=0
 rows=()
 details=()
@@ -59,6 +67,18 @@ if scraper_out=$(cd maldives-scraper && python3 tests/test_scraper.py 2>&1); the
 scraper_n=$(printf '%s\n' "$scraper_out" | grep -c '^PASS' || true)
 [ "$scraper_failed" -ne 0 ] && details+=("[maldives-scraper/tests/test_scraper.py]"$'\n'"$(printf '%s\n' "$scraper_out" | tail -20)")
 record "maldives-scraper" "$scraper_n" "$scraper_failed"
+
+# Hermeticity gate: compare the tree with the baseline taken before the run.
+if [ "$have_git" -eq 1 ]; then
+  final_status=$(git status --porcelain)
+  if [ "$final_status" = "$baseline_status" ]; then
+    rows+=("$(printf '%-38s %6s checks   %s' "Hermetic working tree" "-" "PASS")")
+  else
+    rows+=("$(printf '%-38s %6s checks   %s' "Hermetic working tree" "-" "FAIL")")
+    failures=$((failures + 1))
+    details+=("[non-hermetic test run] the tree changed during verification:"$'\n'"$(diff <(printf '%s\n' "$baseline_status") <(printf '%s\n' "$final_status") | head -20)")
+  fi
+fi
 
 echo
 echo "================ VERIFICATION MATRIX ================"

@@ -483,3 +483,14 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
 .live-search-card__contact{color:var(--ink-2);font-weight:500}
 @media (max-width:900px){.live-search__grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.live-search__grid{grid-template-columns:1fr}}
+
+/* === Tile system: Apple-style grouped surfaces, one accent, semantic colour === */
+.tile-surface{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 30px rgba(0,0,0,.05)}
+.tile-surface--tinted{background:var(--bg-alt)}
+.cat-card,.product-card,.live-card,.live-panel,.live-search-card,.sheet--front{background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 30px rgba(0,0,0,.05)}
+.cat-card,.product-card,.live-card{transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease),border-color var(--fast) var(--ease);transition-delay:0s}
+.cat-card:hover,.product-card:hover,.live-card:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:var(--line)}
+.cat-card:focus-visible,.product-card:focus-within,.live-card:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.section--tinted{background:#f5f5f7}
+@media (prefers-reduced-motion: reduce){.cat-card,.product-card,.live-card{transition:none}.cat-card:hover,.product-card:hover,.live-card:hover{transform:none}}
+@media (prefers-contrast: more){.cat-card,.product-card,.live-card,.live-panel,.live-search-card{border-color:var(--ink)}}

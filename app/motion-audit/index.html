@@ -23,7 +23,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="8"
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10"
          data-width="1920" data-height="1080">
 
       <!-- 0-2s · drawer, open state -->
@@ -172,6 +172,32 @@
           <p class="live-panel__note">Latest events from the Zero Wazan seller catalog topic.</p>
         </div>
       </section>
+
+      <!-- 8-10s · tile system -->
+      <section id="s5" class="clip scene" data-start="8" data-duration="2"
+               data-track-index="4" data-track-kind="graphics">
+        <p class="scene__label">audit · tile system</p>
+        <div class="audit-grid">
+          <article class="cat-card">
+            <span class="cat-card__icon"></span>
+            <span class="cat-card__body">
+              <span class="cat-card__name">Cameras</span>
+              <span class="cat-card__desc">Bodies, lenses, tripods</span>
+              <span class="cat-card__meta">128 finds</span>
+            </span>
+            <span class="cat-card__arrow">→</span>
+          </article>
+          <article class="live-search-card">
+            <p class="live-search-card__title">AC servicing</p>
+            <p class="live-search-card__price">MVR 750.00</p>
+            <p class="live-search-card__meta">Cool Air Maldives · Malé</p>
+          </article>
+          <div class="live-panel">
+            <p class="eyebrow">Window</p>
+            <div class="live-window-readout">15 nodes · 3 zones</div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <script>
@@ -181,6 +207,7 @@
       tl.fromTo("#s2 .modal__panel", { y: 8 }, { y: 0, duration: 0.4, ease: "power2.out" }, 2.2);
       tl.fromTo("#s3 .live-card", { opacity: 0.6 }, { opacity: 1, duration: 0.5, stagger: 0.08 }, 4.2);
       tl.fromTo("#s4 .catalog-item", { y: 10, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08 }, 6.2);
+      tl.fromTo("#s5 .cat-card, #s5 .live-search-card, #s5 .live-panel", { y: 12, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08 }, 8.2);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

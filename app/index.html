@@ -140,6 +140,7 @@
             <h2 class="section__title">On the market now</h2>
           </div>
           <div class="section__tools">
+            <a class="btn btn--ghost" href="#/finds">View all</a>
             <label class="select">
               <span>Sort</span>
               <select id="sortSelect">
@@ -270,6 +271,33 @@
   </div>
 
   <!-- LIVE FEED -->
+  <div data-view="finds" hidden>
+    <section class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Every shelf</p>
+            <h1 class="page-title">Finds</h1>
+          </div>
+          <label class="select">
+            <span>Sort</span>
+            <select data-finds-sort>
+              <option value="new">Newest first</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="az">Name A-Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="filters" data-finds-filters role="group" aria-label="Filter by shelf"></div>
+        <p class="result-line" data-finds-line aria-live="polite"></p>
+        <div class="product-grid" data-finds-grid></div>
+        <div class="grid-more">
+          <button class="btn btn--ghost" type="button" data-finds-more>Show more finds</button>
+        </div>
+      </div>
+    </section>
+  </div>
   <div data-view="live" hidden>
     <section class="section live-hero">
       <div class="wrap">

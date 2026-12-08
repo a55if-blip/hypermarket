@@ -423,33 +423,30 @@
     return list;
   }
 
-  function renderFinds() {
-    const filtersHost = $(".filters");
-    if (filtersHost) {
-      filtersHost.innerHTML =
-        '<button class="filter' +
-        (findState.group === "all" ? " is-active" : "") +
-        '" type="button" data-filter="all">All shelves</button>' +
-        DATA.groups
-          .map(
-            (g) =>
-              '<button class="filter' +
-              (findState.group === g.id ? " is-active" : "") +
-              '" type="button" data-filter="' +
-              g.id +
-              '">' +
-              esc(g.name) +
-              "</button>",
-          )
-          .join("");
-    }
-    const list = filteredFinds();
-    const shown = list.slice(0, findState.limit);
-    $("[data-product-grid]").innerHTML = gridHTML(shown);
-    const line = $("[data-result-line]");
+  function shelfFiltersHTML() {
+    return (
+      '<button class="filter' +
+      (findState.group === "all" ? " is-active" : "") +
+      '" type="button" data-filter="all">All shelves</button>' +
+      DATA.groups
+        .map(
+          (g) =>
+            '<button class="filter' +
+            (findState.group === g.id ? " is-active" : "") +
+            '" type="button" data-filter="' +
+            g.id +
+            '">' +
+            esc(g.name) +
+            "</button>",
+        )
+        .join("")
+    );
+  }
+
+  function findsLine(list, shown) {
     const shelf =
       findState.group === "all" ? "all shelves" : GROUP_LABEL[findState.group];
-    line.textContent =
+    return (
       "Showing " +
       shown.length +
       " of " +
@@ -458,10 +455,41 @@
       (findState.q ? ' for "' + findState.q + '"' : "") +
       " in " +
       shelf +
-      ".";
-    const more = $("[data-load-more]");
-    more.hidden = list.length <= shown.length;
+      "."
+    );
+  }
+
+  function renderFinds() {
+    const list = filteredFinds();
+    const shown = list.slice(0, findState.limit);
+    const filtersHost = $(".filters");
+    if (filtersHost) filtersHost.innerHTML = shelfFiltersHTML();
     const grid = $("[data-product-grid]");
+    if (grid) grid.innerHTML = gridHTML(shown);
+    const line = $("[data-result-line]");
+    if (line) line.textContent = findsLine(list, shown);
+    const more = $("[data-load-more]");
+    if (more) more.hidden = list.length <= shown.length;
+    if (grid && !list.length) {
+      grid.innerHTML =
+        '<div class="empty" style="grid-column:1/-1"><h2>Nothing on this shelf yet</h2><p>Try another shelf or a broader search.</p></div>';
+    }
+  }
+
+  function renderFindsPage() {
+    const grid = $("[data-finds-grid]");
+    if (!grid) return;
+    const list = filteredFinds();
+    const shown = list.slice(0, findState.limit);
+    const filtersHost = $("[data-finds-filters]");
+    if (filtersHost) filtersHost.innerHTML = shelfFiltersHTML();
+    grid.innerHTML = gridHTML(shown);
+    const line = $("[data-finds-line]");
+    if (line) line.textContent = findsLine(list, shown);
+    const more = $("[data-finds-more]");
+    if (more) more.hidden = list.length <= shown.length;
+    const sort = $("[data-finds-sort]");
+    if (sort) sort.value = findState.sort;
     if (!list.length) {
       grid.innerHTML =
         '<div class="empty" style="grid-column:1/-1"><h2>Nothing on this shelf yet</h2><p>Try another shelf or a broader search.</p></div>';
@@ -963,13 +991,8 @@
       showOnly("search");
       renderSearch("", arg);
     } else if (head === "finds") {
-      showOnly("home");
-      renderHome();
-      requestAnimationFrame(() => {
-        const el = document.getElementById("finds");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      return;
+      showOnly("finds");
+      renderFindsPage();
     } else {
       showOnly("home");
       renderHome();
@@ -1302,6 +1325,7 @@
       findState.limit = 12;
       $$(".filter").forEach((b) => b.classList.toggle("is-active", b === t));
       renderFinds();
+      renderFindsPage();
     } else if (t.hasAttribute("data-group-link")) {
       const g = t.getAttribute("data-group-link");
       findState.group = g;
@@ -1323,15 +1347,15 @@
     } else if (t.hasAttribute("data-load-more")) {
       findState.limit += 12;
       renderFinds();
+      renderFindsPage();
+    } else if (t.hasAttribute("data-finds-more")) {
+      findState.limit += 12;
+      renderFindsPage();
     } else if (t.hasAttribute("data-menu-toggle")) {
       toggleMenu();
     } else if (t.hasAttribute("data-go-finds")) {
       e.preventDefault();
-      location.hash = "#/";
-      requestAnimationFrame(() => {
-        const el = document.getElementById("finds");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      });
+      location.hash = "#/finds";
     }
   });
 
@@ -1354,6 +1378,12 @@
     if (e.target.id === "sortSelect") {
       findState.sort = e.target.value;
       renderFinds();
+      renderFindsPage();
+    }
+    if (e.target.matches("[data-finds-sort]")) {
+      findState.sort = e.target.value;
+      renderFinds();
+      renderFindsPage();
     }
   });
 

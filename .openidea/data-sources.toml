@@ -1,0 +1,71 @@
+[[data-source]]
+comment = ""
+database = "postgres"
+driver = "postgres"
+host = "localhost"
+id = "2ffb744e-e357-4cfb-b554-a7730fc41446"
+name = "postgres@localhost"
+port = 5432
+properties = []
+readOnly = false
+savePassword = false
+ssl = "prefer"
+sslCaFile = ""
+sslCertFile = ""
+sslKeyFile = ""
+url = ""
+urlOnly = false
+user = ""
+vendor = ""
+
+[data-source.introspection]
+allDatabases = true
+allSchemas = true
+databases = []
+objectFilter = ""
+schemas = []
+showSystem = false
+showTemplates = false
+
+[data-source.options]
+defaultSchema = ""
+singleDatabase = false
+startupScript = ""
+timeZone = ""
+transaction = "auto"
+
+[[data-source]]
+comment = ""
+database = "postgres"
+driver = "postgres"
+host = "localhost"
+id = "0245209f-9d43-45e9-b982-d88070b0560a"
+name = "postgres@localhost"
+port = 5432
+properties = []
+readOnly = false
+savePassword = false
+ssl = "prefer"
+sslCaFile = ""
+sslCertFile = ""
+sslKeyFile = ""
+url = ""
+urlOnly = false
+user = ""
+vendor = ""
+
+[data-source.introspection]
+allDatabases = true
+allSchemas = true
+databases = []
+objectFilter = ""
+schemas = []
+showSystem = false
+showTemplates = false
+
+[data-source.options]
+defaultSchema = ""
+singleDatabase = false
+startupScript = ""
+timeZone = ""
+transaction = "auto"

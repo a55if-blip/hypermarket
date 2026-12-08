@@ -1,0 +1,159 @@
+{
+  "id": "ev_26a1e5531ded89ad8c59080f7b1807b445a5e41ec5dcf23a150cd5dd9e012630",
+  "subject": {
+    "kind": "website",
+    "name": "https://ibay.com.mv/"
+  },
+  "operation": "web_page_watch",
+  "params": {
+    "endpoint": "http://127.0.0.1:55586",
+    "sensitive_value_declarations": 0
+  },
+  "result": {
+    "accessibility": null,
+    "console": {
+      "count": 1,
+      "entries": [
+        {
+          "level": "error",
+          "source": "network"
+        }
+      ],
+      "has_text": false
+    },
+    "dom": null,
+    "dropped_events": 0,
+    "frame_origins": [],
+    "network": {
+      "request_count": 1,
+      "requests": [
+        {
+          "initiator": "script",
+          "method": "POST",
+          "mime_type": "text/plain",
+          "response_headers": {
+            "credentials_present": [],
+            "kept": {
+              "access-control-allow-credentials": {
+                "value_length": 4
+              },
+              "access-control-allow-origin": {
+                "value_length": 19
+              },
+              "alt-svc": {
+                "value_length": 46
+              },
+              "cache-control": "no-cache, no-store, must-revalidate",
+              "content-length": "0",
+              "content-security-policy-report-only": "script-src 'none'; form-action 'none'; frame-src 'none'; report-uri https://csp.withgoogle.com/csp/scaffolding/ascnsrsggc:143:0",
+              "content-type": "text/plain",
+              "cross-origin-opener-policy-report-only": {
+                "value_length": 39
+              },
+              "cross-origin-resource-policy": "cross-origin",
+              "date": {
+                "value_length": 29
+              },
+              "expires": {
+                "value_length": 29
+              },
+              "pragma": {
+                "value_length": 8
+              },
+              "report-to": {
+                "value_length": 141
+              },
+              "server": {
+                "value_length": 6
+              }
+            }
+          },
+          "status": 204,
+          "type": "Fetch",
+          "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-S76NLWMJE1&gtm=45je6bh1v9227295642za208zd9227295642xf1&_p=1795518682608&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1879788634.1795518554&frm=0&ngs=1&pscdl=noapi&rcb=18&sr=800x600&uaa=arm&uab=64&uafvl=Chromium%3B158.0.8127.37%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.37&uam=&uamb=0&uap=macOS&uapv=27.2.1&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034&sid=1795518554&sct=1&seg=1&dl=https%3A%2F%2Fibay.com.mv%2F&dt=Buy%20%26%20Sell%20on%20Maldives%20No.1%20Trade%20Website%20%7C%20iBay%20%7C%20Home&en=page_view&_ee=1&tfd=6034"
+        }
+      ]
+    },
+    "origin": "https://ibay.com.mv/",
+    "resources": [],
+    "scripts": [
+      {
+        "length": 114,
+        "source_map_url": null,
+        "url": "https://ibay.com.mv/"
+      },
+      {
+        "length": 84244,
+        "source_map_url": null,
+        "url": "https://ibay.com.mv/dist/ibay-template/js/jquery-2.1.1.min.js"
+      },
+      {
+        "length": 391267,
+        "source_map_url": null,
+        "url": "https://ibay.com.mv/dist/ibay-template/js/ibay.js?v=1"
+      },
+      {
+        "length": 5200,
+        "source_map_url": null,
+        "url": "https://ibay.com.mv/img/lib.js?1"
+      },
+      {
+        "length": 33931,
+        "source_map_url": null,
+        "url": "https://ibay.com.mv/modules/Search_Suggest/jqueryui/jquery-ui.min.js"
+      },
+      {
+        "length": 2381,
+        "source_map_url": null,
+        "url": "https://ibay.com.mv/img/jcarousellite_1.0.1.min.js"
+      },
+      {
+        "length": 6433,
+        "source_map_url": null,
+        "url": "https://ibay.com.mv/img/lazysizes.min.js"
+      },
+      {
+        "length": 545314,
+        "source_map_url": null,
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-S76NLWMJE1"
+      }
+    ],
+    "scripts_truncated": false,
+    "secret_redactions": 0,
+    "storage_keys": null,
+    "watch_ms": 10000,
+    "websockets": {
+      "connections": [],
+      "frames": []
+    }
+  },
+  "summary": "Watched https://ibay.com.mv/ for 10000ms: 1 request outline(s), 1 console entr(y/ies).",
+  "confidence": "observed",
+  "authority": "earlier-record",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "passive_snapshot",
+      "message": "A passive observation of one moment in a live page; it shows what happened during the window, not everything the page can do."
+    },
+    {
+      "code": "values_not_kept",
+      "message": "Cookies, authorization headers and storage values are never kept; JSON bodies are reduced to outlines and declared secrets are redacted."
+    }
+  ],
+  "coverage": {
+    "status": "partial"
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://ibay.com.mv/"
+    }
+  ],
+  "links": []
+}

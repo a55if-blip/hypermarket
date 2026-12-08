@@ -1,0 +1,928 @@
+{
+  "version": 1,
+  "historyId": "d2dc1fde-d787-4aaa-9e5a-529949181562",
+  "currentRevision": "0f43e948-cc83-462a-9a66-c070904148c0",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/97/97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "CLAUDE.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/97/97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "assets/styles.css": {
+      "hash": "0f7e40f62e9a450ad758413dc0c6cc54994840590b1a1311b09ba60db741c8e5",
+      "content": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/0f/0f7e40f62e9a450ad758413dc0c6cc54994840590b1a1311b09ba60db741c8e5"
+    },
+    "assets/thumb.svg": {
+      "hash": "20bde2e1e86e9d3a46214eaddd8aaff2e1b2ed5248e77e16f956a1b196e1aa8b",
+      "content": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/20/20bde2e1e86e9d3a46214eaddd8aaff2e1b2ed5248e77e16f956a1b196e1aa8b"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "87114a746145a721f21e997dd0fbb4ee219b679e85462d26021350ceef969ed2",
+      "content": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/87/87114a746145a721f21e997dd0fbb4ee219b679e85462d26021350ceef969ed2"
+    },
+    "meta.json": {
+      "hash": "57bc8f7617cc0dd3f47bcdd6e2b7632e029c2b20859a2077ffbad0336fc63079",
+      "content": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/57/57bc8f7617cc0dd3f47bcdd6e2b7632e029c2b20859a2077ffbad0336fc63079"
+    },
+    "package.json": {
+      "hash": "4bf14289eee6d241e3d956bbd5b5226fb58ed70593929bab334bc2fb5091e58a",
+      "content": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/4b/4bf14289eee6d241e3d956bbd5b5226fb58ed70593929bab334bc2fb5091e58a"
+    }
+  },
+  "revisions": {
+    "08ed19eb-226c-4942-b6c1-d512ab38ad5b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796659302778,
+      "endedAt": 1796659302782,
+      "files": {
+        "assets/styles.css": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/14/14696117b23bf45aaaf08a4029fb72191466f33b8068ea604698d26f0bab0de0",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/5c/5c3634ad13a11a2c6cc05d0a9324791753d32b23bab3be886748fd63b2772d86"
+        },
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/10/10b4be4aee92ebf19c0d67a5a9b28e9227d5822d0f4626c9ea88e29fda9e79fa",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/fd/fdf258f5476ac741cf21fbbc9f7164732e3bcfd7b49398da8a724b5d18def0ff"
+        }
+      }
+    },
+    "6b78c241-360f-4765-afb6-233304f7ed08": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796663934120,
+      "endedAt": 1796663934120,
+      "files": {
+        "assets/styles.css": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/5c/5c3634ad13a11a2c6cc05d0a9324791753d32b23bab3be886748fd63b2772d86",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/2a/2a67f05ed409df00fee35f1e8ceed30122eaa47b7173776adec8254d73b1ecbb"
+        }
+      }
+    },
+    "b6279b64-6f62-4924-8c3f-1170beffd35f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796668610841,
+      "endedAt": 1796668610843,
+      "files": {
+        "assets/styles.css": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/2a/2a67f05ed409df00fee35f1e8ceed30122eaa47b7173776adec8254d73b1ecbb",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/5f/5f1a2f0b2f5c640ae1832e0fcb88eaf0b3ea910410c7358a85bb71d828ebff95"
+        },
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/fd/fdf258f5476ac741cf21fbbc9f7164732e3bcfd7b49398da8a724b5d18def0ff",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/ee/ee4f3b3aefac5da1e660f9747d79e7d726bc93fb201853dd562d68271907b4cc"
+        }
+      }
+    },
+    "e01573ec-b4ce-4d74-aa78-78a0de0297bd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796668643955,
+      "endedAt": 1796668643955,
+      "files": {
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/ee/ee4f3b3aefac5da1e660f9747d79e7d726bc93fb201853dd562d68271907b4cc",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/8d/8d44d125b9e3bdb32d0930b5eacfc8526231ace6cbef75f5aa67e7256dbf52fe"
+        }
+      }
+    },
+    "aad6bcae-ad4a-4a98-abb3-63bdc5d332c8": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796668690740,
+      "endedAt": 1796668690741,
+      "files": {
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/8d/8d44d125b9e3bdb32d0930b5eacfc8526231ace6cbef75f5aa67e7256dbf52fe",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/63/639a6607c95a07ba24fe52b323a0ec92f97b4b50db6d61d0b5dbf225bbbca32a"
+        }
+      }
+    },
+    "e358897b-8d22-47cd-922b-1db83d2f5389": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796668731672,
+      "endedAt": 1796668731673,
+      "files": {
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/63/639a6607c95a07ba24fe52b323a0ec92f97b4b50db6d61d0b5dbf225bbbca32a",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/f9/f9de3c89776e7efa93fc832a0e3357f54a8f27a5b535064ad392ac9aa92ee0de"
+        }
+      }
+    },
+    "bc606341-626f-40bd-96fb-182a227d8f51": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796669051943,
+      "endedAt": 1796669051946,
+      "files": {
+        "assets/styles.css": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/5f/5f1a2f0b2f5c640ae1832e0fcb88eaf0b3ea910410c7358a85bb71d828ebff95",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/6b/6b3f84f4afbf81ee83f56d68f3dff4c32aeb64f197a633654abe99dbfb6e5536"
+        },
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/f9/f9de3c89776e7efa93fc832a0e3357f54a8f27a5b535064ad392ac9aa92ee0de",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/cc/cc5a3b67e14d9926a16a12709bd2fb6fbfd8cbb68cb57c7a7d0bf7e3024fa9c5"
+        }
+      }
+    },
+    "21583912-fe24-4b7d-a833-7cf66772f052": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796669274735,
+      "endedAt": 1796669274737,
+      "files": {
+        "assets/styles.css": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/6b/6b3f84f4afbf81ee83f56d68f3dff4c32aeb64f197a633654abe99dbfb6e5536",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/83/837b9fcea04212d5c2d66bf229ff8ca8841dd076517d19f8799535e46ede2600"
+        },
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/cc/cc5a3b67e14d9926a16a12709bd2fb6fbfd8cbb68cb57c7a7d0bf7e3024fa9c5",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/d3/d383a7852fcb7afb2c5b880ef97c437483a9c94cca9fbce92d2cbf6841d12e5e"
+        }
+      }
+    },
+    "3a832ed4-a25f-4767-8998-e5ddd3b9371f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796669761606,
+      "endedAt": 1796669761607,
+      "files": {
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/d3/d383a7852fcb7afb2c5b880ef97c437483a9c94cca9fbce92d2cbf6841d12e5e",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/5a/5a786da68d57e2696ca5fd79b9530c084fee47e49387711b4f0aa36c9752e2cf"
+        }
+      }
+    },
+    "ac551e6e-41d3-41f6-b71d-06370a1f271e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796694799704,
+      "endedAt": 1796694799705,
+      "files": {
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/5a/5a786da68d57e2696ca5fd79b9530c084fee47e49387711b4f0aa36c9752e2cf",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/1d/1d444dcdb1f29f0ec3f8a2d2acbd62f04a3a08e55c0442134d49c58ab3029ce5"
+        }
+      }
+    },
+    "3143f2c0-1083-4da7-a9ea-c0e71c968d59": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796695117049,
+      "endedAt": 1796695117051,
+      "files": {
+        "assets/styles.css": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/83/837b9fcea04212d5c2d66bf229ff8ca8841dd076517d19f8799535e46ede2600",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/1b/1ba770451667d19580338824873e505db229c0799d085728fbb507bfd05643de"
+        },
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/1d/1d444dcdb1f29f0ec3f8a2d2acbd62f04a3a08e55c0442134d49c58ab3029ce5",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/b2/b21087d3d11826d6e370909999f554d84a0f2e64a3d4a5a65ecf28f538789f6a"
+        }
+      }
+    },
+    "0f43e948-cc83-462a-9a66-c070904148c0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796695443149,
+      "endedAt": 1796695443152,
+      "files": {
+        "assets/styles.css": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/1b/1ba770451667d19580338824873e505db229c0799d085728fbb507bfd05643de",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/0f/0f7e40f62e9a450ad758413dc0c6cc54994840590b1a1311b09ba60db741c8e5"
+        },
+        "index.html": {
+          "before": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/b2/b21087d3d11826d6e370909999f554d84a0f2e64a3d4a5a65ecf28f538789f6a",
+          "after": "/Users/asifm/.cache/hyperframes/history/d2dc1fde-d787-4aaa-9e5a-529949181562/blobs/87/87114a746145a721f21e997dd0fbb4ee219b679e85462d26021350ceef969ed2"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "0f43e948-cc83-462a-9a66-c070904148c0",
+      "id": "0c8627aa-cc64-4b28-b663-1c8ae9e8dde2"
+    },
+    "revisions": {
+      "08ed19eb-226c-4942-b6c1-d512ab38ad5b": [
+        {
+          "id": "ad0e9350-6c37-4d89-a531-c41395ee245f",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/ad0e9350-6c37-4d89-a531-c41395ee245f.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796659304713,
+          "contentHash": "d86bd2a7d46cd647c373c730114d95788f962957ea21bc9890db6068ab883c14",
+          "revision": "08ed19eb-226c-4942-b6c1-d512ab38ad5b",
+          "inputFingerprint": "9c9f6a624b29f34456be60572ad76c1946ff3f39255d3639cd654401cdec85f3",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "6b78c241-360f-4765-afb6-233304f7ed08": [
+        {
+          "id": "52658f4f-912f-4292-a55a-75ea9725e33d",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/52658f4f-912f-4292-a55a-75ea9725e33d.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796663939608,
+          "contentHash": "d86bd2a7d46cd647c373c730114d95788f962957ea21bc9890db6068ab883c14",
+          "revision": "6b78c241-360f-4765-afb6-233304f7ed08",
+          "inputFingerprint": "5de331ecee8d40beeddc2537319357031c761c816e260f7c73d2d09f5d695726",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "b6279b64-6f62-4924-8c3f-1170beffd35f": [
+        {
+          "id": "d8ffa6be-5c2e-4b08-862e-37e30343bd0d",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/d8ffa6be-5c2e-4b08-862e-37e30343bd0d.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796668612550,
+          "contentHash": "165f0827206f8a2d409d727419e1b30bf94c4f60d76d4fc96d0077f196aab14f",
+          "revision": "b6279b64-6f62-4924-8c3f-1170beffd35f",
+          "inputFingerprint": "5d0f1f185dff2d8e7e94ba74bbc27c6f858aa0166e13de992641c45dfb8fc0b0",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "e01573ec-b4ce-4d74-aa78-78a0de0297bd": [
+        {
+          "id": "07a9d19a-81dd-47b5-9e5c-d951db9f6f80",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/07a9d19a-81dd-47b5-9e5c-d951db9f6f80.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796668645136,
+          "contentHash": "a482ae1fd15260f5befb8104eb6428c9b4426d9fe9d186bf1dce577fa9bf4d13",
+          "revision": "e01573ec-b4ce-4d74-aa78-78a0de0297bd",
+          "inputFingerprint": "bbd98bd5e8d8e64d7a067d06f4cf44bed5d295add302d1b08306bda44b6e3b35",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "aad6bcae-ad4a-4a98-abb3-63bdc5d332c8": [
+        {
+          "id": "7ffb899a-00f3-41d6-8209-36d0aac56696",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/7ffb899a-00f3-41d6-8209-36d0aac56696.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796668691938,
+          "contentHash": "a482ae1fd15260f5befb8104eb6428c9b4426d9fe9d186bf1dce577fa9bf4d13",
+          "revision": "aad6bcae-ad4a-4a98-abb3-63bdc5d332c8",
+          "inputFingerprint": "85b3b84e472a7fca1ad6ea404e4f56a58fd8ad0dd607a235755aa7e5a090b419",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "e358897b-8d22-47cd-922b-1db83d2f5389": [
+        {
+          "id": "a84311e3-8965-4090-b541-ed340a5915ca",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/a84311e3-8965-4090-b541-ed340a5915ca.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796668732775,
+          "contentHash": "4fb047f89c3f3cdc32fc36c7d339c85f7ddc6a7a1d70b918a208510a9f00fec6",
+          "revision": "e358897b-8d22-47cd-922b-1db83d2f5389",
+          "inputFingerprint": "cfad8eb9b24db2172712b4c6e5c74aad46bf60f3c94f5537496018284a64b461",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "bc606341-626f-40bd-96fb-182a227d8f51": [
+        {
+          "id": "666a9752-5d16-4552-9d03-cb3bcfc5fbaa",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/666a9752-5d16-4552-9d03-cb3bcfc5fbaa.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796669054094,
+          "contentHash": "3d2314b50833d8afec114521b73b31868581ad69ba178a1d2a655bf23e8b278a",
+          "revision": "bc606341-626f-40bd-96fb-182a227d8f51",
+          "inputFingerprint": "4ea6798a65ba500cace6e0551a9c33c01c3f68a3f8e9b4e368aa198d04d15301",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "21583912-fe24-4b7d-a833-7cf66772f052": [
+        {
+          "id": "30da9df7-3295-4d23-8475-bc4be2ea0fe7",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/30da9df7-3295-4d23-8475-bc4be2ea0fe7.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796669276442,
+          "contentHash": "ff7218694c45da512d79eac2ad8c55b7c158c1c75246cf57bea71431a6c7f735",
+          "revision": "21583912-fe24-4b7d-a833-7cf66772f052",
+          "inputFingerprint": "f6f6201f20d53305cd814e46fa0f5083ef4aa912f98593adaa78b03663bd5bde",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "3a832ed4-a25f-4767-8998-e5ddd3b9371f": [
+        {
+          "id": "50feacc4-31bb-4a2a-b4da-a5f19b7c6fa3",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/50feacc4-31bb-4a2a-b4da-a5f19b7c6fa3.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796669763358,
+          "contentHash": "9219df4cd781fbff56cd500871702b5bf1a11cbfa7d98db885f154915efeb64f",
+          "revision": "3a832ed4-a25f-4767-8998-e5ddd3b9371f",
+          "inputFingerprint": "66e32503eb34663f4f2140167cd199e551a3b554c5fd33508b970eecf9e7ea17",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "ac551e6e-41d3-41f6-b71d-06370a1f271e": [
+        {
+          "id": "f2fff67e-9ae5-4cb2-b329-5e466d4ca7e9",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/f2fff67e-9ae5-4cb2-b329-5e466d4ca7e9.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796694801839,
+          "contentHash": "02e7540197228587aeb8a22f3b9336020a7a7a4e4ad4b8d6a6559b5022f4b92a",
+          "revision": "ac551e6e-41d3-41f6-b71d-06370a1f271e",
+          "inputFingerprint": "cee640e6fb3359c42e98c9e1380208682a79c68248ff91a163b6564624f4bfdd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "3143f2c0-1083-4da7-a9ea-c0e71c968d59": [
+        {
+          "id": "ffe9acea-313a-45c4-932a-37f515c08d93",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/ffe9acea-313a-45c4-932a-37f515c08d93.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796695119078,
+          "contentHash": "89d83ea23201dfef10995e88ecab89aebc08f776c0d53249be5d1f34a7dc694f",
+          "revision": "3143f2c0-1083-4da7-a9ea-c0e71c968d59",
+          "inputFingerprint": "e430919c81dee5c00e8065d7445b5f088330f97c2f89aa2c9c8daf5e9bf3580a",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "0f43e948-cc83-462a-9a66-c070904148c0": [
+        {
+          "id": "0c8627aa-cc64-4b28-b663-1c8ae9e8dde2",
+          "scope": "project",
+          "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/0c8627aa-cc64-4b28-b663-1c8ae9e8dde2.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796695445189,
+          "contentHash": "747635772a6a86bd85268443bc5539b684cd8efc98db6f07105c86fb13df10b3",
+          "revision": "0f43e948-cc83-462a-9a66-c070904148c0",
+          "inputFingerprint": "4aab41adc4a9daea34017d442ca61e0333dedcdf74e75778f11886377cecc6cd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "edad6ae3-8028-4776-b8d3-9b75ca12fbe9",
+        "scope": "project",
+        "report": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/checks/edad6ae3-8028-4776-b8d3-9b75ca12fbe9.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796659180699,
+        "contentHash": "235ad9f9f985225cadf5254ed8ab2ede7d616a59aa11cb21fef8afc4ee297a62",
+        "revision": null,
+        "inputFingerprint": "a6f3f30997bf384a1eaa5f993e203e51e7e01047bc215c2c6040b61c4288973d",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "e358897b-8d22-47cd-922b-1db83d2f5389",
+      "id": "007b0d9b-8d40-4cd3-b49f-22c6467cb753-4"
+    },
+    "revisions": {
+      "08ed19eb-226c-4942-b6c1-d512ab38ad5b": [
+        {
+          "scope": "full",
+          "id": "bb5afa54-4f60-4e48-8f81-0111abe9ecee-0",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/a3d8d2f4-f9a3-4293-8b6c-37b065910bed/frame-00-at-1s.png",
+          "time": 1,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796659359058,
+          "contentHash": "7bb4212bc1b6f157a12bdf71df440028d6877eb70c200c789889831903e315b9",
+          "revision": "08ed19eb-226c-4942-b6c1-d512ab38ad5b",
+          "inputFingerprint": "9c9f6a624b29f34456be60572ad76c1946ff3f39255d3639cd654401cdec85f3",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bb5afa54-4f60-4e48-8f81-0111abe9ecee-1",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/a3d8d2f4-f9a3-4293-8b6c-37b065910bed/frame-01-at-3s.png",
+          "time": 3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796659359059,
+          "contentHash": "72bc2b5b4757b0457e0a449b2308c80122665bff986f505a2fea50dddd14080b",
+          "revision": "08ed19eb-226c-4942-b6c1-d512ab38ad5b",
+          "inputFingerprint": "9c9f6a624b29f34456be60572ad76c1946ff3f39255d3639cd654401cdec85f3",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bb5afa54-4f60-4e48-8f81-0111abe9ecee-2",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/a3d8d2f4-f9a3-4293-8b6c-37b065910bed/frame-02-at-5s.png",
+          "time": 5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796659359059,
+          "contentHash": "914b2d2a9cb03a73379a9ac21b09a78cf7baaa177c69e3edd87964adf55675ee",
+          "revision": "08ed19eb-226c-4942-b6c1-d512ab38ad5b",
+          "inputFingerprint": "9c9f6a624b29f34456be60572ad76c1946ff3f39255d3639cd654401cdec85f3",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bb5afa54-4f60-4e48-8f81-0111abe9ecee-3",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/a3d8d2f4-f9a3-4293-8b6c-37b065910bed/frame-03-at-5.82s.png",
+          "time": 5.82,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796659359059,
+          "contentHash": "914b2d2a9cb03a73379a9ac21b09a78cf7baaa177c69e3edd87964adf55675ee",
+          "revision": "08ed19eb-226c-4942-b6c1-d512ab38ad5b",
+          "inputFingerprint": "9c9f6a624b29f34456be60572ad76c1946ff3f39255d3639cd654401cdec85f3",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "e358897b-8d22-47cd-922b-1db83d2f5389": [
+        {
+          "scope": "full",
+          "id": "007b0d9b-8d40-4cd3-b49f-22c6467cb753-0",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/0becf735-7558-458a-823e-b8fe872ec6a1/frame-00-at-1s.png",
+          "time": 1,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796668753185,
+          "contentHash": "7bb4212bc1b6f157a12bdf71df440028d6877eb70c200c789889831903e315b9",
+          "revision": "e358897b-8d22-47cd-922b-1db83d2f5389",
+          "inputFingerprint": "cfad8eb9b24db2172712b4c6e5c74aad46bf60f3c94f5537496018284a64b461",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "007b0d9b-8d40-4cd3-b49f-22c6467cb753-1",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/0becf735-7558-458a-823e-b8fe872ec6a1/frame-01-at-3s.png",
+          "time": 3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796668753185,
+          "contentHash": "72bc2b5b4757b0457e0a449b2308c80122665bff986f505a2fea50dddd14080b",
+          "revision": "e358897b-8d22-47cd-922b-1db83d2f5389",
+          "inputFingerprint": "cfad8eb9b24db2172712b4c6e5c74aad46bf60f3c94f5537496018284a64b461",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "007b0d9b-8d40-4cd3-b49f-22c6467cb753-2",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/0becf735-7558-458a-823e-b8fe872ec6a1/frame-02-at-5s.png",
+          "time": 5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796668753185,
+          "contentHash": "914b2d2a9cb03a73379a9ac21b09a78cf7baaa177c69e3edd87964adf55675ee",
+          "revision": "e358897b-8d22-47cd-922b-1db83d2f5389",
+          "inputFingerprint": "cfad8eb9b24db2172712b4c6e5c74aad46bf60f3c94f5537496018284a64b461",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "007b0d9b-8d40-4cd3-b49f-22c6467cb753-3",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/0becf735-7558-458a-823e-b8fe872ec6a1/frame-03-at-7s.png",
+          "time": 7,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796668753185,
+          "contentHash": "16a77fc1353b8ef5611185fdb29a1fbb18f125aa3a255da67230067ec60f2f11",
+          "revision": "e358897b-8d22-47cd-922b-1db83d2f5389",
+          "inputFingerprint": "cfad8eb9b24db2172712b4c6e5c74aad46bf60f3c94f5537496018284a64b461",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "007b0d9b-8d40-4cd3-b49f-22c6467cb753-4",
+          "image": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/.hyperframes/artifacts/snapshots/0becf735-7558-458a-823e-b8fe872ec6a1/frame-04-at-7.76s.png",
+          "time": 7.76,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796668753185,
+          "contentHash": "52531beb23f2a05f3afbf5ac663d2f6ecb154b64866f3d094bf2433642918a67",
+          "revision": "e358897b-8d22-47cd-922b-1db83d2f5389",
+          "inputFingerprint": "cfad8eb9b24db2172712b4c6e5c74aad46bf60f3c94f5537496018284a64b461",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  }
+}

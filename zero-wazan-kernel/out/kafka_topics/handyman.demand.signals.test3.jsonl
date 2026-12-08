@@ -1,0 +1,1 @@
+{"event_id": "sig-default", "topic": "handyman.demand.signals.test3", "event_type": "handyman.demand.signals.test3", "version": 1, "payload": {}, "occurred_at": "2026-12-08T02:14:11+00:00", "correlation_id": "corr_f52e6756c057", "causation_id": null, "seq": 4}

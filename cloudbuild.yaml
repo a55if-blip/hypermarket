@@ -24,7 +24,10 @@ steps:
     waitFor: ['Build image']
 
   # Deploy to Cloud Run
-  - name: 'gcr.io/google-cloud-sdk'
+  # gcr.io/cloud-builders/gcloud instead of gcr.io/google-cloud-sdk: the gcr.io
+  # Artifact Registry redirection denies cross-project pulls of google-cloud-sdk
+  # ("artifactregistry.repositories.downloadArtifacts denied on projects/google-cloud-sdk").
+  - name: 'gcr.io/cloud-builders/gcloud'
     args: [
       'run', 'deploy', '$_SERVICE_NAME',
       '--image', 'gcr.io/$_PROJECT_ID/$_SERVICE_NAME:latest',
@@ -34,7 +37,8 @@ steps:
       '--port', '8080',
       '--memory', '256Mi',
       '--cpu', '1',
-      '--max-instances', '10',
+      '--min-instances', '1',
+      '--max-instances', '1',
     ]
     id: 'Deploy to Cloud Run'
     waitFor: ['Push image']

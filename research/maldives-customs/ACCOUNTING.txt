@@ -1,0 +1,9 @@
+Data throughput result:
+- Source files discovered: 2  (imports_2024.csv, listings_unified.csv)
+- Source files changed since last run: none (idempotent no-op)
+- Customs rows mapped to a chunk: 10,919
+- Listings processed: 597  ->  derived rows written: 597
+- Chunks produced: 19  |  Unmapped: 77 (13%)
+- Price-comparison groups (all chunks): 31
+- Runtime: 0.54s
+- Correctness gate: listings 597==597 PASS | customs CIF 6,528,041,878==6,528,041,878 PASS | manifest PASS

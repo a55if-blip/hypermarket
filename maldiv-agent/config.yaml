@@ -1,0 +1,39 @@
+# Mal.Div inventory agent configuration — user-facing settings live here.
+
+targets:
+  base_url: https://ibay.com.mv
+  categories:
+    - https://ibay.com.mv/electronics-b2.html
+    - https://ibay.com.mv/home-theater-media-players-b21.html
+    - https://ibay.com.mv/mobile-phones-accessories-b3.html
+  # Optional: seller profile URLs on OTHER platforms. Only public business/store
+  # pages you explicitly add. Never auto-discover or de-anonymise a person.
+  external_seller_profiles: []
+
+crawl:
+  user_agent: "MalDivInventoryBot/1.0 (+public marketplace inventory research)"
+  delay_seconds: 1.5
+  timeout_seconds: 25
+  max_pages_per_category: 5
+  fetch_product_details: true
+  respect_robots_txt: true
+  # robots.txt disallows /files/ and /img/ — image URLs are stored, never fetched.
+  download_images: false
+
+filters:
+  required_keywords: []
+  blocked_keywords: ["porn", "escort"]
+
+storage:
+  provider: sqlite
+  sqlite_path: data/inventory.sqlite3
+
+ai:
+  enabled: false
+  model: gemini-2.0-flash-lite
+  batch_size: 5
+  rate_limit_seconds: 7
+
+priorities:
+  - "Maldives market relevance"
+  - "Clear condition and price"

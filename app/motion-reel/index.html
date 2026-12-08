@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #ffffff;
+        --surface: #f2f2f7;
+        --ink: #1d1d1f;
+        --muted: #5a5a60;
+        --line: #d8d8de;
+        --line-soft: #ececf1;
+        --accent: #0071e3;
+        --positive: #157347;
+        --danger: #bf3f32;
+        --radius: 18px;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+        --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font);
+        color: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(1100px 540px at 82% -12%, rgba(0, 113, 227, 0.1), transparent 62%),
+          radial-gradient(900px 500px at 8% 112%, rgba(191, 63, 50, 0.07), transparent 60%),
+          var(--ground);
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .scene__inner {
+        width: 1400px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 44px;
+      }
+      .kicker {
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .caption {
+        font-size: 28px;
+        color: var(--muted);
+        letter-spacing: -0.01em;
+      }
+      .reel-label {
+        position: absolute;
+        left: 96px;
+        bottom: 72px;
+        font-family: var(--mono);
+        font-size: 28px;
+        color: var(--muted);
+      }
+
+      /* 1 · control cluster */
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: center;
+      }
+      .pill {
+        min-height: 76px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 34px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        box-shadow: var(--shadow-sm);
+      }
+      .pill.is-pressed {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .focus-ring {
+        outline: 4px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      /* 2 · atoll layer */
+      .atoll-map {
+        width: 1200px;
+        height: 480px;
+      }
+      .atoll-shape {
+        fill: rgba(29, 29, 31, 0.08);
+        stroke: var(--ink);
+        stroke-width: 2;
+      }
+      .partner-node {
+        fill: var(--ink);
+        opacity: 0.35;
+      }
+
+      /* 3 · live card */
+      .live-card {
+        width: 980px;
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 26px;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid var(--line-soft);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+      }
+      .live-card__media {
+        min-height: 240px;
+        border-radius: 12px;
+        background: linear-gradient(160deg, #e5e7eb, #cbd5e1);
+        position: relative;
+      }
+      .live-card__tag {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #111827;
+        color: #fff;
+        font-size: 28px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .live-card__body {
+        display: flex;
+        flex-direction: column;
+        padding: 8px 4px;
+      }
+      .live-card__cat {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #0f766e;
+      }
+      .live-card__title {
+        margin-top: 10px;
+        font-size: 36px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .live-card__meta {
+        margin-top: 14px;
+        display: flex;
+        gap: 22px;
+        font-size: 28px;
+        color: var(--muted);
+      }
+      .live-card__bottom {
+        margin-top: auto;
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+      }
+      .live-card__price {
+        font-size: 38px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .flags {
+        display: flex;
+        gap: 10px;
+      }
+      .flag {
+        font-size: 28px;
+        font-weight: 700;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: #f3f4f6;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .flag--fresh {
+        background: #ecfdf5;
+        color: #065f46;
+      }
+      .flag--hot {
+        background: #fff1f2;
+        color: #9f1239;
+      }
+
+      /* 4 · drawer */
+      .drawer-demo {
+        position: relative;
+        width: 1200px;
+        height: 520px;
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+        box-shadow: inset 0 0 0 1px var(--line-soft);
+      }
+      .drawer__scrim {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.32);
+      }
+      .drawer__panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 460px;
+        background: #fff;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        box-shadow: var(--shadow);
+      }
+      .drawer__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 30px;
+        font-weight: 700;
+      }
+      .icon-btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #fff;
+        font-size: 26px;
+        display: grid;
+        place-items: center;
+      }
+      .cart-item {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 18px;
+        padding: 16px;
+        border: 1px solid var(--line-soft);
+        border-radius: 14px;
+        align-items: center;
+      }
+      .cart-item__thumb {
+        width: 110px;
+        height: 96px;
+        border-radius: 10px;
+        background: linear-gradient(160deg, #e5e7eb, #cbd5e1);
+      }
+      .cart-item__title {
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+      .cart-item__meta {
+        margin-top: 6px;
+        font-size: 28px;
+        color: var(--muted);
+      }
+      .drawer__foot {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        font-size: 28px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- 1 · control cluster -->
+      <section id="scene-controls" class="clip scene" data-start="0" data-duration="2.5" data-track-index="0" data-track-kind="graphics">
+        <div class="scene__inner">
+          <p id="cap-controls" class="kicker">organism-guide</p>
+          <div id="controls" class="controls">
+            <div id="pill-pause" class="pill">Pause Adaptation</div>
+            <div id="pill-motion" class="pill">Reduced Motion</div>
+            <div id="pill-contrast" class="pill">High Contrast</div>
+            <div id="pill-reset" class="pill">Reset Organism</div>
+          </div>
+          <p id="cap-controls-2" class="caption">Pill surfaces · pressed state · focus ring</p>
+        </div>
+      </section>
+
+      <!-- 2 · atoll selection -->
+      <section id="scene-atolls" class="clip scene" data-start="2.5" data-duration="2.5" data-track-index="1" data-track-kind="graphics">
+        <div class="scene__inner">
+          <p id="cap-atolls" class="kicker">organism-guide · atoll layer</p>
+          <svg id="atoll-map" class="atoll-map" viewBox="0 0 1200 480" role="img" aria-label="Atoll selection">
+            <ellipse id="atoll-a" class="atoll-shape" cx="250" cy="240" rx="170" ry="110" />
+            <ellipse id="atoll-b" class="atoll-shape" cx="600" cy="220" rx="190" ry="130" />
+            <ellipse id="atoll-c" class="atoll-shape" cx="950" cy="250" rx="160" ry="100" />
+            <circle id="dot-a" class="partner-node" cx="250" cy="240" r="9" />
+            <circle id="dot-b" class="partner-node" cx="600" cy="220" r="12" />
+            <circle id="dot-c" class="partner-node" cx="950" cy="250" r="9" />
+          </svg>
+          <p id="cap-atolls-2" class="caption">Hover fill · selected stroke · focus ring</p>
+        </div>
+      </section>
+
+      <!-- 3 · live feed card -->
+      <section id="scene-card" class="clip scene" data-start="5" data-duration="2.5" data-track-index="2" data-track-kind="graphics">
+        <div class="scene__inner">
+          <p id="cap-card" class="kicker">marketplace · live feed</p>
+          <article id="live-card" class="live-card">
+            <div class="live-card__media">
+              <span class="live-card__tag">camera</span>
+            </div>
+            <div class="live-card__body">
+              <p class="live-card__cat">electronics</p>
+              <h2 class="live-card__title">Sony A7 IV body, lightly used</h2>
+              <p class="live-card__meta"><span>Malé</span><span>Condition: used</span><span>Seller: not stated</span></p>
+              <div class="live-card__bottom">
+                <p class="live-card__price">MVR 42,900</p>
+                <div class="flags">
+                  <span class="flag flag--fresh">fresh</span>
+                  <span class="flag flag--hot">hot</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <p id="cap-card-2" class="caption">Hover lift · focus ring · null price</p>
+        </div>
+      </section>
+
+      <!-- 4 · drawer + worst case -->
+      <section id="scene-drawer" class="clip scene" data-start="7.5" data-duration="2.5" data-track-index="3" data-track-kind="graphics">
+        <div class="scene__inner">
+          <p id="cap-drawer" class="kicker">marketplace · cart drawer</p>
+          <div id="drawer-demo" class="drawer-demo">
+            <div id="drawer-scrim" class="drawer__scrim"></div>
+            <aside id="drawer-panel" class="drawer__panel">
+              <header class="drawer__head">
+                <span>Your cart</span>
+                <button id="drawer-close" class="icon-btn" aria-label="Close cart">✕</button>
+              </header>
+              <div class="cart-item">
+                <div class="cart-item__thumb"></div>
+                <div>
+                  <p class="cart-item__title">SuperAndyUltraMegaCameraLensBundleLimitedEditionWithExtras</p>
+                  <p class="cart-item__meta">1 item · MVR 12,500</p>
+                </div>
+              </div>
+              <footer class="drawer__foot"><span>Subtotal</span><span>MVR 12,500</span></footer>
+            </aside>
+          </div>
+          <p id="cap-drawer-2" class="caption">Focus trap · long titles wrap · Escape</p>
+        </div>
+      </section>
+
+      <p id="reel-label" class="reel-label">ibay-com-mv · motion reel</p>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // 1 · controls (0 - 2.5s)
+      tl.from("#controls .pill",
+        { y: 26, duration: 0.42, stagger: 0.07, ease: "power3.out" }, 0.05);
+      tl.to("#pill-motion", {
+        backgroundColor: "#0071e3", borderColor: "#0071e3", color: "#ffffff",
+        duration: 0.26, ease: "power2.out"
+      }, 1.35);
+      tl.to("#pill-motion", {
+        boxShadow: "0 0 0 4px #ffffff, 0 0 0 8px #0071e3",
+        duration: 0.2
+      }, 1.65);
+      tl.to("#pill-motion", { boxShadow: "none", duration: 0.2 }, 2.1);
+
+      // 2 · atolls (2.5 - 5s)
+      tl.fromTo("#atoll-map", { opacity: 0, scale: 0.97 },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 2.6);
+      tl.fromTo("#cap-atolls, #cap-atolls-2",
+        { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.6);
+      tl.to("#atoll-b", { fill: "rgba(29,29,31,0.24)", strokeWidth: 4, duration: 0.35 }, 3.3);
+      tl.to("#dot-b", { opacity: 1, duration: 0.3 }, 3.55);
+      tl.to("#atoll-b", { stroke: "#0071e3", duration: 0.25 }, 4.05);
+      tl.to("#atoll-b", { stroke: "#1d1d1f", duration: 0.25 }, 4.5);
+
+      // 3 · live card (5 - 7.5s)
+      tl.fromTo("#live-card", { y: 32, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 5.1);
+      tl.fromTo("#cap-card, #cap-card-2",
+        { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.1);
+      tl.to("#live-card", {
+        y: -4, boxShadow: "0 18px 44px rgba(0,0,0,0.14)",
+        borderColor: "#0071e3", duration: 0.3, ease: "power2.out"
+      }, 6.0);
+      tl.to("#live-card", {
+        boxShadow: "0 0 0 4px rgba(0,113,227,0.18), 0 10px 30px rgba(0,0,0,0.08)",
+        duration: 0.25
+      }, 6.3);
+
+      // 4 · drawer (7.5 - 10s)
+      tl.fromTo("#drawer-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.6);
+      tl.fromTo("#drawer-panel", { x: 460, opacity: 0.5 },
+        { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 7.6);
+      tl.fromTo("#cap-drawer, #cap-drawer-2",
+        { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.6);
+      tl.to("#drawer-close", {
+        boxShadow: "0 0 0 3px #ffffff, 0 0 0 7px #0071e3", duration: 0.25
+      }, 8.4);
+      tl.fromTo("#reel-label", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

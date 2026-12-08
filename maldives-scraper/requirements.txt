@@ -1,0 +1,9 @@
+# Stdlib only for the core path (urllib, json, re, sqlite3).
+# Optional: AI enrichment
+python-dotenv>=1.2.4
+pyyaml==6.0.2
+# Optional: Gemini enrichment
+requests>=2.34.2
+# Optional: JS-rendered sources (online.mv) only
+# playwright==1.40.0
+# firecrawl-py==4.54.0

@@ -1,0 +1,69 @@
+# Maldives Customs Service — data file map (/d/ links from /Statistics)
+# Extracted 2026-12-01 via direct HTTP; firecrawl-map equivalent
+# Total: 60 files (30 import, 30 export)
+
+/d/-stat-yearbooks-import-TOTAL IMPORTS 2006.xls
+/d/TOTAL EXPORTS 2009.xls
+/d/TOTAL IMPORTS 2007.xls
+/d/TOTAL IMPORTS 2008.xls
+/d/Total Export 2017.xlsx
+/d/Total Export 2019 (Jan-Dec).xlsx
+/d/Total Export 2020.xlsx
+/d/Total Export 2021.xlsx
+/d/Total Export 2022 Jan-Dec .xlsx
+/d/Total Export 2024.xlsx
+/d/Total Export 2025 - January.xlsx
+/d/Total Export 2025 2.xlsx
+/d/Total Export 2025 3.xlsx
+/d/Total Export 2025 JAN-JUN.xlsx
+/d/Total Export 2025.xlsx
+/d/Total Export 2026 1.xlsx
+/d/Total Export 2026 2.xlsx
+/d/Total Export 2026 3.xlsx
+/d/Total Export 2026 4.xlsx
+/d/Total Export JAN-MAY 2023.xlsx
+/d/Total Exports 2006.xls
+/d/Total Exports 2007.xls
+/d/Total Exports 2008.xls
+/d/Total Exports 2010.xlsx
+/d/Total Exports 2011.xlsx
+/d/Total Exports 2012.xlsx
+/d/Total Exports 2013.xlsx
+/d/Total Exports 2014.xlsx
+/d/Total Exports 2015.xlsx
+/d/Total Exports 2016.xlsx
+/d/Total Exports 2018.xlsx
+/d/Total Exports 2025 JAN-OCT.xlsx
+/d/Total Import 2017.xlsx
+/d/Total Import 2019 (Jan-Dec).xlsx
+/d/Total Import 2020.xlsx
+/d/Total Import 2021.xlsx
+/d/Total Import 2022.xlsx
+/d/Total Import 2023 JAN-JUNE.xlsx
+/d/Total Import 2023.xlsx
+/d/Total Import 2024.xlsx
+/d/Total Import 2025 -January.xlsx
+/d/Total Import 2025 2.xlsx
+/d/Total Import 2025 3.xlsx
+/d/Total Import 2025 JAN-JUN.xlsx
+/d/Total Import 2025.xlsx
+/d/Total Import 2026 2.xlsx
+/d/Total Import 2026 3.xlsx
+/d/Total Import 2026 4.xlsx
+/d/Total Import 2026 5.xlsx
+/d/Total Imports 2009.xls
+/d/Total Imports 2010.xlsx
+/d/Total Imports 2011 (1).xlsx
+/d/Total Imports 2012 (3).xlsx
+/d/Total Imports 2013 (3).xls
+/d/Total Imports 2014 (4).xlsx
+/d/Total Imports 2015 (updated) (4).xlsx
+/d/Total Imports 2016.xlsx
+/d/Total Imports 2018.xlsx
+/d/Total Imports 2025 JAN-OCT.xlsx
+/d/Total_Export 2023.xlsx
+
+# Company-directory surfaces (discovered under /Business/Brokers)
+/d/Customs%20Broker%20List%20-%20Active.pdf
+/d/BROKER%20Course%20COMPLETED%20-%20up%20to%202025.pdf
+/eServices/Brokers/b-broker-list?action=Tariff&controller=EServices

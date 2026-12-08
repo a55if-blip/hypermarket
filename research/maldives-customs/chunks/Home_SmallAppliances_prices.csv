@@ -1,0 +1,8 @@
+tier,match_key,condition,n_offers,min_mvr,max_mvr,median_mvr,spread_pct,sellers
+T2,10l,New,2,1250,1850,1550,48.0,Foxphaz(no phone) ; Foxphaz(no phone)
+T1,espresso coffee machine,New,2,1500,1950,1725,30.0,Foxphaz(no phone) ; Foxphaz(no phone)
+T2,coffee + espresso + machine,New,2,1500,1950,1725,30.0,Foxphaz(no phone) ; Foxphaz(no phone)
+T1,airpot 2l sonifer,New,2,750,890,820,18.7,Foxphaz(no phone) ; Foxphaz(no phone)
+T2,2l,New,2,750,890,820,18.7,Foxphaz(no phone) ; Foxphaz(no phone)
+T1,raf hair trimmer clipper,New,2,290,320,305,10.3,Not stated(no phone) ; Not stated(no phone)
+T2,hair + raf + trimmer,New,2,290,320,305,10.3,Not stated(no phone) ; Not stated(no phone)

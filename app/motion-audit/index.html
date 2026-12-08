@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <style>
+      html, body { width: 1920px; height: 1080px; overflow: hidden; }
+      #root { position: relative; width: 100%; height: 100%; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene__label {
+        position: absolute; left: 48px; top: 40px; z-index: 300;
+        font: 600 24px/1 var(--font); letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--ink);
+        background: #fff; padding: 10px 16px; border-radius: 999px;
+        box-shadow: var(--sh);
+      }
+      #s4 { display: flex; align-items: center; justify-content: center; }
+      #s1 { z-index: 1; }
+      #s2, #s3, #s4 { z-index: 10; }
+      .audit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 140px 48px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8"
+         data-width="1920" data-height="1080">
+
+      <!-- 0-2s · drawer, open state -->
+      <section id="s1" class="clip scene" data-start="0" data-duration="2"
+               data-track-index="0" data-track-kind="graphics">
+        <p class="scene__label">audit · drawer open</p>
+        <div class="drawer is-open">
+          <div class="drawer__scrim"></div>
+          <aside class="drawer__panel" role="dialog" aria-modal="true" tabindex="-1">
+            <header class="drawer__head">
+              <h2>Your cart</h2>
+              <button class="icon-btn" type="button" aria-label="Close cart">✕</button>
+            </header>
+            <div class="drawer__body">
+              <div class="cart-item">
+                <img src="assets/thumb.svg" alt="" />
+                <div>
+                  <a class="cart-item__title" href="#">SuperAndyUltraMegaCameraLensBundleLimitedEditionWithExtras</a>
+                  <p class="cart-item__meta">1 item · MVR 12,500</p>
+                </div>
+                <div class="cart-item__end">
+                  <p class="cart-item__price">MVR 12,500</p>
+                  <button class="btn btn--ghost" type="button">Remove</button>
+                </div>
+              </div>
+            </div>
+            <footer class="drawer__foot">
+              <p><span>Subtotal</span><strong>MVR 12,500</strong></p>
+              <a class="btn btn--primary btn--block" href="#">View cart</a>
+            </footer>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2-4s · sell modal, open state -->
+      <section id="s2" class="clip scene" data-start="2" data-duration="2"
+               data-track-index="1" data-track-kind="graphics">
+        <p class="scene__label">audit · modal open</p>
+        <div class="modal is-open">
+          <div class="modal__scrim"></div>
+          <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
+            <header class="modal__head">
+              <h2 id="sellTitle">Post something to the market</h2>
+              <button class="icon-btn" type="button" aria-label="Close">✕</button>
+            </header>
+            <div style="padding: 16px 26px 26px; display: grid; gap: 14px;">
+              <label class="field">Title <input type="text" value="Handmade lacquer box from Baa Atoll" /></label>
+              <label class="field">Price (MVR) <input type="text" value="1,250.00" /></label>
+              <button class="btn btn--primary btn--block" type="button">Publish listing</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-6s · worst-case card grid -->
+      <section id="s3" class="clip scene" data-start="4" data-duration="2"
+               data-track-index="2" data-track-kind="graphics">
+        <p class="scene__label">audit · worst-case cards</p>
+        <div class="audit-grid">
+          <article class="live-card">
+            <div class="live-card__media"><span class="live-card__tag">camera</span></div>
+            <div class="live-card__body">
+              <p class="live-card__cat">electronics</p>
+              <h2 class="live-card__title">SuperAndyUltraMegaCameraLensBundleLimitedEditionWithExtrasAndMore</h2>
+              <p class="live-card__meta"><span>Malé</span><span>Seller: not stated</span></p>
+              <div class="live-card__bottom">
+                <p class="live-card__price is-unpriced">Price not listed</p>
+                <div class="live-card__flags"><span class="lf-flag lf-flag--fresh">fresh</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="live-card">
+            <div class="live-card__media"><span class="live-card__tag">home</span></div>
+            <div class="live-card__body">
+              <p class="live-card__cat">home</p>
+              <h2 class="live-card__title">Coconut shell bowl set</h2>
+              <p class="live-card__meta"><span>Hithadhoo</span><span>MVR 450</span></p>
+              <div class="live-card__bottom">
+                <p class="live-card__price">MVR 450</p>
+                <div class="live-card__flags"><span class="lf-flag lf-flag--hot">hot</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="live-card">
+            <div class="live-card__media"><span class="live-card__tag">fashion</span></div>
+            <div class="live-card__body">
+              <p class="live-card__cat">fashion</p>
+              <h2 class="live-card__title">Maldivian fish-pattern shirt</h2>
+              <p class="live-card__meta"><span>Fuvahmulah</span><span>Seller: Island Threads</span></p>
+              <div class="live-card__bottom">
+                <p class="live-card__price">MVR 320</p>
+                <div class="live-card__flags"><span class="lf-flag">new</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6-8s · seller catalog panel -->
+      <section id="s4" class="clip scene" data-start="6" data-duration="2"
+               data-track-index="3" data-track-kind="graphics">
+        <p class="scene__label">audit · seller shelves</p>
+        <div class="live-panel" style="width:520px;">
+          <p class="eyebrow">Seller shelves</p>
+          <h2 class="live-panel__title">On the shelf</h2>
+          <label class="catalog-filter">
+            <select aria-label="Filter shelves by seller">
+              <option>All sellers</option>
+              <option>fihaara (30)</option>
+              <option>STO Pharmacy (1)</option>
+            </select>
+          </label>
+          <label class="catalog-filter">
+            <select aria-label="Filter shelves by price">
+              <option>Any price</option>
+              <option>MVR 1,000–10,000</option>
+            </select>
+          </label>
+          <label class="catalog-filter">
+            <select aria-label="Filter shelves by island">
+              <option>All islands</option>
+              <option>Male City/Male (30)</option>
+            </select>
+          </label>
+          <label class="catalog-filter">
+            <input type="search" placeholder="Filter by seller, island or item…" aria-label="Filter seller shelves" />
+          </label>
+          <div class="catalog-hist">
+            <button type="button" class="catalog-hist__row"><span class="catalog-hist__label">5–10k</span><span class="catalog-hist__track"><span class="catalog-hist__fill" style="width:100%"></span></span><span class="catalog-hist__count">12</span></button>
+            <button type="button" class="catalog-hist__row"><span class="catalog-hist__label">10–25k</span><span class="catalog-hist__track"><span class="catalog-hist__fill" style="width:42%"></span></span><span class="catalog-hist__count">5</span></button>
+          </div>
+          <p class="live-panel__note">Showing 2 of 30 items</p>
+          <div class="catalog-shelves">
+            <a class="catalog-item" href="#">
+              <span class="catalog-item__price">MVR 7,399.00</span>
+              <span class="catalog-item__title">JBL PartyBox 120 portable speaker</span>
+              <span class="catalog-item__seller">fihaara · Male City/Male</span>
+            </a>
+            <a class="catalog-item" href="#">
+              <span class="catalog-item__price is-unpriced">not listed</span>
+              <span class="catalog-item__title">SuperAndyUltraMegaCameraLensBundleLimitedEditionWithExtras</span>
+              <span class="catalog-item__seller">MvMobile · island not stated</span>
+            </a>
+          </div>
+          <button class="catalog-more" type="button">Load more (2 of 30)</button>
+          <p class="live-panel__note">Latest events from the Zero Wazan seller catalog topic.</p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s1 .drawer__panel", { x: 12 }, { x: 0, duration: 0.4, ease: "power2.out" }, 0.2);
+      tl.fromTo("#s2 .modal__panel", { y: 8 }, { y: 0, duration: 0.4, ease: "power2.out" }, 2.2);
+      tl.fromTo("#s3 .live-card", { opacity: 0.6 }, { opacity: 1, duration: 0.5, stagger: 0.08 }, 4.2);
+      tl.fromTo("#s4 .catalog-item", { y: 10, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08 }, 6.2);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Node (organism-guide tests)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify matrix (Rust workspace + every Python suite)
+        run: ./scripts/verify.sh --quiet
+
+  motion-audit:
+    # Browser-rendered audit of the app CSS fixture; needs Chrome on the runner.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Ensure HyperFrames browser
+        working-directory: app/motion-audit
+        run: npx --yes hyperframes@0.10.20 browser ensure
+
+      - name: Motion audit (layout, contrast, motion)
+        working-directory: app/motion-audit
+        run: npx --yes hyperframes@0.10.20 check

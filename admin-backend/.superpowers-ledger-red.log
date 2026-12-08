@@ -1,0 +1,52 @@
+   Compiling libsqlite3-sys v0.39.1
+   Compiling rusqlite v0.41.1
+   Compiling admin-backend v0.1.0 (/Users/asifm/Documents/Craft Anything/ibay-com-mv/admin-backend)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.39s
+     Running tests/ledger_store_events.rs (/Users/asifm/Documents/Craft Anything/ibay-com-mv/target/debug/build/admin-backend/0ed90841bce8d97d/out/ledger_store_events-0ed90841bce8d97d)
+
+running 5 tests
+test append_journal_emits_atomic_balanced_ledger_entry_event ... FAILED
+test event_failure_rolls_back_ledger_audit_and_event ... FAILED
+test append_only_and_a6_triggers_are_present_and_enforced ... FAILED
+test append_reversal_emits_atomic_ledger_reversal_event ... FAILED
+test create_account_emits_atomic_ledger_account_event ... FAILED
+
+failures:
+
+---- append_journal_emits_atomic_balanced_ledger_entry_event stdout ----
+
+thread 'append_journal_emits_atomic_balanced_ledger_entry_event' (5990521) panicked at admin-backend/tests/ledger_store_events.rs:25:55:
+called `Result::unwrap()` on an `Err` value: Db("UNIQUE constraint failed: admin_audit.id")
+
+---- event_failure_rolls_back_ledger_audit_and_event stdout ----
+
+thread 'event_failure_rolls_back_ledger_audit_and_event' (5990525) panicked at admin-backend/tests/ledger_store_events.rs:144:73:
+called `Result::unwrap_err()` on an `Ok` value: Object {"account": Object {"class": String("operating"), "currency": String("MVR"), "id": String("cash"), "kind": String("asset"), "legal_entity": String("wazan")}, "ok": Bool(true)}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- append_only_and_a6_triggers_are_present_and_enforced stdout ----
+
+thread 'append_only_and_a6_triggers_are_present_and_enforced' (5990522) panicked at admin-backend/tests/ledger_store_events.rs:25:55:
+called `Result::unwrap()` on an `Err` value: Db("UNIQUE constraint failed: admin_audit.id")
+
+---- append_reversal_emits_atomic_ledger_reversal_event stdout ----
+
+thread 'append_reversal_emits_atomic_ledger_reversal_event' (5990523) panicked at admin-backend/tests/ledger_store_events.rs:25:55:
+called `Result::unwrap()` on an `Err` value: Db("UNIQUE constraint failed: admin_audit.id")
+
+---- create_account_emits_atomic_ledger_account_event stdout ----
+
+thread 'create_account_emits_atomic_ledger_account_event' (5990524) panicked at admin-backend/tests/ledger_store_events.rs:29:43:
+called `Result::unwrap()` on an `Err` value: SqliteFailure(Error { code: Unknown, extended_code: 1 }, Some("no such table: events"))
+
+
+failures:
+    append_journal_emits_atomic_balanced_ledger_entry_event
+    append_only_and_a6_triggers_are_present_and_enforced
+    append_reversal_emits_atomic_ledger_reversal_event
+    create_account_emits_atomic_ledger_account_event
+    event_failure_rolls_back_ledger_audit_and_event
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test ledger_store_events`

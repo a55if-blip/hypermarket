@@ -1,0 +1,3 @@
+{"event_id": "sig-0", "topic": "handyman.demand.signals.test2", "event_type": "handyman.demand.signals.test2", "version": 1, "payload": {}, "occurred_at": "2026-12-08T02:14:11+00:00", "correlation_id": "corr_44f1c645a6fb", "causation_id": null, "seq": 1}
+{"event_id": "sig-1", "topic": "handyman.demand.signals.test2", "event_type": "handyman.demand.signals.test2", "version": 1, "payload": {}, "occurred_at": "2026-12-08T02:14:11+00:00", "correlation_id": "corr_d37328b5e672", "causation_id": null, "seq": 2}
+{"event_id": "sig-2", "topic": "handyman.demand.signals.test2", "event_type": "handyman.demand.signals.test2", "version": 1, "payload": {}, "occurred_at": "2026-12-08T02:14:11+00:00", "correlation_id": "corr_ec27bc11aee1", "causation_id": null, "seq": 3}

@@ -166,8 +166,9 @@ class StreamServerCase(unittest.TestCase):
         self.assertEqual(status, 200)
         lines = self._jsonl_lines(topic)
         found = [l for l in lines if l["event_id"] == "sig-default"]
-        self.assertTrue(found, "envelope should be appended with a default observed_at")
-        self.assertIsNotNone(found[0].get("observed_at"))
+        self.assertTrue(found, "envelope should be appended with a default occurred_at")
+        self.assertIsNotNone(found[0].get("occurred_at"),
+                             "validate_envelope normalizes occurred_at")
 
 
 class ForwardDemandSignalCase(unittest.TestCase):
@@ -229,6 +230,218 @@ class SignalEventIdCase(unittest.TestCase):
         a = _signal_event_id({"contact_name": "Aminath"})
         b = _signal_event_id({"contact_name": "Aminathu"})
         self.assertNotEqual(a, b)
+
+
+class CatalogTopicCase(unittest.TestCase):
+    """latest_catalog reads the JSONL topic and never invents prices."""
+
+    def test_latest_catalog_dedupes_filters_orders_and_limits(self):
+        import tempfile
+
+        import stream_server as ss
+
+        with tempfile.TemporaryDirectory() as tmp:
+            original = ss.INGEST_OUT_DIR
+            ss.INGEST_OUT_DIR = Path(tmp)
+            try:
+                def emit(event_id, seller, title, price):
+                    ss._append_jsonl("maldiv.live.seller.catalog", {
+                        "topic": "maldiv.live.seller.catalog", "event_id": event_id,
+                        "payload": {"seller_id": seller, "title": title,
+                                    "price_mvr": price,
+                                    "price_label": "not listed" if price is None else "MVR x"}})
+
+                emit("catalog:1", "seller_a", "Priced", 100.0)
+                emit("catalog:2", "seller_a", "Unpriced", None)
+                emit("catalog:1", "seller_a", "Priced v2", 120.0)
+                emit("catalog:3", "seller_b", "Other seller", 50.0)
+                with open(Path(tmp) / "maldiv.live.seller.catalog.jsonl", "a") as fh:
+                    fh.write("{broken json}\n")
+
+                items = ss.latest_catalog()
+                self.assertEqual([i["title"] for i in items], ["Other seller", "Priced v2", "Unpriced"])
+                self.assertEqual([i["title"] for i in ss.latest_catalog("seller_a")], ["Priced v2", "Unpriced"])
+                self.assertEqual(len(ss.latest_catalog(limit=2)), 2)
+                self.assertIsNone(ss.latest_catalog()[2]["price_mvr"])
+            finally:
+                ss.INGEST_OUT_DIR = original
+
+    def test_catalog_sellers_lists_distinct_sellers_and_counts(self):
+        import tempfile
+
+        import stream_server as ss
+
+        with tempfile.TemporaryDirectory() as tmp:
+            original = ss.INGEST_OUT_DIR
+            ss.INGEST_OUT_DIR = Path(tmp)
+            try:
+                def emit(event_id, seller, name):
+                    ss._append_jsonl("maldiv.live.seller.catalog", {
+                        "topic": "maldiv.live.seller.catalog", "event_id": event_id,
+                        "payload": {"seller_id": seller, "seller_name": name, "title": event_id}})
+
+                emit("catalog:a1", "seller_a", "Dhivo")
+                emit("catalog:a2", "seller_a", "Dhivo")
+                emit("catalog:b1", "seller_b", "Island Threads")
+                emit("catalog:a1", "seller_a", "Dhivo")  # duplicate event id
+
+                self.assertEqual(ss.catalog_sellers(), [
+                    {"seller_id": "seller_a", "seller_name": "Dhivo", "items": 2},
+                    {"seller_id": "seller_b", "seller_name": "Island Threads", "items": 1},
+                ])
+                self.assertEqual(len(ss.latest_catalog("seller_b")), 1)
+                self.assertEqual(ss.latest_catalog("nobody"), [])
+            finally:
+                ss.INGEST_OUT_DIR = original
+
+
+    def test_catalog_islands_lists_distinct_islands_and_filters(self):
+        import tempfile
+
+        import stream_server as ss
+
+        with tempfile.TemporaryDirectory() as tmp:
+            original = ss.INGEST_OUT_DIR
+            ss.INGEST_OUT_DIR = Path(tmp)
+            try:
+                def emit(event_id, seller, island):
+                    ss._append_jsonl("maldiv.live.seller.catalog", {
+                        "topic": "maldiv.live.seller.catalog", "event_id": event_id,
+                        "payload": {"seller_id": seller, "seller_name": seller,
+                                    "island": island, "title": event_id}})
+
+                emit("catalog:a1", "seller_a", "Male")
+                emit("catalog:a2", "seller_a", "Male")
+                emit("catalog:b1", "seller_b", "Hithadhoo")
+                emit("catalog:c1", "seller_c", None)
+
+                self.assertEqual(ss.catalog_islands(), [
+                    {"island": "Hithadhoo", "items": 1},
+                    {"island": "Male", "items": 2},
+                ])
+                male = ss.latest_catalog(island="Male")
+                self.assertEqual(len(male), 2)
+                self.assertEqual({i["title"] for i in male}, {"catalog:a1", "catalog:a2"})
+                self.assertEqual(ss.latest_catalog(island="Nowhere"), [])
+            finally:
+                ss.INGEST_OUT_DIR = original
+
+
+    def test_catalog_filters_and_price_range(self):
+        import tempfile
+
+        import stream_server as ss
+
+        with tempfile.TemporaryDirectory() as tmp:
+            original = ss.INGEST_OUT_DIR
+            ss.INGEST_OUT_DIR = Path(tmp)
+            try:
+                def emit(event_id, seller, island, price):
+                    ss._append_jsonl("maldiv.live.seller.catalog", {
+                        "topic": "maldiv.live.seller.catalog", "event_id": event_id,
+                        "payload": {"seller_id": seller, "seller_name": seller,
+                                    "island": island, "price_mvr": price,
+                                    "title": event_id}})
+
+                emit("catalog:1", "seller_a", "Male", 100.0)
+                emit("catalog:2", "seller_a", "Male", 5000.0)
+                emit("catalog:3", "seller_b", "Hithadhoo", None)
+
+                filters = ss.catalog_filters()
+                self.assertEqual([s["seller_id"] for s in filters["sellers"]],
+                                 ["seller_a", "seller_b"])
+                self.assertEqual(filters["islands"],
+                                 [{"island": "Hithadhoo", "items": 1},
+                                  {"island": "Male", "items": 2}])
+
+                self.assertEqual({i["title"] for i in ss.latest_catalog(min_price=200)},
+                                 {"catalog:2"})
+                self.assertEqual({i["title"] for i in ss.latest_catalog(max_price=1000)},
+                                 {"catalog:1"})
+                # A price range excludes unknown prices: they cannot be proven inside it.
+                self.assertEqual(
+                    {i["title"] for i in ss.latest_catalog(min_price=50, max_price=6000)},
+                    {"catalog:1", "catalog:2"})
+
+                self.assertIsNone(ss._price_param({}, "min_price"))
+                with self.assertRaises(ValueError):
+                    ss._price_param({"min_price": ["abc"]}, "min_price")
+                with self.assertRaises(ValueError):
+                    ss._price_param({"min_price": ["-1"]}, "min_price")
+            finally:
+                ss.INGEST_OUT_DIR = original
+
+
+    def test_catalog_pagination_and_price_histogram(self):
+        import tempfile
+
+        import stream_server as ss
+
+        with tempfile.TemporaryDirectory() as tmp:
+            original = ss.INGEST_OUT_DIR
+            ss.INGEST_OUT_DIR = Path(tmp)
+            try:
+                for idx, price in enumerate([100.0, 5000.0, 12000.0, None], start=1):
+                    ss._append_jsonl("maldiv.live.seller.catalog", {
+                        "topic": "maldiv.live.seller.catalog",
+                        "event_id": f"catalog:{idx}",
+                        "payload": {"seller_id": "s", "seller_name": "S", "island": "Male",
+                                    "price_mvr": price, "title": f"Item {idx}"}})
+
+                first = ss.catalog_page(limit=2, offset=0)
+                self.assertEqual((first["count"], first["total"], first["next_offset"]),
+                                 (2, 4, 2))
+                second = ss.catalog_page(limit=2, offset=2)
+                self.assertIsNone(second["next_offset"])
+                self.assertEqual(len(second["items"]), 2)
+                self.assertIsNone(second["items"][-1]["price_mvr"], "unpriced sorts last")
+
+                by_label = {b["label"]: b["count"] for b in ss.price_histogram()}
+                self.assertEqual(by_label["≤1k"], 1)
+                self.assertEqual(by_label["5–10k"], 1)   # 5000 is the 5-10k lower bound
+                self.assertEqual(by_label["10–25k"], 1)
+                self.assertEqual(sum(by_label.values()), 3, "unpriced is excluded")
+                self.assertIn("price_histogram", ss.catalog_filters())
+            finally:
+                ss.INGEST_OUT_DIR = original
+
+
+    def test_catalog_keyset_pagination_is_stable_across_inserts(self):
+        import tempfile
+
+        import stream_server as ss
+
+        with tempfile.TemporaryDirectory() as tmp:
+            original = ss.INGEST_OUT_DIR
+            ss.INGEST_OUT_DIR = Path(tmp)
+            try:
+                def emit(event_id, title, price):
+                    ss._append_jsonl("maldiv.live.seller.catalog", {
+                        "topic": "maldiv.live.seller.catalog", "event_id": event_id,
+                        "payload": {"seller_id": "s", "seller_name": "S",
+                                    "title": title, "price_mvr": price}})
+
+                for idx in range(1, 6):
+                    emit(f"catalog:{idx}", f"Item {idx}", 100.0 * idx)
+                full = [item["title"] for item in ss.catalog_items()]
+
+                first = ss.catalog_page(limit=2)
+                # A concurrent insert that sorts BEFORE the cursor must not
+                # duplicate or skip the items already paged past.
+                emit("catalog:0", "Item 0", 50.0)
+                seen = [item["title"] for item in first["items"]]
+                cursor = first["next_cursor"]
+                while cursor:
+                    page = ss.catalog_page(limit=2, cursor=cursor)
+                    seen += [item["title"] for item in page["items"]]
+                    cursor = page["next_cursor"]
+                self.assertEqual(seen, full)
+                self.assertEqual(len(seen), len(set(seen)))
+
+                with self.assertRaises(ValueError):
+                    ss._decode_cursor("not-a-cursor")
+            finally:
+                ss.INGEST_OUT_DIR = original
 
 
 if __name__ == "__main__":

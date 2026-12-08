@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Mal.Div Courier</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Mal.Div · Courier</div>
+  <div id="net" class="net">checking…</div>
+</header>
+
+<main>
+  <!-- Operator setup: stored once, never leaves the device except as a header. -->
+  <section id="setup" class="card hidden">
+    <h2>Sign in to this device</h2>
+    <label>API key
+      <input id="key" type="password" autocomplete="off" placeholder="device key">
+    </label>
+    <label>Location (where you are tapping)
+      <select id="loc"></select>
+    </label>
+    <button id="saveKey" class="btn primary">Save</button>
+    <p class="hint">Keys are hashed by the server. This device stores it locally to
+      sign each scan.</p>
+  </section>
+
+  <!-- The scan surface. -->
+  <section id="scan" class="card hidden">
+    <button id="tapBtn" class="big">Tap a tag</button>
+    <div class="alt">
+      <button id="qrBtn" class="btn">Scan QR photo</button>
+      <button id="manualBtn" class="btn">Enter code</button>
+    </div>
+    <input id="qrFile" type="file" accept="image/*" capture="environment" hidden>
+    <p class="hint" id="cap"></p>
+  </section>
+
+  <!-- Confirm an event against the resolved package. -->
+  <section id="confirm" class="card hidden">
+    <div class="pkg" id="pkgInfo"></div>
+    <label>Event
+      <select id="ev">
+        <option value="PICKED_UP">Picked up</option>
+        <option value="AT_HUB">At hub</option>
+        <option value="LOADED">Loaded</option>
+        <option value="DEPARTED">Departed</option>
+        <option value="ARRIVED">Arrived</option>
+        <option value="OUT_FOR_DELIVERY">Out for delivery</option>
+        <option value="DELIVERED">Delivered</option>
+        <option value="EXCEPTION">Exception</option>
+      </select>
+    </label>
+    <label>Note (optional)
+      <input id="note" type="text" maxlength="120" placeholder="damaged box, refused…">
+    </label>
+    <div class="row">
+      <button id="recordBtn" class="btn primary">Record scan</button>
+      <button id="cancelBtn" class="btn">Cancel</button>
+    </div>
+  </section>
+
+  <!-- Queue and sync state. -->
+  <section id="queue" class="card">
+    <div class="row between">
+      <div><strong id="qCount">0</strong> scans waiting to sync</div>
+      <button id="syncBtn" class="btn">Sync now</button>
+    </div>
+    <ul id="qList" class="qlist"></ul>
+    <p class="hint" id="syncMsg"></p>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

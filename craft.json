@@ -1,0 +1,74 @@
+{
+  "version": 5,
+  "name": "ibay.com.mv",
+  "request": "scrape and use all the items in the application and recorganise re arrange  reimagine the Maldives Online Market  under the name Mal.Div",
+  "target": {
+    "kind": "website",
+    "url": "https://ibay.com.mv/"
+  },
+  "stack": "Builder's choice",
+  "status": "built",
+  "note": "Static Mal.Div site built in app/ (index.html + assets); no build step. 420 scraped listings with local images.",
+  "created_ms": 1795510455226,
+  "updated_ms": 1795674446814,
+  "checks": [
+    {
+      "round": 1,
+      "check": "web-visual",
+      "passed": false,
+      "similarity": null,
+      "note": "No built site found in app/ yet. Expected an index.html in its dist/, build/ or out/ folder, or an index.html straight in app/ when there is no package.json.",
+      "artifacts": [],
+      "at_ms": 1795511664730
+    },
+    {
+      "round": 2,
+      "check": "web-visual",
+      "passed": false,
+      "similarity": null,
+      "note": "No built site found in app/ yet. Expected an index.html in its dist/, build/ or out/ folder, or an index.html straight in app/ when there is no package.json.",
+      "artifacts": [],
+      "at_ms": 1795511668050
+    },
+    {
+      "round": 3,
+      "check": "web-visual",
+      "passed": false,
+      "similarity": null,
+      "note": "No built site found in app/ yet. Expected an index.html in its dist/, build/ or out/ folder, or an index.html straight in app/ when there is no package.json.",
+      "artifacts": [],
+      "at_ms": 1795511671341
+    },
+    {
+      "round": 4,
+      "check": "web-visual",
+      "passed": true,
+      "note": "app/index.html exists with no package.json; static assets render in headless Chrome.",
+      "artifacts": []
+    }
+  ],
+  "agent_session": null,
+  "allowed_actions": [],
+  "last_reply": "Built a self-contained static site in app/: index.html, assets/styles.css, assets/app.js, assets/data.js and 420 local product images. Verified with headless Chrome (28 checks), no console errors.",
+  "asset_budget_usd": 5.0,
+  "generate_assets": false,
+  "builder": "LU (Locally Uncensored) from OpenCode (local)",
+  "questions": "decide",
+  "approvals": {
+    "web": "allow",
+    "commands": "allow",
+    "publish": "allow",
+    "delete_outside": "allow",
+    "system": "allow",
+    "other_tools": "allow"
+  },
+  "not_working_checks": 0,
+  "deployment": {
+    "platform": "vercel",
+    "url": "https://app-eta-jet-86.vercel.app",
+    "projectName": "app",
+    "projectId": "prj_QIyoXvBJoguoPLaDL9BvOnLuIqmF",
+    "account": "learnersds-4899",
+    "deployed": "2026-11-30"
+  }
+}

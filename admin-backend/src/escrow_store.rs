@@ -6,19 +6,24 @@
 //! status column is append-movement-only — SQLite triggers reject backwards
 //! moves so corrections follow the ledger's reversal discipline (FR-012).
 
-use rusqlite::Connection;
+use rusqlite::{Connection, OptionalExtension};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::error::AppError;
+use crate::store::in_immediate_transaction;
 
-/// Obligation lifecycle. Forward edges only; `settled` is terminal.
+/// Maximum accepted idempotency-key length.
+pub const MAX_IDEMPOTENCY_KEY: usize = 128;
+
+/// Obligation lifecycle. Forward edges only; `settled` and `refunded` are terminal.
 pub const STATUS_PENDING_ACCEPTANCE: &str = "pending_acceptance";
 pub const STATUS_ACCEPTED: &str = "accepted";
 pub const STATUS_DISPUTED: &str = "disputed";
 pub const STATUS_CHECKER_APPROVED: &str = "checker_approved";
 pub const STATUS_INSTRUCTION_SENT: &str = "instruction_sent";
 pub const STATUS_SETTLED: &str = "settled";
+pub const STATUS_REFUNDED: &str = "refunded";
 
 /// Rank of each status; a transition may never decrease it (FR-012).
 fn rank(status: &str) -> Option<u8> {
@@ -27,7 +32,7 @@ fn rank(status: &str) -> Option<u8> {
         STATUS_ACCEPTED | STATUS_DISPUTED => Some(1),
         STATUS_CHECKER_APPROVED => Some(2),
         STATUS_INSTRUCTION_SENT => Some(3),
-        STATUS_SETTLED => Some(4),
+        STATUS_SETTLED | STATUS_REFUNDED => Some(4),
         _ => None,
     }
 }
@@ -40,6 +45,7 @@ pub fn allowed(from: &str, to: &str) -> bool {
         (STATUS_PENDING_ACCEPTANCE, STATUS_ACCEPTED)
             | (STATUS_PENDING_ACCEPTANCE, STATUS_DISPUTED)
             | (STATUS_DISPUTED, STATUS_ACCEPTED)
+            | (STATUS_DISPUTED, STATUS_REFUNDED)
             | (STATUS_ACCEPTED, STATUS_CHECKER_APPROVED)
             | (STATUS_CHECKER_APPROVED, STATUS_INSTRUCTION_SENT)
             | (STATUS_INSTRUCTION_SENT, STATUS_SETTLED)
@@ -56,7 +62,7 @@ pub fn ensure_escrow_tables(conn: &Connection) -> Result<(), AppError> {
             currency      TEXT NOT NULL,
             status        TEXT NOT NULL DEFAULT 'pending_acceptance'
                           CHECK (status IN ('pending_acceptance','accepted','disputed',
-                                            'checker_approved','instruction_sent','settled')),
+                                            'checker_approved','instruction_sent','settled','refunded')),
             maker_id      TEXT,
             checker_id    TEXT,
             created_at    TEXT NOT NULL,
@@ -64,6 +70,14 @@ pub fn ensure_escrow_tables(conn: &Connection) -> Result<(), AppError> {
         );
         CREATE INDEX IF NOT EXISTS idx_escrow_obligations_package
             ON escrow_obligations(package_id);
+        -- Replay-safe create: one stored response per idempotency key.
+        CREATE TABLE IF NOT EXISTS escrow_idempotency (
+            key                 TEXT PRIMARY KEY,
+            request_fingerprint TEXT NOT NULL,
+            obligation_id       TEXT NOT NULL,
+            response            TEXT NOT NULL,
+            created_at          TEXT NOT NULL
+        );
         -- FR-012: obligation status only ever moves forward (A7: never to 'released').
         CREATE TRIGGER IF NOT EXISTS trg_escrow_forward_only
             BEFORE UPDATE ON escrow_obligations
@@ -74,6 +88,7 @@ pub fn ensure_escrow_tables(conn: &Connection) -> Result<(), AppError> {
                     WHEN 'checker_approved' THEN 2
                     WHEN 'instruction_sent' THEN 3
                     WHEN 'settled' THEN 4
+                    WHEN 'refunded' THEN 4
                     ELSE 99 END
                < CASE OLD.status
                     WHEN 'pending_acceptance' THEN 0
@@ -82,6 +97,7 @@ pub fn ensure_escrow_tables(conn: &Connection) -> Result<(), AppError> {
                     WHEN 'checker_approved' THEN 2
                     WHEN 'instruction_sent' THEN 3
                     WHEN 'settled' THEN 4
+                    WHEN 'refunded' THEN 4
                     ELSE 99 END
             BEGIN
                 SELECT RAISE(ABORT, 'FR-012: escrow status is forward-only');
@@ -112,6 +128,19 @@ fn now_epoch_str() -> String {
     format!("{secs}-Z")
 }
 
+static OBLIGATION_SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Unique obligation id: package + nanosecond clock + process-local sequence.
+/// Seconds alone collided when two obligations were opened in the same second.
+fn next_obligation_id(package_id: &str) -> String {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let seq = OBLIGATION_SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    format!("esc_{package_id}_{nanos}_{seq}")
+}
+
 /// Open an obligation at pending_acceptance — physical delivery never releases.
 pub fn create_obligation(
     conn: &Connection,
@@ -127,7 +156,7 @@ pub fn create_obligation(
             "amount_minor must be positive".to_string(),
         ));
     }
-    let id = format!("esc_{}_{}", req.package_id.trim(), now_epoch_str());
+    let id = next_obligation_id(req.package_id.trim());
     let now = now_epoch_str();
     conn.execute(
         "INSERT INTO escrow_obligations
@@ -153,6 +182,78 @@ pub fn create_obligation(
             "status": STATUS_PENDING_ACCEPTANCE,
         }
     }))
+}
+
+/// Create an obligation with replay-safe idempotency.
+///
+/// A repeated `Idempotency-Key` with the same request body returns the
+/// original response; the same key with a different body is a 409 conflict.
+/// Without a key the behavior is unchanged.
+pub fn create_obligation_idempotent(
+    conn: &Connection,
+    req: &NewObligationRequest,
+    idempotency_key: Option<&str>,
+) -> Result<Value, AppError> {
+    let key = match idempotency_key {
+        Some(raw) => {
+            let key = raw.trim();
+            if key.is_empty() || key.len() > MAX_IDEMPOTENCY_KEY {
+                return Err(AppError::BadRequest(format!(
+                    "idempotency key must be 1..={MAX_IDEMPOTENCY_KEY} characters"
+                )));
+            }
+            Some(key)
+        }
+        None => None,
+    };
+    let fingerprint = crate::auth::sha256_hex(&format!(
+        "{}|{}|{}",
+        req.package_id.trim(),
+        req.amount_minor,
+        req.currency.trim()
+    ));
+
+    in_immediate_transaction(conn, || {
+        if let Some(key) = key {
+            let existing: Option<(String, String)> = conn
+                .query_row(
+                    "SELECT request_fingerprint, response
+                       FROM escrow_idempotency WHERE key = ?1",
+                    [key],
+                    |row| Ok((row.get(0)?, row.get(1)?)),
+                )
+                .optional()
+                .map_err(|err| AppError::Db(err.to_string()))?;
+            if let Some((stored_fingerprint, response)) = existing {
+                if stored_fingerprint != fingerprint {
+                    return Err(AppError::Conflict(
+                        "idempotency key reused with a different request".to_string(),
+                    ));
+                }
+                return Ok(serde_json::from_str(&response).unwrap_or_else(
+                    |_| json!({ "ok": true, "replayed": true }),
+                ));
+            }
+        }
+
+        let response = create_obligation(conn, req)?;
+        if let Some(key) = key {
+            conn.execute(
+                "INSERT INTO escrow_idempotency
+                     (key, request_fingerprint, obligation_id, response, created_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5)",
+                rusqlite::params![
+                    key,
+                    fingerprint,
+                    response["obligation"]["id"].as_str().unwrap_or(""),
+                    response.to_string(),
+                    now_epoch_str(),
+                ],
+            )
+            .map_err(|err| AppError::Db(err.to_string()))?;
+        }
+        Ok(response)
+    })
 }
 
 /// Move an obligation forward one edge of the release graph.

@@ -1,0 +1,14 @@
+{"container": "ibay-com-mv/aggregator", "market_scope": "internal", "topic": "maldiv.products.offers", "status": "connected", "role": "Local products, sellers/suppliers, listed & not_listed offers"}
+{"container": "ibay-com-mv/demand-planning + logistics-exceptions", "market_scope": "internal", "topic": "maldiv.demand.spikes", "status": "connected", "role": "ABC-XYZ margin classification, stockout & lead-time spike alerts"}
+{"container": "ibay-com-mv/tracking", "market_scope": "internal", "topic": "maldiv.custody.tracking", "status": "connected", "role": "NFC custody chain from entry hub to local island"}
+{"container": "ibay-com-mv/admin-backend", "market_scope": "internal", "topic": "maldiv.admin.audit", "status": "connected", "role": "Admin mutations: seller status, scan_events append, handler key rotation"}
+{"container": "ibay-com-mv/admin-backend", "market_scope": "internal", "topic": "maldiv.logistics.registry", "status": "connected", "role": "Godowns/warehouses and shipping lines registry"}
+{"container": "sojern-combined/maldives-data", "market_scope": "internal", "topic": "maldives.imports", "status": "connected", "role": "MMA Series 3457 import macro + customs duty/TP breakeven"}
+{"container": "sojern-combined/maldives-data", "market_scope": "internal", "topic": "maldives.arrivals", "status": "connected", "role": "MMA MOSAC 3.2 arrivals & Visitor Survey 2025 channel demand"}
+{"container": "sojern-combined/sojern", "market_scope": "internal", "topic": "sojern.provider.correlation", "status": "connected", "role": "ISLANDIUS provider intelligence & 50/99 correlation graph"}
+{"container": "sojern-combined/sojern-enhanced", "market_scope": "internal", "topic": "ui.replica.events", "status": "connected", "role": "React + Vite + TanStack internal analytics UI"}
+{"container": "sojern-combined/atoll-desk", "market_scope": "external_isolated", "topic": "atolldesk.external.ops", "status": "isolated", "role": "External B2B resort commercial ops (kept separate from internal market)"}
+{"container": "jev-maldives-intelligence", "market_scope": "external_isolated", "topic": "jev.guest.intelligence", "status": "isolated", "role": "External resort & guest intelligence plugin skills"}
+{"container": "customs-hs-manifests", "market_scope": "internal", "topic": "customs.hs.manifests", "status": "not_connected", "role": "Item-level Maldives Customs HS-code supplier-to-retailer manifest (requires export/API)"}
+{"container": "search-trends-api", "market_scope": "internal", "topic": "trends.search.signals", "status": "not_connected", "role": "Live search trend & consumer urge signals (requires Google Trends/Ads API key)"}
+{"container": "marketing-attribution-api", "market_scope": "internal", "topic": "marketing.attribution", "status": "not_connected", "role": "Campaign marketing cost & effort per SKU/blob (requires Ads API key)"}

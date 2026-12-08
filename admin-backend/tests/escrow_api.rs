@@ -95,9 +95,23 @@ async fn send(
     key: Option<&str>,
     body: Option<Value>,
 ) -> (StatusCode, Value) {
-    let mut builder = Request::builder().method(method).uri(uri);
+    let mut headers: Vec<(&str, &str)> = Vec::new();
     if let Some(key) = key {
-        builder = builder.header("x-api-key", key);
+        headers.push(("x-api-key", key));
+    }
+    send_headers(app, method, uri, &headers, body).await
+}
+
+async fn send_headers(
+    app: &axum::Router,
+    method: &str,
+    uri: &str,
+    headers: &[(&str, &str)],
+    body: Option<Value>,
+) -> (StatusCode, Value) {
+    let mut builder = Request::builder().method(method).uri(uri);
+    for (name, value) in headers {
+        builder = builder.header(*name, *value);
     }
     let payload = body.unwrap_or(Value::Null);
     builder = builder.header("content-type", "application/json");
@@ -235,4 +249,60 @@ async fn happy_path_settles_and_illegal_moves_are_rejected() {
     let id2 = new_obligation(&app, "pkg_skip").await;
     let (status, _) = transition(&app, &id2, MAKER_KEY, "settled").await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
+}
+
+#[tokio::test]
+async fn dispute_to_refund_is_allowed_and_terminal() {
+    let (app, _dbs) = test_app();
+    let id = new_obligation(&app, "pkg_dispute_refund").await;
+
+    // Open dispute -> accepted stage + orthogonal dispute flag.
+    let (status, _) = transition(&app, &id, MAKER_KEY, "disputed").await;
+    assert_eq!(status, StatusCode::OK);
+
+    // Dispute resolves as a refund (slice-1 scope: disputed -> refunded).
+    let (status, body) = transition(&app, &id, CHECKER_KEY, "refunded").await;
+    assert_eq!(status, StatusCode::OK, "refund body: {body}");
+    assert_eq!(body["status"], "refunded");
+
+    // Terminal state: no move out of refunded (forward-only, FR-012).
+    let (status, _) = transition(&app, &id, CHECKER_KEY, "accepted").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+}
+
+#[tokio::test]
+async fn idempotency_key_replays_and_conflicts_on_a_different_body() {
+    let (app, dbs) = test_app();
+    let body = |amount: i64| Some(serde_json::json!({
+        "package_id": "pkg_idem",
+        "amount_minor": amount,
+        "currency": "MVR"
+    }));
+
+    let (s1, b1) = send_headers(&app, "POST", "/api/escrow/obligations",
+        &[("x-api-key", MAKER_KEY), ("idempotency-key", "key-1")], body(1000)).await;
+    let (s2, b2) = send_headers(&app, "POST", "/api/escrow/obligations",
+        &[("x-api-key", MAKER_KEY), ("idempotency-key", "key-1")], body(1000)).await;
+    assert_eq!(s1, StatusCode::OK, "body: {b1}");
+    assert_eq!(s2, StatusCode::OK, "body: {b2}");
+    let id1 = b1["obligation"]["id"].as_str().expect("id").to_string();
+    assert_eq!(b2["obligation"]["id"], id1, "same key + body must replay");
+
+    let (s3, b3) = send_headers(&app, "POST", "/api/escrow/obligations",
+        &[("x-api-key", MAKER_KEY), ("idempotency-key", "key-1")], body(2000)).await;
+    assert_eq!(s3, StatusCode::CONFLICT, "body: {b3}");
+
+    let (s4, b4) = send_headers(&app, "POST", "/api/escrow/obligations",
+        &[("x-api-key", MAKER_KEY), ("idempotency-key", "key-2")], body(1000)).await;
+    assert_eq!(s4, StatusCode::OK, "body: {b4}");
+    assert_ne!(b4["obligation"]["id"], id1, "a new key opens a new obligation");
+
+    let conn = rusqlite::Connection::open(&dbs.paths[1]).expect("open tracking copy");
+    let obligations: i64 = conn
+        .query_row("SELECT COUNT(*) FROM escrow_obligations", [], |r| r.get(0))
+        .expect("count obligations");
+    let keys: i64 = conn
+        .query_row("SELECT COUNT(*) FROM escrow_idempotency", [], |r| r.get(0))
+        .expect("count keys");
+    assert_eq!((obligations, keys), (2, 2));
 }

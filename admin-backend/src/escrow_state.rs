@@ -12,11 +12,13 @@ pub const BIT_INSTRUCT: u8 = 0b0100;
 pub const BIT_SETTLED: u8 = 0b1000;
 /// Orthogonal flag outside the 4-bit mask: disputed is not a stage.
 pub const FLAG_DISPUTED: u8 = 0b0001_0000;
+pub const FLAG_REFUNDED: u8 = 0b0010_0000;
 pub const MASK_4BIT: u8 = 0x0F;
 
 use crate::escrow_store as store;
 
 /// Durable status -> bit mask. `disputed` = stage-1 bit + orthogonal flag.
+/// `refunded` is a terminal dispute resolution (orthogonal flag) from disputed context.
 pub fn mask_of(status: &str) -> Option<u8> {
     match status {
         "pending_acceptance" => Some(0),
@@ -25,6 +27,7 @@ pub fn mask_of(status: &str) -> Option<u8> {
         "checker_approved" => Some(BIT_ACCEPTED | BIT_CHECKER),
         "instruction_sent" => Some(BIT_ACCEPTED | BIT_CHECKER | BIT_INSTRUCT),
         "settled" => Some(BIT_ACCEPTED | BIT_CHECKER | BIT_INSTRUCT | BIT_SETTLED),
+        "refunded" => Some(BIT_ACCEPTED | FLAG_DISPUTED | FLAG_REFUNDED),
         _ => None,
     }
 }
@@ -41,6 +44,9 @@ pub fn step(from_status: &str, to_status: &str, same_actor: bool) -> Option<u8> 
     if to_status == "checker_approved" && same_actor {
         return None; // A8 / FR-011
     }
+    if to_status == "refunded" && from_status != "disputed" {
+        return None; // slice-1: refund only from dispute resolution context
+    }
     Some(to)
 }
 
@@ -53,6 +59,7 @@ pub fn route_release_intent(topic: &str) -> Option<&'static str> {
     match topic {
         "escrow.intent.accept" => Some("release.accept"),
         "escrow.intent.dispute" => Some("release.dispute"),
+        "escrow.intent.refund" => Some("release.refund"),
         "escrow.checker.approve" => Some("release.checker_approve"),
         "escrow.settle.instruct" => Some("release.instruct"),
         _ => None,

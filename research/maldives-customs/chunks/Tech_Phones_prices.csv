@@ -1,0 +1,4 @@
+tier,match_key,condition,n_offers,min_mvr,max_mvr,median_mvr,spread_pct,sellers
+T2,dji + mic + wireless,New,2,6499,8900,7700,36.9,Not stated(7685535) ; Cellpeople(7775250)
+T2,bluetooth + marshall + wireless,New,2,3899,4399,4149,12.8,fihaara(no phone) ; fihaara(no phone)
+T2,11 + 12gb + 256gb + pro,New,2,26499,26999,26749,1.9,hamps(no phone) ; hamps(no phone)

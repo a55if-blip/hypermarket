@@ -1,0 +1,67 @@
+{
+  "id": "ev_58d2715be563dadecda9e537a8ee66d5f56308104c68c651ccd5956799d6dbdf",
+  "subject": {
+    "kind": "website",
+    "name": "https://ibay.com.mv/"
+  },
+  "operation": "web_site_open",
+  "params": {
+    "height": 900,
+    "url": "https://ibay.com.mv/",
+    "width": 1440
+  },
+  "result": {
+    "browser": "Chrome/158.0.8127.37",
+    "facts": {
+      "elements": 3877,
+      "forms": 1,
+      "height": 3422,
+      "images": 205,
+      "lang": "en",
+      "links": 1157,
+      "ready": "complete",
+      "title": "Buy & Sell on Maldives No.1 Trade Website | iBay | Home",
+      "url": "https://ibay.com.mv/",
+      "width": 1440
+    },
+    "health": {
+      "errors": [],
+      "failed_requests": [
+        {
+          "error": "net::ERR_NAME_NOT_RESOLVED",
+          "type": "Script",
+          "url": "https://d31qbv1cthcecs.cloudfront.net/atrk.js"
+        }
+      ]
+    },
+    "title": "Buy & Sell on Maldives No.1 Trade Website | iBay | Home",
+    "url": "https://ibay.com.mv/"
+  },
+  "summary": "Opened https://ibay.com.mv/: \"Buy & Sell on Maldives No.1 Trade Website | iBay | Home\". While loading: 0 error(s), 1 failed request(s).",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "private_profile",
+      "message": "A fresh private browser: pages behind a login show their signed-out state."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://ibay.com.mv/"
+    }
+  ],
+  "links": []
+}

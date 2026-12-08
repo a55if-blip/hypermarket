@@ -1,0 +1,484 @@
+{
+  "id": "ev_2214174a0bb4e422cd38589a7ee1750fc0bce1605001081e050d8bfd80677bb0",
+  "subject": {
+    "kind": "website",
+    "name": "https://ibay.com.mv/coins-and-paper-money-b217_0.html"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": true,
+    "visitor_view": false,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 1,
+      "headings": 0,
+      "images": 16,
+      "links": 400,
+      "outline": 68
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 12,
+          "value": "#ffffff"
+        },
+        {
+          "count": 5,
+          "value": "#e0e0e0"
+        },
+        {
+          "count": 3,
+          "value": "#c1c8d5"
+        },
+        {
+          "count": 2,
+          "value": "#f6f5fa"
+        },
+        {
+          "count": 1,
+          "value": "#ff4747"
+        },
+        {
+          "count": 1,
+          "value": "#ffffffe6"
+        }
+      ],
+      "css_variables": {},
+      "font_faces": [
+        {
+          "family": "lg",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Roboto",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "200"
+        },
+        {
+          "family": "Roboto",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "300"
+        },
+        {
+          "family": "Roboto",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Roboto",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "500"
+        },
+        {
+          "family": "Roboto",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "700"
+        },
+        {
+          "family": "slick",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Lato",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Lato",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Lato",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "700"
+        },
+        {
+          "family": "Lato",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "700"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "900"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "500"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "normal"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "300"
+        },
+        {
+          "family": "Material Icons",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "400"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 21,
+          "value": "12px"
+        },
+        {
+          "count": 18,
+          "value": "14px"
+        },
+        {
+          "count": 18,
+          "value": "15px"
+        },
+        {
+          "count": 12,
+          "value": "16px"
+        },
+        {
+          "count": 11,
+          "value": "13px"
+        },
+        {
+          "count": 7,
+          "value": "24px"
+        },
+        {
+          "count": 1,
+          "value": "10px"
+        },
+        {
+          "count": 1,
+          "value": "20px"
+        },
+        {
+          "count": 1,
+          "value": "39px"
+        },
+        {
+          "count": 1,
+          "value": "18px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 83,
+          "value": "400"
+        },
+        {
+          "count": 4,
+          "value": "500"
+        },
+        {
+          "count": 3,
+          "value": "600"
+        },
+        {
+          "count": 1,
+          "value": "700"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 77,
+          "value": "Roboto, sans-serif"
+        },
+        {
+          "count": 14,
+          "value": "\"Material Icons\""
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 5,
+          "value": "1200px"
+        },
+        {
+          "count": 1,
+          "value": "78px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 3,
+          "value": "50%"
+        },
+        {
+          "count": 1,
+          "value": "8px"
+        },
+        {
+          "count": 1,
+          "value": "5px"
+        },
+        {
+          "count": 1,
+          "value": "2px"
+        }
+      ],
+      "shadows": [],
+      "spacing": [
+        {
+          "count": 66,
+          "value": "4.875px"
+        },
+        {
+          "count": 43,
+          "value": "10px"
+        },
+        {
+          "count": 19,
+          "value": "5px"
+        },
+        {
+          "count": 10,
+          "value": "9.84px"
+        },
+        {
+          "count": 9,
+          "value": "14px"
+        },
+        {
+          "count": 7,
+          "value": "12px"
+        },
+        {
+          "count": 6,
+          "value": "12.3px"
+        },
+        {
+          "count": 3,
+          "value": "15px"
+        },
+        {
+          "count": 3,
+          "value": "20px"
+        },
+        {
+          "count": 2,
+          "value": "30px"
+        },
+        {
+          "count": 2,
+          "value": "4px"
+        },
+        {
+          "count": 2,
+          "value": "9px"
+        },
+        {
+          "count": 2,
+          "value": "-1px"
+        },
+        {
+          "count": 1,
+          "value": "2px"
+        },
+        {
+          "count": 1,
+          "value": "25px"
+        },
+        {
+          "count": 1,
+          "value": "-10px"
+        },
+        {
+          "count": 1,
+          "value": "16px"
+        },
+        {
+          "count": 1,
+          "value": "209px"
+        },
+        {
+          "count": 1,
+          "value": "6.25px"
+        },
+        {
+          "count": 1,
+          "value": "12.5px"
+        },
+        {
+          "count": 1,
+          "value": "7px"
+        },
+        {
+          "count": 1,
+          "value": "-20px"
+        },
+        {
+          "count": 1,
+          "value": "54px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 17,
+          "value": "#444444"
+        },
+        {
+          "count": 15,
+          "value": "#77869e"
+        },
+        {
+          "count": 13,
+          "value": "#777777"
+        },
+        {
+          "count": 8,
+          "value": "#3b3b3f"
+        },
+        {
+          "count": 8,
+          "value": "#242429"
+        },
+        {
+          "count": 6,
+          "value": "#ee4d2d"
+        },
+        {
+          "count": 5,
+          "value": "#333333"
+        },
+        {
+          "count": 4,
+          "value": "#000000de"
+        },
+        {
+          "count": 4,
+          "value": "#555555"
+        },
+        {
+          "count": 4,
+          "value": "#ef9a9a"
+        },
+        {
+          "count": 3,
+          "value": "#4788f4"
+        },
+        {
+          "count": 2,
+          "value": "#0277bd"
+        },
+        {
+          "count": 1,
+          "value": "#ff0000"
+        },
+        {
+          "count": 1,
+          "value": "#ffffff"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/capture/routes/coins-and-paper-money-b217-0-html",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 1558,
+        "noise_tiles": 0,
+        "sha256": "c90e920ca07cd72fadf88484dda217b26edc9ef3a1dc3624965d8c936de2447c",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 1060,
+        "noise_tiles": 0,
+        "sha256": "2bf99b2f53d25901101dacf97847c2a45ac2efc438d500ed626d508461aae4cf",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 1157,
+        "noise_tiles": 0,
+        "sha256": "71e70dd93b609a5647415abb96e3929979620e8cb9dbc1a05bc97a7b30d39168",
+        "width": 390
+      }
+    ],
+    "title": "For Sale/Antiques, Collectibles & Gifts/Coins and Paper Money | iBay",
+    "url": "https://ibay.com.mv/coins-and-paper-money-b217_0.html"
+  },
+  "summary": "Captured https://ibay.com.mv/coins-and-paper-money-b217_0.html: 3 screenshot(s), 68 outline items, 0 headings, 16 images, 400 links, 1 forms → /Users/asifm/Documents/Craft Anything/ibay-com-mv/capture/routes/coins-and-paper-money-b217-0-html.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "cross_origin_css",
+      "message": "CSS custom properties and breakpoints from cross-origin stylesheets can't be read."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://ibay.com.mv/coins-and-paper-money-b217_0.html"
+    },
+    {
+      "kind": "path",
+      "value": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/capture/routes/coins-and-paper-money-b217-0-html"
+    }
+  ],
+  "links": []
+}

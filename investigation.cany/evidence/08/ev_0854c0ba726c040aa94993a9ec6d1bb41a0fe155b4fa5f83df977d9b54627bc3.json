@@ -1,0 +1,449 @@
+{
+  "id": "ev_0854c0ba726c040aa94993a9ec6d1bb41a0fe155b4fa5f83df977d9b54627bc3",
+  "subject": {
+    "kind": "website",
+    "name": "https://ibay.com.mv/"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": true,
+    "max_height": 12000,
+    "noise_pass": true,
+    "visitor_view": false,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 1,
+      "headings": 0,
+      "images": 205,
+      "links": 400,
+      "outline": 535
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 126,
+          "value": "#ffffff"
+        },
+        {
+          "count": 8,
+          "value": "#c1c8d5"
+        },
+        {
+          "count": 4,
+          "value": "#77869e"
+        },
+        {
+          "count": 1,
+          "value": "#f6f5fa"
+        },
+        {
+          "count": 1,
+          "value": "#ff4747"
+        }
+      ],
+      "css_variables": {},
+      "font_faces": [
+        {
+          "family": "lg",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Roboto",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "200"
+        },
+        {
+          "family": "Roboto",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "300"
+        },
+        {
+          "family": "Roboto",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Roboto",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "500"
+        },
+        {
+          "family": "Roboto",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "700"
+        },
+        {
+          "family": "slick",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Lato",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Lato",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Lato",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "700"
+        },
+        {
+          "family": "Lato",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "700"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "900"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "500"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "normal"
+        },
+        {
+          "family": "Avenir",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "300"
+        },
+        {
+          "family": "Material Icons",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "400"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 156,
+          "value": "14px"
+        },
+        {
+          "count": 126,
+          "value": "12px"
+        },
+        {
+          "count": 41,
+          "value": "16px"
+        },
+        {
+          "count": 9,
+          "value": "0px"
+        },
+        {
+          "count": 7,
+          "value": "24px"
+        },
+        {
+          "count": 4,
+          "value": "13px"
+        },
+        {
+          "count": 1,
+          "value": "10px"
+        },
+        {
+          "count": 1,
+          "value": "20px"
+        },
+        {
+          "count": 1,
+          "value": "39px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 338,
+          "value": "400"
+        },
+        {
+          "count": 7,
+          "value": "500"
+        },
+        {
+          "count": 1,
+          "value": "700"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 339,
+          "value": "Roboto, sans-serif"
+        },
+        {
+          "count": 7,
+          "value": "\"Material Icons\""
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 24,
+          "value": "70px"
+        },
+        {
+          "count": 5,
+          "value": "1200px"
+        },
+        {
+          "count": 1,
+          "value": "78px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 100,
+          "value": "3px"
+        },
+        {
+          "count": 12,
+          "value": "50%"
+        },
+        {
+          "count": 1,
+          "value": "8px"
+        },
+        {
+          "count": 1,
+          "value": "5px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 2,
+          "value": "rgba(0, 0, 0, 0.13) 0px 2px 3px 0px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 763,
+          "value": "10px"
+        },
+        {
+          "count": 454,
+          "value": "5px"
+        },
+        {
+          "count": 228,
+          "value": "4.875px"
+        },
+        {
+          "count": 184,
+          "value": "1px"
+        },
+        {
+          "count": 89,
+          "value": "2px"
+        },
+        {
+          "count": 27,
+          "value": "12px"
+        },
+        {
+          "count": 23,
+          "value": "20px"
+        },
+        {
+          "count": 18,
+          "value": "4px"
+        },
+        {
+          "count": 12,
+          "value": "36px"
+        },
+        {
+          "count": 10,
+          "value": "16px"
+        },
+        {
+          "count": 10,
+          "value": "12.3px"
+        },
+        {
+          "count": 10,
+          "value": "9.84px"
+        },
+        {
+          "count": 4,
+          "value": "-10px"
+        },
+        {
+          "count": 3,
+          "value": "30px"
+        },
+        {
+          "count": 2,
+          "value": "15px"
+        },
+        {
+          "count": 2,
+          "value": "-20px"
+        },
+        {
+          "count": 2,
+          "value": "-1px"
+        },
+        {
+          "count": 1,
+          "value": "25px"
+        },
+        {
+          "count": 1,
+          "value": "54px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 123,
+          "value": "#242429"
+        },
+        {
+          "count": 91,
+          "value": "#77869e"
+        },
+        {
+          "count": 72,
+          "value": "#ee4d2d"
+        },
+        {
+          "count": 39,
+          "value": "#000000"
+        },
+        {
+          "count": 9,
+          "value": "#00000000"
+        },
+        {
+          "count": 8,
+          "value": "#3b3b3f"
+        },
+        {
+          "count": 1,
+          "value": "#ff0000"
+        },
+        {
+          "count": 1,
+          "value": "#4788f4"
+        },
+        {
+          "count": 1,
+          "value": "#333333"
+        },
+        {
+          "count": 1,
+          "value": "#ffffff"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 229789,
+    "output_directory": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/capture",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 3422,
+        "noise_tiles": 0,
+        "sha256": "de85dcaf1058a42d0735ff737393ba79e73109cac1f1d3d77a46e7aab9882a92",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 3977,
+        "noise_tiles": 0,
+        "sha256": "34b63cb4c2a753d24dc592c480be5e908bfd4eae90d57edca1b1367cc0c5887f",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 2987,
+        "noise_tiles": 0,
+        "sha256": "5d1854029dd605d8904198758be4045a3b199f8896c587fd2d9c8624c331d32b",
+        "width": 390
+      }
+    ],
+    "title": "Buy & Sell on Maldives No.1 Trade Website | iBay | Home",
+    "url": "https://ibay.com.mv/"
+  },
+  "summary": "Captured https://ibay.com.mv/: 3 screenshot(s), 535 outline items, 0 headings, 205 images, 400 links, 1 forms → /Users/asifm/Documents/Craft Anything/ibay-com-mv/capture.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "cross_origin_css",
+      "message": "CSS custom properties and breakpoints from cross-origin stylesheets can't be read."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://ibay.com.mv/"
+    },
+    {
+      "kind": "path",
+      "value": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/capture"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,19 @@
+{
+ "buildVersion": "2026-10-24T21:00+05:00",
+ "fixture": false,
+ "evidencePeriod": "2025-08",
+ "timezoneStatus": "confirmed: FollowMe device_date is UTC; inferred times shifted to UTC+5",
+ "speedUnitStatus": "unconfirmed",
+ "clockCorrections": 0,
+ "timetableYear": 2026,
+ "region": {
+  "atolls": [
+   "AA",
+   "ADH",
+   "K",
+   "MLE",
+   "V"
+  ],
+  "name": "Central Maldives study region (AA, ADh, K, V, Greater Malé)"
+ }
+}

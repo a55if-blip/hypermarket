@@ -1,0 +1,138 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/asifm/Documents/Craft Anything/ibay-com-mv",
+  "unit": "zero-wazan-kernel/",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "zero-wazan-kernel-rs",
+  "exports": [
+    {
+      "name": "open_vqram_readonly",
+      "file": "zero-wazan-kernel/kernel.py",
+      "line": 98,
+      "params": [
+        {
+          "name": "db_path",
+          "ts_type": "Path",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "sqlite3.Connection",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "calculate_landed_quote",
+      "file": "zero-wazan-kernel/kernel.py",
+      "line": 108,
+      "params": [
+        {
+          "name": "price_mvr",
+          "ts_type": "number | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "price_status",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "gst_rate",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false,
+          "default": "0.08"
+        },
+        {
+          "name": "duty_rate",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false,
+          "default": "0.0"
+        },
+        {
+          "name": "ferry_freight_mvr",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false,
+          "default": "0.0"
+        }
+      ],
+      "returns": "Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "query_aggregator_offers",
+      "file": "zero-wazan-kernel/kernel.py",
+      "line": 147,
+      "params": [
+        {
+          "name": "db_path",
+          "ts_type": "Path",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "search",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\""
+        },
+        {
+          "name": "limit",
+          "ts_type": "int",
+          "optional": true,
+          "rest": false,
+          "default": "20"
+        }
+      ],
+      "returns": "Tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "TopologyAudit",
+      "file": "zero-wazan-kernel/kernel.py",
+      "line": 34,
+      "reason": "class: decorated with `@dataclass`, public class attribute `coherence`, public class attribute `core_ratio`, public class attribute `defined`, public class attribute `mesh_ratio`, public class attribute `silent_void`, public class attribute `total`, public class attribute `undefined`, public class attribute `zero_locks`"
+    },
+    {
+      "name": "StreamEvent",
+      "file": "zero-wazan-kernel/kernel.py",
+      "line": 54,
+      "reason": "class: `@property` method `resonance_score`, decorated with `@dataclass`, public class attribute `chapter`, public class attribute `event_id`, public class attribute `intensity`, public class attribute `observed_at`, public class attribute `payload`, public class attribute `source`, public class attribute `validity`, public class attribute `variation`"
+    },
+    {
+      "name": "ZeroWazanRingBuffer",
+      "file": "zero-wazan-kernel/kernel.py",
+      "line": 73,
+      "reason": "class: `@property` method `sequence`, public attribute `capacity`"
+    },
+    {
+      "name": "main",
+      "file": "zero-wazan-kernel/stream_server.py",
+      "line": 114,
+      "reason": "a command-line entry point: it stays in Python, and `app front-door` takes the command line over when the whole app moves"
+    },
+    {
+      "name": "WazanHandler",
+      "file": "zero-wazan-kernel/stream_server.py",
+      "line": 30,
+      "reason": "class: inherits from BaseHTTPRequestHandler, public class attribute `db_path`"
+    }
+  ]
+}

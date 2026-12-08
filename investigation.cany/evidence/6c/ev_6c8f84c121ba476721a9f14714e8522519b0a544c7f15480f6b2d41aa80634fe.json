@@ -1,0 +1,57 @@
+{
+  "id": "ev_6c8f84c121ba476721a9f14714e8522519b0a544c7f15480f6b2d41aa80634fe",
+  "subject": {
+    "kind": "website",
+    "name": "https://ibay.com.mv/sports-memorabilia-b218_0.html"
+  },
+  "operation": "web_site_open",
+  "params": {
+    "height": 900,
+    "url": "https://ibay.com.mv/sports-memorabilia-b218_0.html",
+    "width": 1440
+  },
+  "result": {
+    "browser": "Chrome/158.0.8127.37",
+    "facts": {
+      "forms": 1,
+      "height": 3485,
+      "images": 25,
+      "lang": "en",
+      "links": 1039,
+      "ready": "complete",
+      "title": "For Sale/Antiques, Collectibles & Gifts/Sports Memorabilia | iBay",
+      "url": "https://ibay.com.mv/sports-memorabilia-b218_0.html",
+      "width": 1440
+    },
+    "health": null,
+    "title": "For Sale/Antiques, Collectibles & Gifts/Sports Memorabilia | iBay",
+    "url": "https://ibay.com.mv/sports-memorabilia-b218_0.html"
+  },
+  "summary": "Opened https://ibay.com.mv/sports-memorabilia-b218_0.html: \"For Sale/Antiques, Collectibles & Gifts/Sports Memorabilia | iBay\".",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "private_profile",
+      "message": "A fresh private browser: pages behind a login show their signed-out state."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://ibay.com.mv/sports-memorabilia-b218_0.html"
+    }
+  ],
+  "links": []
+}

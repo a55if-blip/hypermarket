@@ -1,0 +1,4821 @@
+{
+  "source": "Maldives Customs Service",
+  "url": "https://www.customs.gov.mv/Statistics",
+  "extractedAt": "2026-12-01T12:16:23Z",
+  "totalArticles": 361,
+  "sections": [
+    {
+      "name": "Import statistics",
+      "articleCount": 30,
+      "articles": [
+        {
+          "title": "-stat-yearbooks-import-TOTAL IMPORTS 2006.xls",
+          "url": "https://www.customs.gov.mv/d/-stat-yearbooks-import-TOTAL IMPORTS 2006.xls",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2006).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2006",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "TOTAL IMPORTS 2007.xls",
+          "url": "https://www.customs.gov.mv/d/TOTAL IMPORTS 2007.xls",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2007).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2007",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "TOTAL IMPORTS 2008.xls",
+          "url": "https://www.customs.gov.mv/d/TOTAL IMPORTS 2008.xls",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2008).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2008",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2017.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2017.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2017).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2017",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2019 (Jan-Dec).xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2019 (Jan-Dec).xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2019).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2019",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2020.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2020.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2020).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2020",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2021.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2021.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2021).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2021",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2022.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2022.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2022).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2022",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2023 JAN-JUNE.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2023 JAN-JUNE.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2023).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2023",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2023.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2023.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2023).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2023",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2024.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2024.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2024).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2024",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2025 -January.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2025 -January.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2025).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2025",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2025 2.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2025 2.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2025).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2025",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2025 3.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2025 3.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2025).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2025",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2025 JAN-JUN.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2025 JAN-JUN.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2025).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2025",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2025.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2025.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2025).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2025",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2026 2.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2026 2.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2026).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2026",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2026 3.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2026 3.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2026).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2026",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2026 4.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2026 4.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2026).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2026",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Import 2026 5.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Import 2026 5.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2026).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2026",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2009.xls",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2009.xls",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2009).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2009",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2010.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2010.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2010).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2010",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2011 (1).xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2011 (1).xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2011).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2011",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2012 (3).xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2012 (3).xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2012).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2012",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2013 (3).xls",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2013 (3).xls",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2013).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2013",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2014 (4).xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2014 (4).xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2014).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2014",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2015 (updated) (4).xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2015 (updated) (4).xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2015).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2015",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2016.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2016.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2016).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2016",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2018.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2018.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2018).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2018",
+            "granularity": "HS x country of consignment"
+          }
+        },
+        {
+          "title": "Total Imports 2025 JAN-OCT.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Imports 2025 JAN-OCT.xlsx",
+          "section": "Import statistics",
+          "content": "Maldives Customs merchandise import statistics workbook (2025).",
+          "metadata": {
+            "kind": "import-workbook",
+            "year": "2025",
+            "granularity": "HS x country of consignment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export statistics",
+      "articleCount": 30,
+      "articles": [
+        {
+          "title": "TOTAL EXPORTS 2009.xls",
+          "url": "https://www.customs.gov.mv/d/TOTAL EXPORTS 2009.xls",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2009).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2009"
+          }
+        },
+        {
+          "title": "Total Export 2017.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2017.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2017).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2017"
+          }
+        },
+        {
+          "title": "Total Export 2019 (Jan-Dec).xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2019 (Jan-Dec).xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2019).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2019"
+          }
+        },
+        {
+          "title": "Total Export 2020.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2020.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2020).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2020"
+          }
+        },
+        {
+          "title": "Total Export 2021.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2021.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2021).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2021"
+          }
+        },
+        {
+          "title": "Total Export 2022 Jan-Dec .xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2022 Jan-Dec .xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2022).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2022"
+          }
+        },
+        {
+          "title": "Total Export 2024.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2024.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2024).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2024"
+          }
+        },
+        {
+          "title": "Total Export 2025 - January.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2025 - January.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2025).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2025"
+          }
+        },
+        {
+          "title": "Total Export 2025 2.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2025 2.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2025).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2025"
+          }
+        },
+        {
+          "title": "Total Export 2025 3.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2025 3.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2025).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2025"
+          }
+        },
+        {
+          "title": "Total Export 2025 JAN-JUN.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2025 JAN-JUN.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2025).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2025"
+          }
+        },
+        {
+          "title": "Total Export 2025.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2025.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2025).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2025"
+          }
+        },
+        {
+          "title": "Total Export 2026 1.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2026 1.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2026).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2026"
+          }
+        },
+        {
+          "title": "Total Export 2026 2.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2026 2.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2026).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2026"
+          }
+        },
+        {
+          "title": "Total Export 2026 3.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2026 3.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2026).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2026"
+          }
+        },
+        {
+          "title": "Total Export 2026 4.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export 2026 4.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2026).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2026"
+          }
+        },
+        {
+          "title": "Total Export JAN-MAY 2023.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Export JAN-MAY 2023.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2023).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2023"
+          }
+        },
+        {
+          "title": "Total Exports 2006.xls",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2006.xls",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2006).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2006"
+          }
+        },
+        {
+          "title": "Total Exports 2007.xls",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2007.xls",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2007).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2007"
+          }
+        },
+        {
+          "title": "Total Exports 2008.xls",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2008.xls",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2008).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2008"
+          }
+        },
+        {
+          "title": "Total Exports 2010.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2010.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2010).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2010"
+          }
+        },
+        {
+          "title": "Total Exports 2011.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2011.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2011).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2011"
+          }
+        },
+        {
+          "title": "Total Exports 2012.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2012.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2012).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2012"
+          }
+        },
+        {
+          "title": "Total Exports 2013.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2013.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2013).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2013"
+          }
+        },
+        {
+          "title": "Total Exports 2014.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2014.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2014).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2014"
+          }
+        },
+        {
+          "title": "Total Exports 2015.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2015.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2015).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2015"
+          }
+        },
+        {
+          "title": "Total Exports 2016.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2016.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2016).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2016"
+          }
+        },
+        {
+          "title": "Total Exports 2018.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2018.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2018).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2018"
+          }
+        },
+        {
+          "title": "Total Exports 2025 JAN-OCT.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total Exports 2025 JAN-OCT.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2025).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2025"
+          }
+        },
+        {
+          "title": "Total_Export 2023.xlsx",
+          "url": "https://www.customs.gov.mv/d/Total_Export 2023.xlsx",
+          "section": "Export statistics",
+          "content": "Maldives Customs merchandise export statistics workbook (2023).",
+          "metadata": {
+            "kind": "export-workbook",
+            "year": "2023"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export analysis",
+      "articleCount": 19,
+      "articles": [
+        {
+          "title": "Exports 2019 (FOB)",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "FOB MVR 2431140552; 471 rows; 50 destinations.",
+          "metadata": {
+            "kind": "export-total",
+            "year": "2019",
+            "total_fob_usd": "157661514",
+            "basis": "FOB"
+          }
+        },
+        {
+          "title": "Exports 2020 (FOB)",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "FOB MVR 2504298125; 474 rows; 46 destinations.",
+          "metadata": {
+            "kind": "export-total",
+            "year": "2020",
+            "total_fob_usd": "162405845",
+            "basis": "FOB"
+          }
+        },
+        {
+          "title": "Exports 2021 (FOB)",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "FOB MVR 2325786052; 968 rows; 55 destinations.",
+          "metadata": {
+            "kind": "export-total",
+            "year": "2021",
+            "total_fob_usd": "150829186",
+            "basis": "FOB"
+          }
+        },
+        {
+          "title": "Exports 2022 (FOB)",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "FOB MVR 2446819727; 590 rows; 52 destinations.",
+          "metadata": {
+            "kind": "export-total",
+            "year": "2022",
+            "total_fob_usd": "158678322",
+            "basis": "FOB"
+          }
+        },
+        {
+          "title": "Exports 2023 (FOB)",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "FOB MVR 2493508721; 301 rows; 44 destinations.",
+          "metadata": {
+            "kind": "export-total",
+            "year": "2023",
+            "total_fob_usd": "161706143",
+            "basis": "FOB"
+          }
+        },
+        {
+          "title": "Exports 2024 (FOB)",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "FOB MVR 1424105420; 311 rows; 46 destinations.",
+          "metadata": {
+            "kind": "export-total",
+            "year": "2024",
+            "total_fob_usd": "92354437",
+            "basis": "FOB"
+          }
+        },
+        {
+          "title": "Exports 2025 (FOB)",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "FOB MVR 863725073; 197 rows; 37 destinations.",
+          "metadata": {
+            "kind": "export-total",
+            "year": "2025",
+            "total_fob_usd": "56013299",
+            "basis": "FOB"
+          }
+        },
+        {
+          "title": "Destination: THAILAND",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 32264821 (34.9% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "THAILAND",
+            "share_pct": "34.9"
+          }
+        },
+        {
+          "title": "Destination: GREAT BRITAIN",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 20092068 (21.8% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "GREAT BRITAIN",
+            "share_pct": "21.8"
+          }
+        },
+        {
+          "title": "Destination: GERMANY",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 9528158 (10.3% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "GERMANY",
+            "share_pct": "10.3"
+          }
+        },
+        {
+          "title": "Destination: INDIA",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 4176154 (4.5% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "INDIA",
+            "share_pct": "4.5"
+          }
+        },
+        {
+          "title": "Destination: FRANCE",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 3598585 (3.9% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "FRANCE",
+            "share_pct": "3.9"
+          }
+        },
+        {
+          "title": "Destination: VIETNAM",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 3453262 (3.7% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "VIETNAM",
+            "share_pct": "3.7"
+          }
+        },
+        {
+          "title": "Destination: BANGLADESH",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 3071163 (3.3% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "BANGLADESH",
+            "share_pct": "3.3"
+          }
+        },
+        {
+          "title": "Destination: SWITZERLAND",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 2176673 (2.4% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "SWITZERLAND",
+            "share_pct": "2.4"
+          }
+        },
+        {
+          "title": "Destination: JAPAN",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 1862569 (2.0% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "JAPAN",
+            "share_pct": "2.0"
+          }
+        },
+        {
+          "title": "Destination: SRI LANKA",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 1604686 (1.7% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "SRI LANKA",
+            "share_pct": "1.7"
+          }
+        },
+        {
+          "title": "Destination: COSTA RICA",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 1007576 (1.1% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "COSTA RICA",
+            "share_pct": "1.1"
+          }
+        },
+        {
+          "title": "Destination: HONG KONG",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Export analysis",
+          "content": "2024 FOB USD 992512 (1.1% of exports).",
+          "metadata": {
+            "kind": "export-destination",
+            "country": "HONG KONG",
+            "share_pct": "1.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Broker directory",
+      "articleCount": 243,
+      "articles": [
+        {
+          "title": "Magpie Maldives Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "magpie@bonito.com.mv; ibrahim@bonito.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5000",
+            "emails": [
+              "magpie@bonito.com.mv",
+              "ibrahim@bonito.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Bonito Group Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "admin@bonito.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5001",
+            "emails": [
+              "admin@bonito.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Forwarding services Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "accounts@forwardingmaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5003",
+            "emails": [
+              "accounts@forwardingmaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Reservior Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@reservoir.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5004",
+            "emails": [
+              "info@reservoir.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "UH Group Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "uhgroup@hotmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5005",
+            "emails": [
+              "uhgroup@hotmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Direct Logistics Service Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "raee@dls.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5006",
+            "emails": [
+              "raee@dls.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Shidam Company Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shidamco@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5007",
+            "emails": [
+              "shidamco@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "One or One Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hussain6151@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5008",
+            "emails": [
+              "hussain6151@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "D.V Logistics Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@dvlogistics.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5011",
+            "emails": [
+              "info@dvlogistics.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Sun Village maldives Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "admin@sunvillagemaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5013",
+            "emails": [
+              "admin@sunvillagemaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SRX Investment Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ahdxalif786@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5014",
+            "emails": [
+              "ahdxalif786@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Dhirham Clearing & Forwading Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ali.moosa@dhirham.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5015",
+            "emails": [
+              "ali.moosa@dhirham.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Speed Group Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "account@sgpl.asia",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5016",
+            "emails": [
+              "account@sgpl.asia"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Skyone Logistics Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@skyonelogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5017",
+            "emails": [
+              "info@skyonelogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Ocean Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@ologline.com; waheed@ologline.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5018",
+            "emails": [
+              "sales@ologline.com",
+              "waheed@ologline.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "CARGO MOVERS MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "cargomoversmaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5019",
+            "emails": [
+              "cargomoversmaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Cyprea Hotels and TravelsPvtLtd / D.H.L Express",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info.maldives@dhl.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5021",
+            "emails": [
+              "info.maldives@dhl.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Lion Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "jaamiz@lionlogistic.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5025",
+            "emails": [
+              "jaamiz@lionlogistic.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Cross Water Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info.crosswater@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5026",
+            "emails": [
+              "info.crosswater@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Orion Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shareef@orion-logistic.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5029",
+            "emails": [
+              "shareef@orion-logistic.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Seven Senses Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@sevensenses.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5033",
+            "emails": [
+              "info@sevensenses.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Super Logistics Pvt Ltd  / FEDEX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shiman@ttsgroup.mv; sameel@ttsgroup.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5034",
+            "emails": [
+              "shiman@ttsgroup.mv",
+              "sameel@ttsgroup.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "LA Trading & Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@latradingnlogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5035",
+            "emails": [
+              "info@latradingnlogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Global Cargo Care Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@gcc.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5036",
+            "emails": [
+              "info@gcc.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Global Freight Net Pvt Ltd / SKYNET Worldwide Express",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shazna@gcc.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5037",
+            "emails": [
+              "shazna@gcc.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "S-Ems Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "dti@centurion.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5039",
+            "emails": [
+              "dti@centurion.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Maldives Post Limited",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@maldivespost.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5040",
+            "emails": [
+              "info@maldivespost.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Asia Forwarding Private Limited",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@theasiaforwarding.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5041",
+            "emails": [
+              "info@theasiaforwarding.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Dock Maldives Private Limited",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@dockmaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5043",
+            "emails": [
+              "info@dockmaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Maicon Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@maiconlogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5045",
+            "emails": [
+              "info@maiconlogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Seven Ocean Transport Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shameem@sevenoceantrans.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5046",
+            "emails": [
+              "shameem@sevenoceantrans.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Global Assistance Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "globalassistancemaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5047",
+            "emails": [
+              "globalassistancemaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Spin Pvt.Ltd / Spin Holdings Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "nadheem@spin.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5048",
+            "emails": [
+              "nadheem@spin.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Leo Shuttle pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "customs.broker@leotrading.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5050",
+            "emails": [
+              "customs.broker@leotrading.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Spence Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "finance@spencemaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5052",
+            "emails": [
+              "finance@spencemaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Esprimere Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "esprimeremaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5057",
+            "emails": [
+              "esprimeremaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Seacare Forwarders Maldives Pvt Ltd  mv",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "arafath@seacare.com.mv,habeeb@seacare.com.",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5062",
+            "emails": [
+              "arafath@seacare.com.mv,habeeb@seacare.com."
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Trice Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "thricemaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5063",
+            "emails": [
+              "thricemaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Destinational Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "cargo@destinational.mv; ahmed.samah@keirestsu.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5065",
+            "emails": [
+              "cargo@destinational.mv",
+              "ahmed.samah@keirestsu.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Pership Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "pership@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5068",
+            "emails": [
+              "pership@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Super Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ali@ttsgrop.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5074",
+            "emails": [
+              "ali@ttsgrop.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Fasthandi Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "fasthandi5499@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5075",
+            "emails": [
+              "fasthandi5499@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Logistica Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "logisticamaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5078",
+            "emails": [
+              "logisticamaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Ziltroncs Investments Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ziltronicspvtltd@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5083",
+            "emails": [
+              "ziltronicspvtltd@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Asaa Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "asaalogistics@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5088",
+            "emails": [
+              "asaalogistics@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "United Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "unitedlogistix@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5091",
+            "emails": [
+              "unitedlogistix@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "RB International Private Limited / RED BOX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@rbinternational.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5093",
+            "emails": [
+              "info@rbinternational.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Translink Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@translink.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5094",
+            "emails": [
+              "sales@translink.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Isolve Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "isolve@email.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5095",
+            "emails": [
+              "isolve@email.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Ibaadhaa Logistic Company Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "i.mohamed@macl.nero",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5096",
+            "emails": [
+              "i.mohamed@macl.nero"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "N.Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "Zincinvestments@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5097",
+            "emails": [
+              "Zincinvestments@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Aquos Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "rifau@aquoslogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5098",
+            "emails": [
+              "rifau@aquoslogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Classy Cargo Private Limited",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "m_sappey@hotmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5099",
+            "emails": [
+              "m_sappey@hotmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Bijillion Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "Bajillionmaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5100",
+            "emails": [
+              "Bajillionmaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Diverse Group Private Limited",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ahaishoom@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5106",
+            "emails": [
+              "ahaishoom@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Super Logistics Pvt Ltd / TNT",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ali@ttsgrop.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5109",
+            "emails": [
+              "ali@ttsgrop.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Quick Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "adsh.shareef@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5110",
+            "emails": [
+              "adsh.shareef@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Alontra Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "alontramaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5111",
+            "emails": [
+              "alontramaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DM Enterprises Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@dm-maldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5112",
+            "emails": [
+              "info@dm-maldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Silver Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "silverlogisticsmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5113",
+            "emails": [
+              "silverlogisticsmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Maahiya Transport Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@mahiya.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5114",
+            "emails": [
+              "sales@mahiya.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Island Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "islandlogistics@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5115",
+            "emails": [
+              "islandlogistics@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Astron Shipping and trading pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@astron.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5117",
+            "emails": [
+              "info@astron.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Fair Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "fairlogisticpvtltd@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5118",
+            "emails": [
+              "fairlogisticpvtltd@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Compass global Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@compass.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5120",
+            "emails": [
+              "info@compass.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Aerowave Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "management@aerowave.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5122",
+            "emails": [
+              "management@aerowave.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Atoll Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ceo@atllogs.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5124",
+            "emails": [
+              "ceo@atllogs.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Marine Logistics and Transportation Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "fathimath.rasheedha7860@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5126",
+            "emails": [
+              "fathimath.rasheedha7860@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "GAHADU INVESTMENTS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@gahadu.com; md@gahadu.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5128",
+            "emails": [
+              "info@gahadu.com",
+              "md@gahadu.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "AMAZING LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ali.muhaazam@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5129",
+            "emails": [
+              "ali.muhaazam@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Baison Logistics Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "baisonlogisticspvtltd@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5130",
+            "emails": [
+              "baisonlogisticspvtltd@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Blue Shipping & Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "main@blueshippingmv.com; hammadh@blueshippingmv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5131",
+            "emails": [
+              "main@blueshippingmv.com",
+              "hammadh@blueshippingmv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Mastech Group Pte ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "mastechgroup1@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5133",
+            "emails": [
+              "mastechgroup1@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Ocean Gate logistics pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "waheed@ologline.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5134",
+            "emails": [
+              "waheed@ologline.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Derive Holdings Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "deriveholdings@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5135",
+            "emails": [
+              "deriveholdings@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "All H Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hameed@allhmaildives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5136",
+            "emails": [
+              "hameed@allhmaildives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Mle Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@nmlelogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5137",
+            "emails": [
+              "info@nmlelogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Sand Coin Investment Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@sandcoin.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5138",
+            "emails": [
+              "info@sandcoin.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Seylaa Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "clearance.seyla@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5139",
+            "emails": [
+              "clearance.seyla@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "A.S.I.T Holdings pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "asitmaldives@asitcoltd.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5140",
+            "emails": [
+              "asitmaldives@asitcoltd.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Total Supply Solutions Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@nooranma.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5141",
+            "emails": [
+              "info@nooranma.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Coral Shipping and Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@coralshippinglogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5142",
+            "emails": [
+              "info@coralshippinglogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Spence Maldives Pvt Ltd / D.T.D.C",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "finance@spencemaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5143",
+            "emails": [
+              "finance@spencemaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "H.7 Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "h.7.pvt.ltd@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5144",
+            "emails": [
+              "h.7.pvt.ltd@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Akiri Enterprises pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@akirienterprises.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5146",
+            "emails": [
+              "sales@akirienterprises.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Dock Clearance pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@dockclearance.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5147",
+            "emails": [
+              "info@dockclearance.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Maldives Logistics Services pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "maldiveslogisticservice@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5148",
+            "emails": [
+              "maldiveslogisticservice@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Dhawi pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "dhawi.clear@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5150",
+            "emails": [
+              "dhawi.clear@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "JD Maldives Pvt Ltd / OCS/WCS/GEX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "operations@jdmaldives.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5151",
+            "emails": [
+              "operations@jdmaldives.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Island Movers Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "mail.islandmovers@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5153",
+            "emails": [
+              "mail.islandmovers@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Rapido Logistics pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "logisticsrapido@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5154",
+            "emails": [
+              "logisticsrapido@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Hafele Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hafelemaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5156",
+            "emails": [
+              "hafelemaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Max Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "max@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5157",
+            "emails": [
+              "max@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "L & A HOLDINGS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "clearance@laholdingspvt.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5159",
+            "emails": [
+              "clearance@laholdingspvt.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Bolt Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "boltlogisticsmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5162",
+            "emails": [
+              "boltlogisticsmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Maldivian Logistic  pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "maldivianlogistic@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5163",
+            "emails": [
+              "maldivianlogistic@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Impex Solutions Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "impexmv@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5164",
+            "emails": [
+              "impexmv@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Connecting logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "Connectinglogistics.mv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5165",
+            "emails": [
+              "Connectinglogistics.mv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Smart Logistic Services",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "smartlogistics.svc@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5166",
+            "emails": [
+              "smartlogistics.svc@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Magnus",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hainish111@hotmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5167",
+            "emails": [
+              "hainish111@hotmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Aglow Maldives Pvt ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "aglowmaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5169",
+            "emails": [
+              "aglowmaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "EH Group Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ehgroup20@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5170",
+            "emails": [
+              "ehgroup20@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Clarion Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sameel@ttsgroup.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5171",
+            "emails": [
+              "sameel@ttsgroup.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Trans Orbit Logistic Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@transorbitlogisticmv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5172",
+            "emails": [
+              "info@transorbitlogisticmv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Immense Global Cargo and Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "immensco@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5173",
+            "emails": [
+              "immensco@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Eq Brokers Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "broker@eqlines.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5174",
+            "emails": [
+              "broker@eqlines.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "World Cargo Link Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "md@worldargolink.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5175",
+            "emails": [
+              "md@worldargolink.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Athena Pvt.Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "infor@athenafreightlogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5176",
+            "emails": [
+              "infor@athenafreightlogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Maldives Sailor Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ameeg777@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5177",
+            "emails": [
+              "ameeg777@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MULTITRANS MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "multitransmaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5178",
+            "emails": [
+              "multitransmaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "NINES AND TRADING COMPANY PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ninestrading123@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5179",
+            "emails": [
+              "ninestrading123@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "EXPERT LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "expertlogisticsmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5180",
+            "emails": [
+              "expertlogisticsmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "LYRA LOGISTICS INTERNATIONAL PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "reehaan202@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5181",
+            "emails": [
+              "reehaan202@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "NEOGENE LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@neogenelogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5182",
+            "emails": [
+              "sales@neogenelogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Beyond Logistics",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "amjadh.ismail@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5184",
+            "emails": [
+              "amjadh.ismail@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Clear Line International Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@cli-mv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5186",
+            "emails": [
+              "sales@cli-mv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SFG Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "cargo@sandfireglobal.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5187",
+            "emails": [
+              "cargo@sandfireglobal.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Jazeera Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@greencubemv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5188",
+            "emails": [
+              "sales@greencubemv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Off-Load Maldives Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "offloadmaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5189",
+            "emails": [
+              "offloadmaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "Venus Group Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "venusmaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5190",
+            "emails": [
+              "venusmaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "REAL ZONE",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "nooruge@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5191",
+            "emails": [
+              "nooruge@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "IDO Logistics Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "admin@idologistics.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5192",
+            "emails": [
+              "admin@idologistics.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "JOYO Pvt Ltd",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "joyomaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5193",
+            "emails": [
+              "joyomaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SUNWISE LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@sunwisemaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5194",
+            "emails": [
+              "info@sunwisemaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "UB COMPANY PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ubcompanymv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5195",
+            "emails": [
+              "ubcompanymv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "PRESTIGE LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "prestige.logistics101@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5196",
+            "emails": [
+              "prestige.logistics101@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "PARAMOUNT FREIGHT AND LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@pfl.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5197",
+            "emails": [
+              "info@pfl.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "HUDHUMA SHIPPING AND LOGISTICS MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@hudhumalogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5198",
+            "emails": [
+              "info@hudhumalogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TIDAL HOLDINGS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "tidalholdings@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5200",
+            "emails": [
+              "tidalholdings@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SPEED LOGISTICS MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "accounts@slmaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5201",
+            "emails": [
+              "accounts@slmaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SHIPWIN LOGISTICS LLP",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shipwinlogistic@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5202",
+            "emails": [
+              "shipwinlogistic@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "NORDICO PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "northernlogistics.mv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5203",
+            "emails": [
+              "northernlogistics.mv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "RAPID CARGO & LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ayyarifaz@hotmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5204",
+            "emails": [
+              "ayyarifaz@hotmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "GRAND ZONE",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "aamyimaadh@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5205",
+            "emails": [
+              "aamyimaadh@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SAVIOR & CO PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "saviornco.pvt.ltd@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5206",
+            "emails": [
+              "saviornco.pvt.ltd@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "AERO LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "nashid0108@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5207",
+            "emails": [
+              "nashid0108@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TONNAGE PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "rafeequ@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5208",
+            "emails": [
+              "rafeequ@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SWIFT LOGISTICS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "swiftlklogistics@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5209",
+            "emails": [
+              "swiftlklogistics@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SILVER LOGISTICS PVT LTD / MY BOX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "silverlogisticsmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5210",
+            "emails": [
+              "silverlogisticsmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "CENAR INVESTMENT",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "cenarinvestment@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5211",
+            "emails": [
+              "cenarinvestment@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MILLER MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info.millermaldives@millermaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5212",
+            "emails": [
+              "info.millermaldives@millermaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5213",
+            "emails": [],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TOTAL QUALITY LOGISTICS MALDIVES",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@tqlm.net",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5215",
+            "emails": [
+              "info@tqlm.net"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "THAAL FREIGHT & LOGISTICS PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "thaalmaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5216",
+            "emails": [
+              "thaalmaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ANUSHA PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "adam.waheed1977@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5217",
+            "emails": [
+              "adam.waheed1977@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ALL TRANSPORT & TRADING PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hulail@alltransporttrading.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5218",
+            "emails": [
+              "hulail@alltransporttrading.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TRANS LOG MALDIVES PVT.LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sameel@ttsgroup.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5219",
+            "emails": [
+              "sameel@ttsgroup.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MAVEN LOGISTICS PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "mavenlogistics.mle@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5220",
+            "emails": [
+              "mavenlogistics.mle@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "HTL LOGISTICS MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "alisunil@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5221",
+            "emails": [
+              "alisunil@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DOUBLESLIT INTERNATIONAL PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "doubleslit.international@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5222",
+            "emails": [
+              "doubleslit.international@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "CORVUS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@corvusmv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5223",
+            "emails": [
+              "info@corvusmv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "AEROWAVE PVT LTD / BOX IT",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@aerowavemv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5224",
+            "emails": [
+              "info@aerowavemv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "WORLDWIDE XPRESS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "worldwide.xpress@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5225",
+            "emails": [
+              "worldwide.xpress@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "BEST BROKER PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "nahid3804@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5226",
+            "emails": [
+              "nahid3804@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "GATE CARGO AND LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ibrahim@bonito.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5227",
+            "emails": [
+              "ibrahim@bonito.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "M LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "m.logisticsmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5228",
+            "emails": [
+              "m.logisticsmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "GET CARGO PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@getcargoes.biz",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5229",
+            "emails": [
+              "info@getcargoes.biz"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TRUE TRADES",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "truetraders.mv.@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5230",
+            "emails": [
+              "truetraders.mv.@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MODICO LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "abdulla.fathih@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5231",
+            "emails": [
+              "abdulla.fathih@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5232",
+            "emails": [],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MV CUSTOMS BROKERS PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "mv.customsbrokers@mail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5233",
+            "emails": [
+              "mv.customsbrokers@mail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ZEN LOGISTICS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "zenlogisticsmv@gmail.com; zimam.naseer@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5234",
+            "emails": [
+              "zenlogisticsmv@gmail.com",
+              "zimam.naseer@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "E-LOGIX PVT.LTD/ OTL COURIER",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shiman@e-logix.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5235",
+            "emails": [
+              "shiman@e-logix.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SEATRANZ MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@seatranzgroup.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5236",
+            "emails": [
+              "info@seatranzgroup.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "LOGISTIC SOLUTION PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "logisticsolutionpvtltd@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5237",
+            "emails": [
+              "logisticsolutionpvtltd@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SPIN LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "faisal@spin.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5238",
+            "emails": [
+              "faisal@spin.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "S-EMS MALDIVES PVT LTD / ONE CENEX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@s-ems.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5239",
+            "emails": [
+              "sales@s-ems.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "FIZZLE MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "fizzle0235@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5240",
+            "emails": [
+              "fizzle0235@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "OCEAN GATE LOGISTICS PVT LTD / MACRO",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "waheed@ologline.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5241",
+            "emails": [
+              "waheed@ologline.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "E-LOGIX PVT LTD / DRH COURIER EXPRESS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shiman@e-logix.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5243",
+            "emails": [
+              "shiman@e-logix.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "HUSHIHAI INVESTMENT PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ahmedsobah7102@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5244",
+            "emails": [
+              "ahmedsobah7102@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "PI MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "pimaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5245",
+            "emails": [
+              "pimaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ALL OUT LOGISTIC PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "alloutlogistic@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5246",
+            "emails": [
+              "alloutlogistic@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "LOTEM MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@lotemholdings.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5247",
+            "emails": [
+              "info@lotemholdings.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ALPHA LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@alphalogisticsmv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5248",
+            "emails": [
+              "info@alphalogisticsmv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SPEDICON MALDIVES PVT LTD / FITS EXPRESS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "clearing@spediconlogistics.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5250",
+            "emails": [
+              "clearing@spediconlogistics.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TRANSPORTEAM",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ithuthu37@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5251",
+            "emails": [
+              "ithuthu37@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TRAVELLERS BEACH PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ceo@thehawks.biz",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5252",
+            "emails": [
+              "ceo@thehawks.biz"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MALDIVES LOGISTICS NETWORK",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ahmedali.ali@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5253",
+            "emails": [
+              "ahmedali.ali@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DELCO MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@delcomaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5254",
+            "emails": [
+              "info@delcomaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SPEED MARK MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "cargo@multiglobalaviation.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5255",
+            "emails": [
+              "cargo@multiglobalaviation.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "OFFICELAB PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hello@officelab.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5256",
+            "emails": [
+              "hello@officelab.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "KSP LOGISTIC AND FORWARDING PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ksplogistics8@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5257",
+            "emails": [
+              "ksplogistics8@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "GLOBAL FREIGHT NET PVT LTD / QEP EXPRESS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@globalfreightnet.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5258",
+            "emails": [
+              "info@globalfreightnet.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MSA SHIPPING MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "waheed@ologline.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5259",
+            "emails": [
+              "waheed@ologline.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "KOMANTU MALDIVES",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "komantumaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5260",
+            "emails": [
+              "komantumaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SKY INTERNATIONAL PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "skyinternationalmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5261",
+            "emails": [
+              "skyinternationalmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "POSTPACK PVT LTD / PACK GLOBE LLC USA",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "postpackmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5262",
+            "emails": [
+              "postpackmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ONECARGO MALDIVES / ARAMEX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shiman@e-logix.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5263",
+            "emails": [
+              "shiman@e-logix.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "FANOOS MALDIVES / DPEX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hana.maira10@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5264",
+            "emails": [
+              "hana.maira10@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SEA MASTER LINES MALDIVES PVT LTD / MY CARGO",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "karthick@seamaster.lk",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5265",
+            "emails": [
+              "karthick@seamaster.lk"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "HIGH INVESTMENTS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@highinvestments.net",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5266",
+            "emails": [
+              "sales@highinvestments.net"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "FORTIZ MALDIVES PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "nailn@fortiz.biz",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5267",
+            "emails": [
+              "nailn@fortiz.biz"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "WEST COAST MALDIVES",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "alifaseel@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5268",
+            "emails": [
+              "alifaseel@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ASPIRE LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "aishath.muna7575@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5269",
+            "emails": [
+              "aishath.muna7575@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "FLASH CARGO PVT.LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@flascargo.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5270",
+            "emails": [
+              "sales@flascargo.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "KAIPYRO INVESTMENT",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "kaipyro.investment@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5271",
+            "emails": [
+              "kaipyro.investment@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "LAWA PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "logistics@lawa.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5272",
+            "emails": [
+              "logistics@lawa.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TWOBERRY ENTERPRISES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@dhilogisitcs.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5273",
+            "emails": [
+              "info@dhilogisitcs.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "A PLUS SHIPPING AND LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info.aplusshipping@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5274",
+            "emails": [
+              "info.aplusshipping@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DR.SOLIH INVESTMENT",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "muhamedsolih@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5275",
+            "emails": [
+              "muhamedsolih@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "AMLOG PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "shakeeb@amlog.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5276",
+            "emails": [
+              "shakeeb@amlog.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DOPE MALDIVES",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "dopemaldives@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5277",
+            "emails": [
+              "dopemaldives@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "FAST LOGISTICS PVT LTS fastlogisticsmv@gmail,com",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "fastlogisticsmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5278",
+            "emails": [
+              "fastlogisticsmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "GOLINK INTERNATIONAL / PRO LOGISTICS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ahmed11samatte@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5279",
+            "emails": [
+              "ahmed11samatte@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "PRO TRANS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "milna.mujthabaa@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5280",
+            "emails": [
+              "milna.mujthabaa@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "RED INK",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "dhym101291@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5281",
+            "emails": [
+              "dhym101291@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "GOLINK INTERNATIONAL / PT GOLINK INTERNATIONAL",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ahmed11samatte@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5282",
+            "emails": [
+              "ahmed11samatte@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "BOATLOAD LOGISTICS & SHIPPING PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "anfal@diboud.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5283",
+            "emails": [
+              "anfal@diboud.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MUSTHAREE LOGISTICS PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "musthareelogistics@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5284",
+            "emails": [
+              "musthareelogistics@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ON TRACK LOGISTICS SOLUTIONS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hussainibraibra9800@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5285",
+            "emails": [
+              "hussainibraibra9800@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TTM &B MV PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "thahseen10@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5286",
+            "emails": [
+              "thahseen10@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "GOLD RUSH INVESTMENTS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@goldrushmv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5287",
+            "emails": [
+              "info@goldrushmv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "KERRY SHIPPING & LOGISTICS MALDIVES PVT.LTD / KERRY BOX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info.kerryshipping@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5288",
+            "emails": [
+              "info.kerryshipping@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "STRATATION OAKMONT",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "mohamed.suhaidh101@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5289",
+            "emails": [
+              "mohamed.suhaidh101@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "FREIGHTLINE LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@freightlinelogistic.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5290",
+            "emails": [
+              "info@freightlinelogistic.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "PAYLOAD FREIGHT AND LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@payloadmaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5291",
+            "emails": [
+              "sales@payloadmaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ONE KEESA PRIVATE LIMITED / KEESA EXPRESS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "thooloon@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5292",
+            "emails": [
+              "thooloon@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "BATELLI SHIPPING AND LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@batelishipping.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5293",
+            "emails": [
+              "info@batelishipping.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "VESTA MALDIVES",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "vestamaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5294",
+            "emails": [
+              "vestamaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "BEYOND LOGISTICS PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "admin@beyondlogistics.co",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5295",
+            "emails": [
+              "admin@beyondlogistics.co"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SEAFLOW LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@seaflowlogistic.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5296",
+            "emails": [
+              "info@seaflowlogistic.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "FLOW CARGO LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "hello@fcl.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5297",
+            "emails": [
+              "hello@fcl.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "WGL LOGISTICS MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "wgllogisticsmaldives@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5298",
+            "emails": [
+              "wgllogisticsmaldives@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DM TRADING PVT LTD / DM COURIER",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@dm-maldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5299",
+            "emails": [
+              "info@dm-maldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "KARANKAA INVESTMENT",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "muavviz.ibrahim@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5300",
+            "emails": [
+              "muavviz.ibrahim@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SMART CARGO PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@smartcargo.com.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5301",
+            "emails": [
+              "info@smartcargo.com.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "EXPRESS SHIPPING AND LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ashraf@expressshipping.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5302",
+            "emails": [
+              "ashraf@expressshipping.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ONE CENEX PVT LTD / ONE CENEX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "admin@onecenex.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5303",
+            "emails": [
+              "admin@onecenex.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DOCK LOGISTICS PVT.LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@dockclearance.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5304",
+            "emails": [
+              "info@dockclearance.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "CAPTAIN EXPRESS MALDIVES PVT LTD / CPEX",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "riushaan@cpex.ltd",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5305",
+            "emails": [
+              "riushaan@cpex.ltd"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "PDU SUPPLY CHAIN PVT LTD / PDU SUPPLY CHAIN",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ismailishan@pduni.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5306",
+            "emails": [
+              "ismailishan@pduni.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DFL PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "finance@diversemv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5307",
+            "emails": [
+              "finance@diversemv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MYEXPRESS PVT LTD / MYEXPRESS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "ashraf@expressshipping.mv",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5308",
+            "emails": [
+              "ashraf@expressshipping.mv"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "SPEEDAF LOGISTICS MALDIVES PVT LTD / SPEEDAF EXPRESS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "speedaflogisitcsmv@outlook.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5309",
+            "emails": [
+              "speedaflogisitcsmv@outlook.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "BRAINY LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "brainylogistics.mv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5310",
+            "emails": [
+              "brainylogistics.mv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "DROPX MALDIVES PVT LTD / PT.DROP XPRESS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "admin@dropxmv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5311",
+            "emails": [
+              "admin@dropxmv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "CARGO NETWORK PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "cargonetworkmv@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5312",
+            "emails": [
+              "cargonetworkmv@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "MALDIVES SHIPPING & LOGISTICS PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "info@mslmv.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5313",
+            "emails": [
+              "info@mslmv.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "AUTO HIVE PRIVATE LIMITED",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "raihern019@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5314",
+            "emails": [
+              "raihern019@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "ACCEILOGISTICS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "liiven1888@gmail.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5315",
+            "emails": [
+              "liiven1888@gmail.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "TM MALDIVES PVT LTD",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "thoif@tmmaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5316",
+            "emails": [
+              "thoif@tmmaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        },
+        {
+          "title": "PAYLOAD EXPRESS PVT LTD / PAYLOAD EXPRESS",
+          "url": "https://www.customs.gov.mv/d/Customs%20Broker%20List%20-%20Active.pdf",
+          "section": "Broker directory",
+          "content": "sales@payloadmaldives.com",
+          "metadata": {
+            "kind": "licensed-customs-broker",
+            "license_no": "B5317",
+            "emails": [
+              "sales@payloadmaldives.com"
+            ],
+            "source": "Maldives Customs Service"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seller directory",
+      "articleCount": 20,
+      "articles": [
+        {
+          "title": "Not stated",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "381 listings; priced range MVR 1.0-480000.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "381",
+            "phone": "7897586",
+            "price_min": "1.0",
+            "price_max": "480000.0"
+          }
+        },
+        {
+          "title": "iMtech_7776828",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=94198",
+          "section": "Seller directory",
+          "content": "53 listings; priced range MVR 630.0-39950.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "53",
+            "phone": "7776828",
+            "price_min": "630.0",
+            "price_max": "39950.0"
+          }
+        },
+        {
+          "title": "hamps",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "37 listings; priced range MVR 3199.0-39999.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "37",
+            "phone": "",
+            "price_min": "3199.0",
+            "price_max": "39999.0"
+          }
+        },
+        {
+          "title": "fihaara",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=58155",
+          "section": "Seller directory",
+          "content": "30 listings; priced range MVR 11.11-14399.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "30",
+            "phone": "",
+            "price_min": "11.11",
+            "price_max": "14399.0"
+          }
+        },
+        {
+          "title": "E_Platinum_Mobile",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "23 listings; priced range MVR 4800.0-68999.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "23",
+            "phone": "",
+            "price_min": "4800.0",
+            "price_max": "68999.0"
+          }
+        },
+        {
+          "title": "Rifari",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "23 listings; priced range MVR 35.0-350.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "23",
+            "phone": "",
+            "price_min": "35.0",
+            "price_max": "350.0"
+          }
+        },
+        {
+          "title": "Foxphaz",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "18 listings; priced range MVR 200.0-6450.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "18",
+            "phone": "",
+            "price_min": "200.0",
+            "price_max": "6450.0"
+          }
+        },
+        {
+          "title": "AllTech",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=14688",
+          "section": "Seller directory",
+          "content": "8 listings; priced range MVR 1350.0-22500.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "8",
+            "phone": "7989696",
+            "price_min": "1350.0",
+            "price_max": "22500.0"
+          }
+        },
+        {
+          "title": "Mdsobuj",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "5 listings; priced range MVR 749.0-749.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "5",
+            "phone": "",
+            "price_min": "749.0",
+            "price_max": "749.0"
+          }
+        },
+        {
+          "title": "xeonmobiles",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=49491",
+          "section": "Seller directory",
+          "content": "4 listings; priced range MVR 450.0-12999.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "4",
+            "phone": "",
+            "price_min": "450.0",
+            "price_max": "12999.0"
+          }
+        },
+        {
+          "title": "ALYAONLINE",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "3 listings; priced range MVR 75.0-200.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "3",
+            "phone": "",
+            "price_min": "75.0",
+            "price_max": "200.0"
+          }
+        },
+        {
+          "title": "MvMobile7774634",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=69495",
+          "section": "Seller directory",
+          "content": "2 listings; priced range MVR 90.0-90.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "2",
+            "phone": "7774634",
+            "price_min": "90.0",
+            "price_max": "90.0"
+          }
+        },
+        {
+          "title": "Markspencer",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "2 listings; priced range MVR 495.0-2650.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "2",
+            "phone": "",
+            "price_min": "495.0",
+            "price_max": "2650.0"
+          }
+        },
+        {
+          "title": "Mangrove",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "2 listings; priced range MVR 400.0-400.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "2",
+            "phone": "",
+            "price_min": "400.0",
+            "price_max": "400.0"
+          }
+        },
+        {
+          "title": "Quikr",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=6448",
+          "section": "Seller directory",
+          "content": "1 listings; priced range MVR 3750.0-3750.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "1",
+            "phone": "7770665",
+            "price_min": "3750.0",
+            "price_max": "3750.0"
+          }
+        },
+        {
+          "title": "westore",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=22650",
+          "section": "Seller directory",
+          "content": "1 listings; priced range MVR 6200.0-6200.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "1",
+            "phone": "9550508",
+            "price_min": "6200.0",
+            "price_max": "6200.0"
+          }
+        },
+        {
+          "title": "Cellpeople",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=40730",
+          "section": "Seller directory",
+          "content": "1 listings; priced range MVR 6499.0-6499.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "1",
+            "phone": "7775250",
+            "price_min": "6499.0",
+            "price_max": "6499.0"
+          }
+        },
+        {
+          "title": "nadey007",
+          "url": "https://ibay.com.mv/index.php?page=profile&id=41079",
+          "section": "Seller directory",
+          "content": "1 listings; priced range MVR 600.0-600.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "1",
+            "phone": "7962333",
+            "price_min": "600.0",
+            "price_max": "600.0"
+          }
+        },
+        {
+          "title": "Mobile_Link",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "1 listings; priced range MVR 580.0-580.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "1",
+            "phone": "",
+            "price_min": "580.0",
+            "price_max": "580.0"
+          }
+        },
+        {
+          "title": "iSale",
+          "url": "https://ibay.com.mv/",
+          "section": "Seller directory",
+          "content": "1 listings; priced range MVR 80.0-80.0.",
+          "metadata": {
+            "kind": "marketplace-seller",
+            "listings": "1",
+            "phone": "",
+            "price_min": "80.0",
+            "price_max": "80.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Correlation chunks",
+      "articleCount": 19,
+      "articles": [
+        {
+          "title": "Tech/Phones",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 72614390; unit landed USD 190.9; 102 listings; 3 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8517",
+            "import_cif_usd": "72614390",
+            "listings": "102",
+            "price_groups": "3",
+            "top_spread_pct": "36.9"
+          }
+        },
+        {
+          "title": "Gifts/Jewellery",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 6567572; unit landed USD 1.22; 83 listings; 10 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "7113+7117+9101+9102+9004+9613",
+            "import_cif_usd": "6567572",
+            "listings": "83",
+            "price_groups": "10",
+            "top_spread_pct": "354.5"
+          }
+        },
+        {
+          "title": "Unmapped",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 0; unit landed USD ; 77 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "",
+            "import_cif_usd": "0",
+            "listings": "77",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Tech/Audio",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 5246710; unit landed USD 35.95; 68 listings; 8 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8518",
+            "import_cif_usd": "5246710",
+            "listings": "68",
+            "price_groups": "8",
+            "top_spread_pct": "1000.4"
+          }
+        },
+        {
+          "title": "Home/Furniture",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 37745557; unit landed USD 11.27; 54 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "9403",
+            "import_cif_usd": "37745557",
+            "listings": "54",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Home/SmallAppliances",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 11013095; unit landed USD 22.84; 47 listings; 7 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8509+8516",
+            "import_cif_usd": "11013095",
+            "listings": "47",
+            "price_groups": "7",
+            "top_spread_pct": "48.0"
+          }
+        },
+        {
+          "title": "Tech/Cameras",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 6146024; unit landed USD 139.73; 45 listings; 3 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8525+9006",
+            "import_cif_usd": "6146024",
+            "listings": "45",
+            "price_groups": "3",
+            "top_spread_pct": "204.9"
+          }
+        },
+        {
+          "title": "Auto/Accessories",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 25101818; unit landed USD 0.25; 26 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8708+8709+8512+4011+3926",
+            "import_cif_usd": "25101818",
+            "listings": "26",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Home/Hardware",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 57376613; unit landed USD 0.3; 23 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "7318+7326+8302+3925+3922+6910+8481",
+            "import_cif_usd": "57376613",
+            "listings": "23",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Tech/TVs",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 10475300; unit landed USD 160.23; 15 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8528",
+            "import_cif_usd": "10475300",
+            "listings": "15",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Sports/Fishing",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 2897922; unit landed USD 0.55; 11 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "9506+9507",
+            "import_cif_usd": "2897922",
+            "listings": "11",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Tech/Computers",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 26249976; unit landed USD 209.76; 9 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8471",
+            "import_cif_usd": "26249976",
+            "listings": "9",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Personal Care",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 26739855; unit landed USD 7.96; 8 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "3304+3305+3307+8510+9616",
+            "import_cif_usd": "26739855",
+            "listings": "8",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Home/AC",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 37012257; unit landed USD 266.76; 6 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8415",
+            "import_cif_usd": "37012257",
+            "listings": "6",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Home/Refrigerators",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 22358724; unit landed USD 323.14; 6 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8418",
+            "import_cif_usd": "22358724",
+            "listings": "6",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Kitchenware",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 16768603; unit landed USD 0.44; 6 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "6912+7323+8215+3924+9617",
+            "import_cif_usd": "16768603",
+            "listings": "6",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Style/Footwear",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 3087801; unit landed USD 12.02; 5 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "6403+6404",
+            "import_cif_usd": "3087801",
+            "listings": "5",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Toys/Play",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 14584396; unit landed USD 1.06; 3 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "9503+9505+9506",
+            "import_cif_usd": "14584396",
+            "listings": "3",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        },
+        {
+          "title": "Home/Washing",
+          "url": "https://www.customs.gov.mv/Statistics",
+          "section": "Correlation chunks",
+          "content": "Import CIF USD 6040874; unit landed USD 150.27; 3 listings; 0 price groups.",
+          "metadata": {
+            "kind": "category-chunk",
+            "hs_prefix": "8450",
+            "import_cif_usd": "6040874",
+            "listings": "3",
+            "price_groups": "0",
+            "top_spread_pct": ""
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "imports_2024.csv": {
+      "sha256": "8ff23d560702b09a62af907f770bc46d7bc108cab0f6ccec94a4011f56bc4db0",
+      "rows": 55104
+    },
+    "listings_unified.csv": {
+      "sha256": "cbb32eb21d12f8c4118a43c20b3faffb81a54fdb4d5e8dbc866a75a0875aa4c2",
+      "rows": 597
+    }
+  },
+  "last_run": "2026-11-30T19:26:23Z",
+  "chunks": {
+    "Tech/Audio": 68,
+    "Tech/TVs": 15,
+    "Home/AC": 6,
+    "Tech/Cameras": 45,
+    "Tech/Phones": 102,
+    "Home/Refrigerators": 6,
+    "Tech/Computers": 9,
+    "Unmapped": 77,
+    "Home/SmallAppliances": 47,
+    "Auto/Accessories": 26,
+    "Home/Hardware": 23,
+    "Sports/Fishing": 11,
+    "Kitchenware": 6,
+    "Gifts/Jewellery": 83,
+    "Home/Furniture": 54,
+    "Toys/Play": 3,
+    "Style/Footwear": 5,
+    "Home/Washing": 3,
+    "Personal Care": 8
+  },
+  "customs_rows_mapped": 10919,
+  "mapped_cif_mvr": 6528041878,
+  "price_groups_total": 31,
+  "gates": {
+    "listings": true,
+    "cif": true,
+    "manifest": true
+  }
+}

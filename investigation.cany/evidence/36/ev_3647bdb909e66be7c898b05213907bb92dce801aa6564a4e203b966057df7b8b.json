@@ -1,0 +1,67 @@
+{
+  "id": "ev_3647bdb909e66be7c898b05213907bb92dce801aa6564a4e203b966057df7b8b",
+  "subject": {
+    "kind": "website",
+    "name": "https://ibay.com.mv/antiques-collectibles-gifts-b214.html"
+  },
+  "operation": "web_site_open",
+  "params": {
+    "height": 900,
+    "url": "https://ibay.com.mv/antiques-collectibles-gifts-b214.html",
+    "width": 1440
+  },
+  "result": {
+    "browser": "Chrome/158.0.8127.37",
+    "facts": {
+      "elements": 3660,
+      "forms": 1,
+      "height": 9490,
+      "images": 60,
+      "lang": "en",
+      "links": 1176,
+      "ready": "complete",
+      "title": "For Sale/Antiques, Collectibles & Gifts | iBay",
+      "url": "https://ibay.com.mv/antiques-collectibles-gifts-b214.html",
+      "width": 1440
+    },
+    "health": {
+      "errors": [],
+      "failed_requests": [
+        {
+          "error": "net::ERR_NAME_NOT_RESOLVED",
+          "type": "Script",
+          "url": "https://d31qbv1cthcecs.cloudfront.net/atrk.js"
+        }
+      ]
+    },
+    "title": "For Sale/Antiques, Collectibles & Gifts | iBay",
+    "url": "https://ibay.com.mv/antiques-collectibles-gifts-b214.html"
+  },
+  "summary": "Opened https://ibay.com.mv/antiques-collectibles-gifts-b214.html: \"For Sale/Antiques, Collectibles & Gifts | iBay\". While loading: 0 error(s), 1 failed request(s).",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "private_profile",
+      "message": "A fresh private browser: pages behind a login show their signed-out state."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://ibay.com.mv/antiques-collectibles-gifts-b214.html"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,32 @@
+# Maldives online listings agent — customise here, no code changes needed.
+#
+# BOUNDARY: public product listings only. Sources are pre-checked against
+# robots.txt. No contact harvesting, no account pages, no private APIs.
+
+filters:
+  required_keywords: []      # item must contain at least one
+  blocked_keywords:          # never collect these
+    - "phone number"
+    - "whatsapp"
+    - "contact for"
+
+storage:
+  provider: "sqlite"         # sqlite -> ../aggregator/aggregator.db
+  target: "../aggregator/aggregator.db"
+
+ai:
+  enabled: false             # set true + GEMINI_API_KEY to enrich
+  model: "gemini-2.5-flash"
+  min_score: 0
+  rate_limit_seconds: 7
+  batch_size: 5
+
+feedback:
+  positive_statuses: ["Saved", "Interested"]
+  negative_statuses: ["Skip", "Rejected"]
+
+crawl:
+  delay_seconds: 1.5         # be a polite crawler
+  timeout_seconds: 15
+  max_pages_per_source: 5
+  user_agent: "Mozilla/5.0 (compatible; MaldivesPriceBot/1.0; +research)"

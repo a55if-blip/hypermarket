@@ -1,0 +1,7 @@
+{"topic": "maldiv.sellers.submissions", "event_id": "sub_1796579463757", "payload": {"ingested": 3, "goods": 2, "services": 1}, "observed_at": "2026-12-06T17:51:03.757080+00:00"}
+{"topic": "maldiv.sellers.submissions", "event_id": "sub_1796579463767", "payload": {"ingested": 1, "goods": 1, "services": 0}, "observed_at": "2026-12-06T17:51:03.767439+00:00"}
+{"topic": "maldiv.sellers.submissions", "event_id": "sub_1796579463776", "payload": {"ingested": 1, "goods": 0, "services": 1}, "observed_at": "2026-12-06T17:51:03.776936+00:00"}
+{"topic": "maldiv.sellers.submissions", "event_id": "sub_1796579782413", "payload": {"ingested": 2, "goods": 1, "services": 1}, "observed_at": "2026-12-06T17:56:22.413989+00:00"}
+{"topic": "maldiv.sellers.submissions", "event_id": "sub_1796579782724", "payload": {"ingested": 1, "goods": 1, "services": 0}, "observed_at": "2026-12-06T17:56:22.724785+00:00"}
+{"topic": "maldiv.sellers.submissions", "event_id": "sub_1796579821706", "payload": {"ingested": 2, "goods": 1, "services": 1}, "observed_at": "2026-12-06T17:57:01.706702+00:00"}
+{"topic": "maldiv.sellers.submissions", "event_id": "sub_1796579822014", "payload": {"ingested": 1, "goods": 1, "services": 0}, "observed_at": "2026-12-06T17:57:02.014162+00:00"}

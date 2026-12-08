@@ -7,8 +7,11 @@ WORKDIR /app
 # Zero Wazan kernel (broker + matchers)
 COPY zero-wazan-kernel/ ./zero-wazan-kernel/
 
-# Aggregator database (read-only goods catalog for /api/offers backfill)
-COPY aggregator/aggregator.db ./aggregator/aggregator.db
+# Aggregator database + stdlib modules. stream_server.py imports feed_ingest
+# and store from aggregator/ (/api/search, /api/sellers/submit), so the .py
+# files must ship too — copying only aggregator.db breaks startup with
+# ModuleNotFoundError after Phase 3.
+COPY aggregator/ ./aggregator/
 
 # Cloud Run injects PORT; stream_server.py reads it via os.environ.get("PORT")
 ENV PORT=8080

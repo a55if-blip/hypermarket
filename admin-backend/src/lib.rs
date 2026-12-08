@@ -282,7 +282,14 @@ pub async fn create_escrow_obligation_handler(
 ) -> Result<Json<Value>, error::AppError> {
     let conn = state.registry.connect(store::Store::Tracking)?;
     auth::authorize(&headers, &conn)?;
-    Ok(Json(escrow_store::create_obligation(&conn, &req)?))
+    let idempotency_key = headers
+        .get("idempotency-key")
+        .and_then(|value| value.to_str().ok());
+    Ok(Json(escrow_store::create_obligation_idempotent(
+        &conn,
+        &req,
+        idempotency_key,
+    )?))
 }
 
 pub async fn get_escrow_obligation_handler(

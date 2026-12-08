@@ -1,0 +1,53 @@
+{
+  "contract": "Mal.Div static marketplace in app/: no build step; 420 scraped listings + local images; 6 shelves; seller shown only when source states it; MVR prices or 'Ask price'; responsive 390 and 1440; keyboard and reduced-motion support.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Skip link, landmark header/main/footer, labelled search and form fields, alt text, focus-visible outlines, focus trap + Escape on modal/drawer, aria-live toast, aria-pressed hearts, hidden views inert, prefers-reduced-motion block; headless Chrome reported no runtime exceptions."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "CDP Emulation.setDeviceMetricsOverride at 1440, 768 and 390 showed document.scrollWidth <= innerWidth; grids step 4/3/2 columns; earlier 28/28 interaction checks passed."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "not-applicable",
+      "reason": "Static HTML/CSS/JS with local data.js and local JPEGs; no async fetch or loading state in the app shell."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Empty states exist for saved finds, cart and search; each explains the state and offers a browse action."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Missing product id renders 'Listing not found' with a back link; price parse failures render 'Ask price' (43 of 420)."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Import lacks island data for 303 of 420 listings and seller names for 303; UI shows 'not stated' rather than inventing values."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Add-to-cart and publishing a demo listing update counts/toast and localStorage; toast confirmed visible in browser checks."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "No permissions, login, or external actions; sell form writes only to localStorage and checkout is explicitly a concept demo."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "home-1440.png",
+      "observation": "Home renders hero, stats, six shelf cards, twelve product cards and seller cards at desktop width."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "home-390.png",
+      "observation": "Mobile home renders single-column content, two-column product/seller grids and no horizontal overflow."
+    }
+  ]
+}

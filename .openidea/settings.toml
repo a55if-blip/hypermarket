@@ -1,0 +1,8 @@
+[languages.python]
+interpreter = "/Users/asifm/.local/share/uv/python/cpython-3.14-macos-aarch64-none/bin/python3"
+
+[languages.prettier]
+runOnSave = true
+
+[languages.oxfmt]
+runOnSave = true

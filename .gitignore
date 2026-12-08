@@ -1,2 +1,11 @@
 .superpowers/
 .super-build-note.md
+
+# build and OS artifacts
+target/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+app/.motion-audit-capture/
+instagram-follower-algorithm-analysis-2026*

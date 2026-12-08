@@ -39,6 +39,13 @@ CONTAINER_TOPIC_REGISTRY: List[Dict[str, Any]] = [
         "role": "Local products, sellers/suppliers, listed & not_listed offers",
     },
     {
+        "container": "ibay-com-mv/maldives-online-businesses",
+        "market_scope": "internal",
+        "topic": "maldives.online_businesses.osm",
+        "status": "connected",
+        "role": "0-cost public OSM POIs for online-capable Maldives shops (ODbL), routed by osm_pass.py",
+    },
+    {
         "container": "ibay-com-mv/demand-planning + logistics-exceptions",
         "market_scope": "internal",
         "topic": "maldiv.demand.spikes",

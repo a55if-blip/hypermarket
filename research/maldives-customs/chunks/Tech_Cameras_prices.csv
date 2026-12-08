@@ -1,0 +1,4 @@
+tier,match_key,condition,n_offers,min_mvr,max_mvr,median_mvr,spread_pct,sellers
+T2,dji,New,2,4100,12499,8300,204.9,iMtech_7776828(7776828) ; E_Platinum_Mobile(no phone)
+T2,a7c + camera + sony,New,2,28999,48999,38999,69.0,E_Platinum_Mobile(no phone) ; hamps(no phone)
+T2,a7 + camera + sony,New,2,37999,56999,47499,50.0,E_Platinum_Mobile(no phone) ; E_Platinum_Mobile(no phone)

@@ -1,0 +1,1 @@
+{"event_id": "smoke-32665-13096", "topic": "maldiv.admin.audit", "event_type": "smoke.ping", "version": 1, "payload": {"ok": true}, "occurred_at": "2026-12-07T04:23:05+00:00", "correlation_id": "smoke-1", "causation_id": null, "seq": 1}

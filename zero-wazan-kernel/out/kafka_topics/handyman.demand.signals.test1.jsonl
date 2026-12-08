@@ -1,0 +1,1 @@
+{"event_id": "sig-001", "topic": "handyman.demand.signals.test1", "event_type": "handyman.demand.signals.test1", "version": 1, "payload": {"contact_name": "Aminath", "willing_to_pay_mvr": 450}, "occurred_at": "2026-12-08T02:14:11.122566+00:00", "correlation_id": "corr_880b4d089daf", "causation_id": null, "seq": 5}

@@ -1,5 +1,5 @@
-/* organism-guide skeleton styles. Accessibility (WCAG contrast, keyboard,
-   reduced motion, focus, RTL) is preserved; golden-ratio purity yields to
+/* organism-guide styles. Accessibility (WCAG contrast, keyboard, reduced motion,
+   44px hit targets, focus, RTL) is preserved; golden-ratio purity yields to
    readability. */
 
 *,
@@ -12,6 +12,24 @@
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
+  --phi-base-unit: 12px;
+  --phi-step-1: 19.42px;
+  --organism-calmness: 0.5;
+  --organism-elasticity: 0.5;
+  --organism-min-target: 44px;
+  /* Surfaces follow the system scheme; semantics stay the same in both. */
+  --organism-ink: light-dark(#1d1d1f, #f2f2f7);
+  --organism-muted: light-dark(#5a5a60, #9a9aa0);
+  --organism-line: light-dark(#d8d8de, #3a3a3c);
+  --organism-surface: light-dark(#f2f2f7, #1c1c1e);
+  --organism-surface-raised: light-dark(#ffffff, #2c2c2e);
+  --organism-accent: #0071e3;
+  --organism-accent-ink: #ffffff;
+  --organism-focus: #0071e3;
+  --organism-radius-pill: 999px;
+  /* CSS fallback for the Rust spring default (response 0.4s, damping 1.0). */
+  --organism-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --organism-press-ms: 120ms;
 }
 
 body {
@@ -20,7 +38,193 @@ body {
 }
 
 main {
-  padding: 1rem;
+  padding: var(--phi-base-unit);
+}
+
+.organism-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--phi-base-unit);
+  position: relative;
+}
+
+.organism-pane-primary,
+.organism-pane-secondary {
+  min-width: 260px;
+  flex-grow: 1;
+}
+
+.spatial-host {
+  position: relative;
+  min-height: 460px;
+  border: 1px solid currentColor;
+}
+
+.atolls-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.atoll-shape {
+  fill: color-mix(in srgb, currentColor 10%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.2;
+  cursor: pointer;
+  opacity: 0.8;
+  /* Opacity is compositor-friendly; the stroke-width jump is one paint. */
+  transition: opacity var(--organism-press-ms) linear;
+}
+
+.atoll-shape:hover {
+  opacity: 0.92;
+}
+
+.atoll-shape:focus-visible,
+.partner-node:focus-visible {
+  outline: 2px solid var(--organism-focus);
+  outline-offset: 2px;
+}
+
+.atoll-shape.is-selected {
+  fill: color-mix(in srgb, currentColor 24%, transparent);
+  stroke-width: 2.2;
+  opacity: 1;
+}
+
+.partner-node {
+  fill: currentColor;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity var(--organism-press-ms) linear;
+}
+
+.partner-node:hover {
+  opacity: 0.8;
+}
+
+.partner-node.is-highlighted {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atoll-shape,
+  .partner-node {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .atoll-shape {
+    fill: currentColor;
+    stroke-width: 2;
+  }
+  .partner-node {
+    opacity: 1;
+  }
+}
+
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.75rem;
+}
+
+.dashboard-metrics dt {
+  font-weight: 600;
+}
+
+.dashboard-metrics dd {
+  margin: 0;
+}
+
+.attribution-note {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.organism-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--phi-base-unit) / 2);
+}
+
+.organism-control {
+  min-width: var(--organism-min-target);
+  min-height: var(--organism-min-target);
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--organism-line);
+  border-radius: var(--organism-radius-pill);
+  background: var(--organism-surface-raised);
+  color: var(--organism-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* Only transform/color animate; press feedback, never idle motion. */
+  transition:
+    transform var(--organism-press-ms) var(--organism-ease-spring),
+    background-color var(--organism-press-ms) linear,
+    border-color var(--organism-press-ms) linear,
+    color var(--organism-press-ms) linear;
+}
+
+.organism-control:hover {
+  border-color: color-mix(in srgb, var(--organism-ink) 35%, transparent);
+}
+
+.organism-control:active {
+  transform: scale(0.97);
+}
+
+/* Keyboard focus is instant: no motion on focus, just the ring. */
+.organism-control:focus-visible {
+  outline: 2px solid var(--organism-focus);
+  outline-offset: 2px;
+}
+
+.organism-control[aria-pressed="true"] {
+  background: var(--organism-accent);
+  border-color: var(--organism-accent);
+  color: var(--organism-accent-ink);
+}
+
+.organism-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organism-control {
+    transition: none;
+  }
+  .organism-control:active {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .organism-control {
+    border-width: 2px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .organism-control {
+    background: var(--organism-surface-raised);
+    backdrop-filter: none;
+  }
+}
+
+.rash-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .skip-link {
@@ -40,6 +244,27 @@ main {
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 2px;
+}
+
+[data-high-contrast='true'] .organism-pane-primary,
+[data-high-contrast='true'] .organism-pane-secondary {
+  border: 2px solid currentColor;
+}
+
+@media (prefers-contrast: more) {
+  .organism-pane-primary,
+  .organism-pane-secondary {
+    border: 2px solid currentColor;
+  }
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

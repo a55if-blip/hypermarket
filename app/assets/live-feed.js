@@ -17,6 +17,9 @@
   const WEIGHTS = { session: 0.5, trend: 0.3, fresh: 0.2 };
   const BOOST_SHELVES = new Set(["wheels", "collect"]); // Dhoani/Antiques analogue
   const UNPRICED_BOOST = 0.12;
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
 
   let mounted = false,
     data = null,
@@ -572,11 +575,13 @@
     const lo = Math.min(stream.length - 1, end + LOOKAHEAD_START),
       hi = Math.min(stream.length - 1, end + LOOKAHEAD_END);
     if (hi <= lo) return;
-    const seg = stream
-      .slice(lo, hi + 1)
+    const original = stream.slice(lo, hi + 1);
+    const seg = original
+      .slice()
       .sort(
         (a, b) => (scoreMap.get(b)?.total || 0) - (scoreMap.get(a)?.total || 0),
       );
+    if (seg.every((id, i) => id === original[i])) return;
     for (let i = 0; i < seg.length; i++) stream[lo + i] = seg[i];
     for (const entry of pool)
       if (entry.index >= lo && entry.index <= hi) bindCard(entry, entry.index);
@@ -712,8 +717,10 @@
       setInterval(() => {
         if (document.hidden) return;
         scoreAll();
-        rerankLookahead("tick");
-        renderWindow();
+        const before = stream.join(",");
+        if (!prefersReducedMotion.matches) rerankLookahead("tick");
+        // Nothing visibly changed: do not shuffle the DOM (that is the churn).
+        if (stream.join(",") !== before) renderWindow();
       }, SCORE_TICK_MS),
       setInterval(() => {
         if (!document.hidden) decayAffinity();

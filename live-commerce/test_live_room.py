@@ -79,6 +79,13 @@ def test_purchase_intent_preserves_null_price():
     assert intent["amount_minor"] is None
 
 
+def test_purchase_intent_rejects_non_integer_qty():
+    room = _room(lr.ROOM_LIVE)
+    room.pin_product("seller_a", lr.ROLE_SELLER, "listing_1", 100)
+    for qty in ("2", 1.5, True, 0, -1):
+        _expect_error(lambda q=qty: room.purchase_intent("buyer_1", "listing_1", q), "qty")
+
+
 def test_purchase_intent_requires_pinned_listing_and_live_stream():
     room = _room(lr.ROOM_LIVE)
     _expect_error(lambda: room.purchase_intent("buyer_1", "listing_x", 1), "not pinned")

@@ -83,6 +83,13 @@ def test_metrics_file_and_callback_per_run():
         os.unlink(path)
 
 
+def test_api_key_prefers_env_over_argv():
+    assert operator.resolve_api_key("argv-key", {"ADMIN_API_KEY": "env-key"}) == "argv-key"
+    assert operator.resolve_api_key(None, {"ADMIN_API_KEY": "env-key"}) == "env-key"
+    assert operator.resolve_api_key(None, {}) is None
+    assert operator.resolve_api_key("  ", {"ADMIN_API_KEY": " "}) is None
+
+
 def test_runs_must_be_positive():
     conn = _db_with_room()
     try:

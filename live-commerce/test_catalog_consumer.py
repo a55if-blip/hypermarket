@@ -58,10 +58,37 @@ def test_cursor_resumes_and_second_pass_is_empty():
     with tempfile.TemporaryDirectory() as tmp:
         path = _topic(tmp, [_event("catalog:a", "seller_a", "A")])
         conn = _room_db()
-        first = display.consume_once(conn, path)
+        first = display.consume_once(conn, path, "room_1")
         assert first["read"] == 1
-        second = display.consume_once(conn, path)
+        second = display.consume_once(conn, path, "room_1")
         assert second["read"] == 0 and second["offset"] == first["offset"]
+
+
+def test_two_rooms_have_independent_cursors():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = _topic(tmp, [_event("catalog:a", "seller_a", "A")])
+        conn = _room_db()
+        display.consume_once(conn, path, "room_1")
+        assert display.cursor_offset(conn, "room_1") == path.stat().st_size
+        assert display.cursor_offset(conn, "room_2") == 0
+        second = display.read_room_events(conn, path, "room_2")
+        assert second["read"] == 1
+
+
+def test_cursor_is_not_committed_before_the_view_succeeds():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = _topic(tmp, [_event("catalog:a", "seller_a", "A")])
+        conn = _room_db()
+        result = display.read_room_events(conn, path, "missing_room")
+        try:
+            display.room_view(conn, "missing_room", result["events"])
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("expected the view to fail")
+        assert display.cursor_offset(conn, "missing_room") == 0, "failed view must not advance"
+        display.commit_cursor(conn, "missing_room", result["offset"])
+        assert display.cursor_offset(conn, "missing_room") == result["offset"]
 
 
 def test_latest_by_event_keeps_newest():

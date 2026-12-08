@@ -162,8 +162,8 @@ class LiveRoom:
             raise LiveRoomError("purchase intent requires a live stream")
         if buyer_id in self.banned:
             raise LiveRoomError(f"{buyer_id} is banned from room {self.room_id}")
-        if qty <= 0:
-            raise LiveRoomError("qty must be positive")
+        if not isinstance(qty, int) or isinstance(qty, bool) or qty <= 0:
+            raise LiveRoomError("qty must be a positive integer")
         pin = self.pin(listing_id)
         if pin is None:
             raise LiveRoomError(f"{listing_id} is not pinned in this room")

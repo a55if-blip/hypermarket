@@ -34,11 +34,14 @@ def _now() -> str:
 
 
 def ensure_cursor_table(conn: sqlite3.Connection) -> None:
+    # One cursor per (consumer, room): viewing room B must not consume room A.
     conn.execute(
-        """CREATE TABLE IF NOT EXISTS catalog_cursors (
-               consumer    TEXT PRIMARY KEY,
+        """CREATE TABLE IF NOT EXISTS catalog_room_cursors (
+               consumer    TEXT NOT NULL,
+               room_id     TEXT NOT NULL,
                byte_offset INTEGER NOT NULL,
-               updated_at  TEXT NOT NULL
+               updated_at  TEXT NOT NULL,
+               PRIMARY KEY (consumer, room_id)
            )"""
     )
     conn.commit()
@@ -76,24 +79,43 @@ def latest_by_event(events: list[dict]) -> list[dict]:
     return list(latest.values())
 
 
-def consume_once(conn: sqlite3.Connection, path: str | Path,
-                 consumer: str = CONSUMER) -> dict:
+def cursor_offset(conn: sqlite3.Connection, room_id: str,
+                  consumer: str = CONSUMER) -> int:
     ensure_cursor_table(conn)
     row = conn.execute(
-        "SELECT byte_offset FROM catalog_cursors WHERE consumer = ?", (consumer,)
+        "SELECT byte_offset FROM catalog_room_cursors WHERE consumer = ? AND room_id = ?",
+        (consumer, room_id),
     ).fetchone()
-    offset = row[0] if row else 0
+    return row[0] if row else 0
+
+
+def read_room_events(conn: sqlite3.Connection, path: str | Path, room_id: str,
+                     consumer: str = CONSUMER) -> dict:
+    """Read new events for one room without advancing the cursor."""
+    offset = cursor_offset(conn, room_id, consumer)
     events, new_offset = read_events(path, offset)
+    return {"events": events, "offset": new_offset, "read": len(events)}
+
+
+def commit_cursor(conn: sqlite3.Connection, room_id: str, offset: int,
+                  consumer: str = CONSUMER) -> None:
     with conn:
         conn.execute(
-            """INSERT INTO catalog_cursors (consumer, byte_offset, updated_at)
-               VALUES (?, ?, ?)
-               ON CONFLICT(consumer) DO UPDATE SET
+            """INSERT INTO catalog_room_cursors (consumer, room_id, byte_offset, updated_at)
+               VALUES (?, ?, ?, ?)
+               ON CONFLICT(consumer, room_id) DO UPDATE SET
                    byte_offset = excluded.byte_offset,
                    updated_at  = excluded.updated_at""",
-            (consumer, new_offset, _now()),
+            (consumer, room_id, offset, _now()),
         )
-    return {"events": events, "offset": new_offset, "read": len(events)}
+
+
+def consume_once(conn: sqlite3.Connection, path: str | Path, room_id: str,
+                 consumer: str = CONSUMER) -> dict:
+    """Read and commit in one call; the CLI commits only after a successful view."""
+    result = read_room_events(conn, path, room_id, consumer)
+    commit_cursor(conn, room_id, result["offset"], consumer)
+    return result
 
 
 def room_view(conn: sqlite3.Connection, room_id: str, events: list[dict]) -> dict:
@@ -162,10 +184,15 @@ def main(argv: list[str] | None = None) -> int:
         ensure_cursor_table(conn)
         if args.reset:
             with conn:
-                conn.execute("DELETE FROM catalog_cursors WHERE consumer = ?", (CONSUMER,))
+                conn.execute(
+                    "DELETE FROM catalog_room_cursors WHERE consumer = ? AND room_id = ?",
+                    (CONSUMER, args.room),
+                )
         for index in range(max(1, args.polls if args.watch else 1)):
-            result = consume_once(conn, topic)
+            result = read_room_events(conn, topic, args.room)
             view = room_view(conn, args.room, result["events"])
+            # Commit only after the view succeeds: a failed render must not lose events.
+            commit_cursor(conn, args.room, result["offset"])
             print(json.dumps(view, indent=2) if args.json else render(view))
             if args.watch and index + 1 < args.polls:
                 time.sleep(args.interval)

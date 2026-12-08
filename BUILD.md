@@ -1,6 +1,6 @@
 # ibay-com-mv — build map
 
-Twelve suites, ~434 checks, all green on the last full pass (2026-12-07).
+Twelve suites, ~440 checks, all green on the last full pass (2026-12-07).
 Python stdlib modules, a Rust workspace, SQLite stores and static files: no
 external service is needed at test time.
 
@@ -12,7 +12,7 @@ external service is needed at test time.
 | `maldives-scraper/` | Collect public listings, emit metasearch JSON | 11 |
 | `logistics-exceptions/` | What's gone wrong and who owns it? | 13 |
 | `demand-planning/` | How much do we buy and when? | 37 |
-| `live-commerce/` | Live rooms, escrow bridge, seller catalog, SSE | 63 |
+| `live-commerce/` | Live rooms, escrow bridge, seller catalog, SSE | 69 |
 | `zero-wazan-kernel/` | Event broker, JSONL/SSE topics, catalog API | 58 |
 | `research/maldives-online-businesses/` | Zero-cost OSM/local-model passes, Places scaffold | 20 |
 | `admin-backend/` (Rust) | Escrow, ledger, PSP recon, registry API | in 134 |

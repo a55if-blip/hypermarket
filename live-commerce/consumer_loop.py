@@ -43,6 +43,13 @@ class OperatorMetrics:
         return asdict(self)
 
 
+def resolve_api_key(explicit: str | None, env: dict | None = None) -> str | None:
+    """Prefer $ADMIN_API_KEY: an argv key is visible in the process list."""
+    env = os.environ if env is None else env
+    value = (explicit or env.get("ADMIN_API_KEY") or "").strip()
+    return value or None
+
+
 def write_metrics(path: str, snapshot: dict) -> None:
     """Write the snapshot atomically so a reader never sees half a file."""
     tmp = f"{path}.tmp"
@@ -76,22 +83,24 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", required=True, help="live-commerce SQLite database")
     parser.add_argument("--base-url", help="admin-backend base URL")
-    parser.add_argument("--api-key", help="admin API key")
+    parser.add_argument("--api-key", default=None,
+                        help="admin API key (prefer $ADMIN_API_KEY; argv is visible)")
     parser.add_argument("--currency", default="MVR")
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--interval", type=float, default=0.0)
     parser.add_argument("--metrics-out", help="write a JSON metrics snapshot here")
     args = parser.parse_args(argv)
 
-    if not args.base_url or not args.api_key:
-        print("--base-url and --api-key are required to submit obligations",
+    api_key = resolve_api_key(args.api_key)
+    if not args.base_url or not api_key:
+        print("--base-url and an API key (--api-key or $ADMIN_API_KEY) are required",
               file=sys.stderr)
         return 2
 
     conn = sqlite3.connect(args.db)
     try:
         consumer.ensure_tables(conn)
-        post = escrow_bridge.http_post(args.base_url, args.api_key)
+        post = escrow_bridge.http_post(args.base_url, api_key)
         snapshot = run_loop(
             conn, post, runs=args.runs, interval_seconds=args.interval,
             metrics_path=args.metrics_out,

@@ -524,3 +524,13 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
   .product-card:active{transform:none}
   [data-view="product"] .pd__media,[data-view="product"] .pd__info{animation:none}
 }
+
+/* === Interaction targets + visible focus (HIG 44pt / WCAG 2.5.8) === */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.icon-btn{width:44px;height:44px}
+.menu-btn{width:44px;height:44px}
+.cart-btn,.search__go{min-height:44px}
+.search:focus-within{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.18)}
+.hero__search:focus-within{box-shadow:0 0 0 3px rgba(0,113,227,.18),var(--sh)}
+.select:focus-within{border-radius:999px;box-shadow:0 0 0 3px rgba(0,113,227,.18)}
+@media (prefers-reduced-motion: reduce){.icon-btn,.menu-btn,.cart-btn,.search__go{transition:none}}

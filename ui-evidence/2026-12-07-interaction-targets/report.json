@@ -1,0 +1,32 @@
+{
+  "contract": "Interactive controls keep HIG 44pt targets for icon/primary controls (WCAG 2.5.8 minimum for the rest), every interactive element has a visible focus-visible ring, and no horizontal overflow at 390x844 or 1440x900.",
+  "targetViewports": ["1440x900", "390x844"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Headless Chrome DOM measurement: every visible .icon-btn/.menu-btn/.cart-btn/.search__go measured at least 44x44 at 1440x900 and 390x844 (SMALL:none); a global :focus-visible outline rule was added and outline:none inputs got focus-within rings."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "document.documentElement.scrollWidth - window.innerWidth = 0 at both 1440x900 and 390x844 (OVERFLOW:0)."
+  },
+  "contentStates": {
+    "loading": {"status": "not-applicable", "reason": "This slice only changes control sizing and focus CSS; it introduces no new data-loading surface."},
+    "empty": {"status": "not-applicable", "reason": "Empty-state markup is unchanged by this slice."},
+    "error": {"status": "not-applicable", "reason": "No new error path; existing broker error handling is untouched."},
+    "partial": {"status": "not-applicable", "reason": "No partial-data rendering was added or changed."},
+    "success": {"status": "not-applicable", "reason": "No transaction or submit flow was changed."},
+    "permission": {"status": "not-applicable", "reason": "No permission surface changed; the deployed API auth is unchanged."}
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "viewport-1440,900.png",
+      "observation": "Rendered home page at 1440x900; the same viewport measured OVERFLOW:0 and SMALL:none."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "viewport-390,844.png",
+      "observation": "Rendered home page at 390x844; the same viewport measured OVERFLOW:0 and SMALL:none."
+    }
+  ]
+}

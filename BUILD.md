@@ -70,6 +70,15 @@ zero-wazan-kernel     -> event broker and the catalog topic the app reads
   with idempotency keys and metrics; `catalog_producer.py` /
   `catalog_consumer.py` stream and display seller shelves.
 
+Container (built and smoke-tested):
+
+```bash
+docker build -f live-commerce/Dockerfile -t live-commerce .
+docker run -d -p 8080:8080 -v live-data:/data live-commerce
+curl localhost:8080/health        # {"ok":true}; /rooms is 401 without a key
+```
+
+
 ## Zero Wazan kernel and catalog
 
 `zero-wazan-kernel/stream_server.py` is the stdlib JSONL/SSE broker. The seller

@@ -424,6 +424,25 @@
   }
 
   function renderFinds() {
+    const filtersHost = $(".filters");
+    if (filtersHost) {
+      filtersHost.innerHTML =
+        '<button class="filter' +
+        (findState.group === "all" ? " is-active" : "") +
+        '" type="button" data-filter="all">All shelves</button>' +
+        DATA.groups
+          .map(
+            (g) =>
+              '<button class="filter' +
+              (findState.group === g.id ? " is-active" : "") +
+              '" type="button" data-filter="' +
+              g.id +
+              '">' +
+              esc(g.name) +
+              "</button>",
+          )
+          .join("");
+    }
     const list = filteredFinds();
     const shown = list.slice(0, findState.limit);
     $("[data-product-grid]").innerHTML = gridHTML(shown);
@@ -943,6 +962,14 @@
     } else if (head === "s" && arg) {
       showOnly("search");
       renderSearch("", arg);
+    } else if (head === "finds") {
+      showOnly("home");
+      renderHome();
+      requestAnimationFrame(() => {
+        const el = document.getElementById("finds");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      return;
     } else {
       showOnly("home");
       renderHome();

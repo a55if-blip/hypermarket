@@ -13,6 +13,7 @@ import os
 import sqlite3
 import sys
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 
 import sse_server
 import store
@@ -37,6 +38,7 @@ def build_server(db_path: str, host: str = "127.0.0.1", port: int = 0,
                  poll_seconds: float = 1.0, max_events: int = 100,
                  max_wait_seconds: float = 60.0) -> ThreadingHTTPServer:
     """Ensure the live schema exists, then bind a threaded SSE server."""
+    Path(db_path).expanduser().resolve().parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(db_path)
     try:
         store.ensure_tables(conn)

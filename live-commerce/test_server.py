@@ -20,6 +20,14 @@ def test_parse_args_defaults_and_env():
     assert (args.port, args.db) == (1234, "x.db"), "flags beat the environment"
 
 
+def test_build_server_creates_a_missing_db_directory():
+    with tempfile.TemporaryDirectory() as tmp:
+        db = os.path.join(tmp, "nested", "live.db")
+        httpd = server.build_server(db, port=0, poll_seconds=0, max_events=1)
+        httpd.server_close()
+        assert os.path.exists(db)
+
+
 def test_build_server_creates_schema_and_serves_health():
     fd, path = tempfile.mkstemp(suffix=".db")
     os.close(fd)

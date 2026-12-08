@@ -78,6 +78,11 @@ docker run -d -p 8080:8080 -v live-data:/data live-commerce
 curl localhost:8080/health        # {"ok":true}; /rooms is 401 without a key
 ```
 
+Deployed smoke service (Cloud Run, us-central1): https://live-commerce-vpirxcdnwa-uc.a.run.app
+`/health` is public; every other route needs an admin `x-api-key`. Cloud Run's
+filesystem is ephemeral, so the SQLite data does not persist across instances -
+mount a volume or move to a managed database before relying on it.
+
 
 ## Zero Wazan kernel and catalog
 

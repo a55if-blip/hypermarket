@@ -217,6 +217,7 @@
   let brokerStream = null,
     brokerRetryTimer = 0,
     brokerRetryMs = BROKER_RETRY_MIN_MS;
+  let tickerIds = [];
 
   function brokerStatus(msg) {
     const sub = $("live-intent-sub");
@@ -305,7 +306,7 @@
   }
 
   function scheduleBrokerRetry() {
-    if (brokerRetryTimer) return;
+    if (brokerRetryTimer || document.hidden) return;
     brokerRetryTimer = setTimeout(() => {
       brokerRetryTimer = 0;
       connectLiveStream();
@@ -703,6 +704,42 @@
     mounted = true;
   }
 
+  // One place that starts and stops the continuous work, so the feed can rest
+  // when the page is hidden or the view is left (heat, not progress).
+  function startTickers() {
+    if (tickerIds.length || document.hidden) return;
+    tickerIds = [
+      setInterval(() => {
+        if (document.hidden) return;
+        scoreAll();
+        rerankLookahead("tick");
+        renderWindow();
+      }, SCORE_TICK_MS),
+      setInterval(() => {
+        if (!document.hidden) decayAffinity();
+      }, DECAY_EVERY_MS),
+      setInterval(() => {
+        if (!document.hidden) renderIntentBadges([]);
+      }, 30000),
+    ];
+  }
+
+  function stopTickers() {
+    tickerIds.forEach(clearInterval);
+    tickerIds = [];
+  }
+
+  function onVisibility() {
+    if (!mounted) return;
+    if (document.hidden) {
+      stopTickers();
+    } else {
+      startTickers();
+      connectLiveStream();
+      renderWindow();
+    }
+  }
+
   // Fix interval cleanup: override mount to store ids properly
   const _mount = mount;
   async function mountFixed() {
@@ -742,19 +779,13 @@
     renderWindow();
     renderIntentBadges([]);
     whisper("3 people near Hulhumalé are looking at similar listings.");
-    const i1 = setInterval(() => {
-      scoreAll();
-      rerankLookahead("tick");
-      renderWindow();
-    }, SCORE_TICK_MS);
-    const i2 = setInterval(decayAffinity, DECAY_EVERY_MS);
-    const i4 = setInterval(() => renderIntentBadges([]), 30000);
+    document.addEventListener("visibilitychange", onVisibility);
     timers.push(
-      () => clearInterval(i1),
-      () => clearInterval(i2),
-      () => clearInterval(i4),
+      () => document.removeEventListener("visibilitychange", onVisibility),
+      stopTickers,
       stopBrokerStream,
     );
+    startTickers();
     connectLiveStream();
     mounted = true;
   }
@@ -772,7 +803,10 @@
     for (const [, timer] of dwellTimers) clearTimeout(timer);
     dwellTimers.clear();
     const w = $("live-whisper");
-    if (w) w.classList.add("hidden");
+    if (w) {
+      clearTimeout(w._t);
+      w.classList.add("hidden");
+    }
     mounted = false;
   }
 

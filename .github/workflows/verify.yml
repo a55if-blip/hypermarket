@@ -26,7 +26,7 @@ jobs:
           node-version: "22"
 
       - name: Verify matrix (Rust workspace + every Python suite)
-        run: ./scripts/verify.sh --quiet
+        run: ./scripts/verify.sh
 
   motion-audit:
     # Browser-rendered audit of the app CSS fixture; needs Chrome on the runner.

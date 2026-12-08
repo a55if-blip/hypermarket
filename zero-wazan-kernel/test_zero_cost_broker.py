@@ -15,6 +15,8 @@ import json
 import threading
 import time
 import unittest
+import shutil
+import tempfile
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -25,6 +27,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import stream_server as ss  # noqa: E402
 from stream_server import (  # noqa: E402
     INGEST_OUT_DIR,
     WazanHandler,
@@ -55,6 +58,19 @@ class StreamServerCase(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
+        global INGEST_OUT_DIR
+        # Hermetic: write to temp copies, never the tracked repo data files.
+        cls._tmp = tempfile.TemporaryDirectory()
+        tmp = Path(cls._tmp.name)
+        cls._orig = (ss.INGEST_OUT_DIR, WazanHandler.db_path, WazanHandler.tracking_db_path)
+        root = HERE.parent
+        for source, target in ((root / "aggregator" / "aggregator.db", tmp / "aggregator.db"),
+                               (root / "tracking" / "tracking.db", tmp / "tracking.db")):
+            shutil.copy(source, target)
+        WazanHandler.db_path = tmp / "aggregator.db"
+        WazanHandler.tracking_db_path = tmp / "tracking.db"
+        ss.INGEST_OUT_DIR = tmp / "kafka_topics"
+        INGEST_OUT_DIR = ss.INGEST_OUT_DIR
         cls.PORT = _free_port()
         cls.server = ThreadingHTTPServer(("127.0.0.1", cls.PORT), WazanHandler)
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
@@ -72,6 +88,8 @@ class StreamServerCase(unittest.TestCase):
     def tearDownClass(cls) -> None:
         cls.server.shutdown()
         cls.server.server_close()
+        ss.INGEST_OUT_DIR, WazanHandler.db_path, WazanHandler.tracking_db_path = cls._orig
+        cls._tmp.cleanup()
 
     def _post(self, path: str, payload: bytes) -> tuple[int, dict]:
         req = Request(

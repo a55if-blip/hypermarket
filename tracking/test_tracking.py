@@ -180,6 +180,9 @@ def test_unknown_token_returns_none():
 def test_http_end_to_end():
     os.environ["TRACKING_DB"] = str(DB)
     import importlib
+    import store as store_module
+    # store.DEFAULT_DB was bound at import; rebind it from the env before api runs.
+    importlib.reload(store_module)
     import api
     importlib.reload(api)
     api.PORT = 0

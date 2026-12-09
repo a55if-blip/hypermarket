@@ -89,6 +89,8 @@ def ingest_seller_items(
                 contact_email=_clean_opt(item.get("contact_email")),
                 typical_rate_mvr=price,
                 profile_url=url,
+                source=source,
+                source_record=source_record,
             )
             res = store.upsert_service_offering(
                 conn,

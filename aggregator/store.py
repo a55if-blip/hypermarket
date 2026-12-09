@@ -193,8 +193,15 @@ def upsert_service_provider(conn, name: str | None, scope: str | None = None,
                             contact_mobile: str | None = None,
                             contact_email: str | None = None,
                             typical_rate_mvr: float | None = None,
-                            profile_url: str | None = None) -> str:
-    """Insert or update a service provider. Returns the provider id."""
+                            profile_url: str | None = None,
+                            source: str = "seller_feed",
+                            source_record=None) -> str:
+    """Insert or update a service provider. Returns the provider id.
+
+    Gated like every other store write: `source` must be an approved,
+    unexpired registry source (or a matching approved record, subject to
+    registry authority when a row exists)."""
+    _require_source(conn, source, source_record)
     status = nz.seller_status(name)
     display = (name or "Not stated").strip()
     sid = "not_stated" if status == "not_stated" else slug(display)

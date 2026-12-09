@@ -56,7 +56,9 @@ def ingest(mirror: sqlite3.Connection, aggregator: sqlite3.Connection,
         if scope is None:
             skipped += 1
             continue
-        provider_id = store.upsert_service_provider(aggregator, name, scope=scope)
+        provider_id = store.upsert_service_provider(
+            aggregator, name, scope=scope, source=SOURCE,
+            source_record=source_record)
         # Use the stored display name so source casing variants cannot fork an offering.
         stored_name = aggregator.execute(
             "SELECT name FROM service_providers WHERE id = ?", (provider_id,)

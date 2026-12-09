@@ -259,6 +259,7 @@ def test_direct_store_bypass_is_denied():
 
 def test_direct_store_service_bypass_is_denied():
     c, _ = _fresh()
+    provenance.register_approved_source(c, _approved("seller_feed"))
     pid = store.upsert_service_provider(c, "Prov", scope="Plumbing")
     try:
         store.upsert_service_offering(
@@ -269,6 +270,38 @@ def test_direct_store_service_bypass_is_denied():
     else:
         raise AssertionError("store.upsert_service_offering must deny unregistered source")
     assert c.execute("SELECT COUNT(*) FROM service_offerings").fetchone()[0] == 0
+
+
+def test_stale_approved_record_denied_after_db_revocation():
+    """A retained approved SourceRecord must not survive DB revocation:
+    the persistent registry is authoritative over caller-supplied records."""
+    c, _ = _fresh()
+    record = _approved("seller_feed")
+    provenance.register_approved_source(c, record)
+    ok = feed_ingest.ingest_seller_items(
+        c, [{"title": "Before revocation", "price": 1, "seller": "S"}],
+        source_record=record)
+    assert ok["ingested"] == 1, ok
+    provenance.reject_source_in_db(c, "seller_feed", reason="revoked:stale audit finding")
+    denied = feed_ingest.ingest_seller_items(
+        c, [{"title": "After revocation", "price": 1, "seller": "S"}],
+        source_record=record)  # stale, pre-revocation record
+    assert denied["ingested"] == 0, denied
+    titles = [r["title_raw"] for r in c.execute("SELECT title_raw FROM offers")]
+    assert titles == ["Before revocation"], titles
+
+
+def test_direct_store_provider_bypass_is_denied():
+    """upsert_service_provider must not write for an unapproved source."""
+    c, _ = _fresh()
+    try:
+        store.upsert_service_provider(c, "Prov", scope="Plumbing",
+                                      source="unregistered_feed")
+    except provenance.ProvenanceDenied:
+        pass
+    else:
+        raise AssertionError("upsert_service_provider must deny unregistered source")
+    assert c.execute("SELECT COUNT(*) FROM service_providers").fetchone()[0] == 0
 
 
 def test_registry_roundtrip_and_migration_is_idempotent():

@@ -485,12 +485,19 @@ def denial_reason(
     source_record: SourceRecord | None = None,
     now: str | datetime | None = None,
 ) -> str | None:
-    """None when `source` may ingest, else the human-readable denial reason."""
+    """None when `source` may ingest, else the human-readable denial reason.
+
+    The persistent registry is authoritative: when a registry row exists for
+    `source`, its current status decides — a caller-retained approved record
+    cannot survive a later DB revocation/expiry. A supplied record is only
+    consulted when the source has no registry row (legacy pure callers).
+    """
     if source_record is not None:
         if source_record.source != source:
             return (f"source_record {source_record.source!r} does not match "
                     f"source {source!r}")
-        record = source_record
+        db_record = get_source(conn, source)
+        record = db_record if db_record is not None else source_record
     else:
         record = get_source(conn, source)
         if record is None:
@@ -513,6 +520,9 @@ def require_ingestible(
     reason = denial_reason(conn, source, source_record=source_record, now=now)
     if reason is not None:
         raise ProvenanceDenied(reason)
+    db_record = get_source(conn, source)
+    if db_record is not None:
+        return db_record
     if source_record is not None:
         return source_record
     record = get_source(conn, source)

@@ -8,4 +8,4 @@ COPY app/ ./app/
 ENV PORT=8080
 EXPOSE 8080
 
-CMD ["sh", "-c", "python3 -m http.server ${PORT} --directory app --bind 0.0.0.0"]
+CMD ["python3", "app/serve.py"]

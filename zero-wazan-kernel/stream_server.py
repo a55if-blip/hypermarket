@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hmac
 import json
 import math
 import os
@@ -38,10 +39,26 @@ if str(ROOT / "aggregator") not in sys.path:
 import feed_ingest  # noqa: E402
 import store as agg_store  # noqa: E402
 
-DEFAULT_DB = ROOT / "aggregator" / "aggregator.db"
+DEFAULT_DB = Path(os.environ.get("AGGREGATOR_DB", ROOT / "aggregator" / "aggregator.db"))
 DEFAULT_TRACKING_DB = Path(os.environ.get("TRACKING_DB", ROOT / "tracking" / "tracking.db"))
 INGEST_OUT_DIR = ROOT / "zero-wazan-kernel" / "out" / "kafka_topics"
 RING = ZeroWazanRingBuffer(capacity=256)
+
+# Operator endpoints (outbox drain, projection rebuild) mutate durable state,
+# so they fail closed: without STREAM_ADMIN_TOKEN set they return 401 to
+# everyone. Public intake (/api/streams/ingest, /api/sellers/submit) stays
+# open by design — those paths are provenance-gated and idempotent downstream.
+MAX_BODY_BYTES = 1_000_000
+ADMIN_TOKEN_ENV = "STREAM_ADMIN_TOKEN"
+OPERATOR_PATHS = ("/api/outbox/drain", "/api/projections/rebuild")
+
+
+def _operator_authorized(headers) -> bool:
+    expected = (os.environ.get(ADMIN_TOKEN_ENV) or "").strip()
+    if not expected:
+        return False
+    supplied = (headers.get("x-admin-token") or headers.get("x-stream-token") or "").strip()
+    return bool(supplied) and hmac.compare_digest(supplied, expected)
 
 # ---------------------------------------------------------------------------
 # SSE broadcast registry (fan-out for POST /api/streams/ingest -> GET /api/stream)
@@ -376,6 +393,7 @@ class WazanHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(body)
 
@@ -389,6 +407,10 @@ class WazanHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
         qs = parse_qs(parsed.query)
+
+        if parsed.path == "/health":
+            self._send_json(200, {"ok": True})
+            return
 
         if parsed.path == "/api/topology":
             audit = TopologyAudit()
@@ -587,6 +609,20 @@ class WazanHandler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0") or "0")
         except ValueError:
             length = 0
+        if length > MAX_BODY_BYTES:
+            # Discard a bounded prefix so well-behaved clients finish sending
+            # and can read the 413 instead of a reset connection.
+            remaining = min(length, MAX_BODY_BYTES * 8)
+            while remaining > 0:
+                chunk = self.rfile.read(min(65536, remaining))
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+            self._send_json(413, {"error": "payload_too_large"})
+            return
+        if parsed.path in OPERATOR_PATHS and not _operator_authorized(self.headers):
+            self._send_json(401, {"error": "unauthorized"})
+            return
         raw = self.rfile.read(length) if length else b""
 
         if parsed.path == "/api/outbox/drain":
@@ -743,6 +779,11 @@ def main() -> None:
 
     WazanHandler.db_path = Path(args.db)
     WazanHandler.tracking_db_path = Path(args.tracking_db)
+
+    if not (os.environ.get(ADMIN_TOKEN_ENV) or "").strip():
+        print(f"warning: {ADMIN_TOKEN_ENV} is unset — operator endpoints "
+              "(/api/outbox/drain, /api/projections/rebuild) are disabled (401)",
+              file=sys.stderr, flush=True)
 
     bootstrap = agg_store.connect(WazanHandler.db_path)
     try:

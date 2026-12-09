@@ -3,6 +3,10 @@ target/
 node_modules/
 **/__pycache__/
 *.pyc
+.env
+.env.*
+*.db-wal
+*.db-shm
 .DS_Store
 .super-build-note.md
 app/motion-reel/out.mp4

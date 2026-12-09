@@ -91,13 +91,15 @@ class StreamServerCase(unittest.TestCase):
         ss.INGEST_OUT_DIR, WazanHandler.db_path, WazanHandler.tracking_db_path = cls._orig
         cls._tmp.cleanup()
 
-    def _post(self, path: str, payload: bytes) -> tuple[int, dict]:
+    def _post(self, path: str, payload: bytes, headers: dict | None = None) -> tuple[int, dict]:
         req = Request(
             f"http://127.0.0.1:{self.PORT}{path}",
             data=payload,
             method="POST",
         )
         req.add_header("Content-Type", "application/json; charset=utf-8")
+        for name, value in (headers or {}).items():
+            req.add_header(name, value)
         try:
             with urlopen(req, timeout=5.0) as resp:
                 raw = resp.read()
@@ -187,6 +189,38 @@ class StreamServerCase(unittest.TestCase):
         self.assertTrue(found, "envelope should be appended with a default occurred_at")
         self.assertIsNotNone(found[0].get("occurred_at"),
                              "validate_envelope normalizes occurred_at")
+
+    def test_health_is_public(self):
+        with urlopen(Request(f"http://127.0.0.1:{self.PORT}/health"), timeout=5) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(json.loads(resp.read().decode("utf-8")), {"ok": True})
+
+    def test_operator_endpoints_require_admin_token(self):
+        import os
+        from unittest.mock import patch
+
+        # Fail closed when STREAM_ADMIN_TOKEN is unset.
+        with patch.dict(os.environ, {}, clear=True):
+            code, _ = self._post("/api/outbox/drain", b"{}")
+            self.assertEqual(code, 401)
+            code, _ = self._post("/api/projections/rebuild", b"{}")
+            self.assertEqual(code, 401)
+
+        with patch.dict(os.environ, {"STREAM_ADMIN_TOKEN": "test-operator-token"}, clear=True):
+            code, _ = self._post("/api/outbox/drain", b"{}")
+            self.assertEqual(code, 401)
+            code, _ = self._post(
+                "/api/outbox/drain", b"{}", headers={"x-admin-token": "wrong"})
+            self.assertEqual(code, 401)
+            code, body = self._post(
+                "/api/outbox/drain", b"{}",
+                headers={"x-admin-token": "test-operator-token"})
+            self.assertEqual(code, 200)
+            self.assertTrue(body.get("ok"))
+
+    def test_oversized_body_rejected(self):
+        code, _ = self._post("/api/streams/ingest", b"x" * (ss.MAX_BODY_BYTES + 1))
+        self.assertEqual(code, 413)
 
 
 class ForwardDemandSignalCase(unittest.TestCase):

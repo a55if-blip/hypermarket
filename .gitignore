@@ -7,5 +7,16 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+
+# secrets and live local state (seed .db files tracked on purpose stay tracked;
+# their WAL/SHM sidecars and any .env must never be committed)
+.env
+.env.*
+!.env.example
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite3-wal
+**/*.sqlite3-shm
+
 app/.motion-audit-capture/
 instagram-follower-algorithm-analysis-2026*

@@ -83,6 +83,13 @@ Deployed smoke service (Cloud Run, us-central1): https://live-commerce-vpirxcdnw
 filesystem is ephemeral, so the SQLite data does not persist across instances -
 mount a volume or move to a managed database before relying on it.
 
+Live services (Cloud Run, us-central1), checked 2026-12-08:
+
+- marketplace UI: https://ibay-app-vpirxcdnwa-uc.a.run.app (HTTP 200)
+- live-commerce SSE: https://live-commerce-vpirxcdnwa-uc.a.run.app (`/health` ok)
+- Zero Wazan broker: https://zero-wazan-broker-vpirxcdnwa-uc.a.run.app
+  (`/api/topology` valid, 99 features, zero locks)
+
 
 ## Zero Wazan kernel and catalog
 

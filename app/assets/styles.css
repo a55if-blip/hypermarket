@@ -548,3 +548,8 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
   .header{border-bottom:2px solid var(--ink)}
   .footer__col a,.footer__col button{color:var(--ink)}
 }
+
+/* === Touch targets: remaining sub-24px controls found by the route audit === */
+.search input,.hero__search input{min-height:28px}
+.select select{min-height:28px}
+.live-whisper__close{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:999px}

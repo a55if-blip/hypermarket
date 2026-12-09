@@ -1,0 +1,1281 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 40,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: box-shadow .3s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".header",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .2s,border-color .2s,box-shadow .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".search",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .2s,transform .2s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".search__go",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .2s,color .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".header__link",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: border-color .2s,transform .2s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".icon-btn",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .2s,transform .2s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".cart-btn",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform .2s,opacity .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".menu-btn span",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform var(--fast) var(--ease),background .2s,box-shadow .2s,border-color .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".btn",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: border-color .2s,background .2s,transform .2s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".chip",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .24s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".cat-card",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .24s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".cat-card::after",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform .2s var(--ease),color .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".cat-card__arrow",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .2s,color .2s,border-color .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".filter",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform .3s var(--ease),box-shadow .3s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".product-card",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: opacity .3s var(--ease),transform .3s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".product-card.is-in",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition-delay: calc(min(var(--i,0),5)*var(--stagger))` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".product-card.is-in",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform .5s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".product-card__media img",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform .2s var(--ease),color .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".product-card__save",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .2s,color .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".product-card__add",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: background .24s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".island-card",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: opacity .2s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".drawer__scrim,.modal__scrim",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform .28s var(--ease),opacity .28s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".drawer__panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition-duration: .14s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".drawer.is-closing .drawer__panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition-duration: .14s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".drawer.is-closing .drawer__scrim",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform .26s var(--ease),opacity .26s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".modal__panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition-duration: .14s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".modal.is-closing .modal__panel",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition-duration: .14s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".modal.is-closing .modal__scrim",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: border-color .2s,color .2s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".sell-tab",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: opacity .24s var(--ease),transform .24s var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".toast",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition-duration: .001ms` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": "*,*::before,*::after",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: border-color var(--fast) var(--ease),transform var(--fast) var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".catalog-item",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: box-shadow var(--fast) var(--ease),border-color var(--fast) var(--ease),transform var(--fast) var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".live-card",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: opacity .3s,transform .3s` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".live-whisper",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "css_transition_used",
+        "severity": "warning",
+        "message": "CSS declaration `transition: transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease),border-color var(--fast) var(--ease)` runs on the browser clock and cannot be seeked deterministically across render workers.",
+        "selector": ".cat-card,.product-card,.live-card",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep the class or attribute swap for state; put the visual change on the paused GSAP timeline."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s1\"> is a timeline element that contains nested <p>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s2\"> is a timeline element that contains nested <p>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s3\"> is a timeline element that contains nested <p>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s4\"> is a timeline element that contains nested <p>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s5\"> is a timeline element that contains nested <p>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "/Users/asifm/Documents/Craft Anything/ibay-com-mv/app/motion-audit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 10,
+    "samples": [
+      0.556,
+      1.667,
+      2.778,
+      3.889,
+      5,
+      6.111,
+      7.222,
+      8.333,
+      9.444
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.57:1; WCAG AA requires 4.5:1.",
+        "text": "→",
+        "fg": "rgb(161,161,166)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 2.57,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(118,118,122)",
+        "large": false,
+        "selector": "div > section:nth-of-type(5) > div > article:nth-of-type(1) > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 606.140625,
+          "y": 194.796875,
+          "width": 15.515625,
+          "height": 26.390625
+        },
+        "time": 9.444,
+        "times": [
+          9.444
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.556,
+      2.778,
+      5,
+      7.222,
+      9.444
+    ],
+    "checked": 62,
+    "passed": 61
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 59 text elements stay under it for 0.5 s or more, the smallest \"5–10k\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "5–10k",
+        "selector": "div.catalog-hist > button:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 717,
+          "y": 494.31,
+          "width": 32.88,
+          "height": 13
+        },
+        "time": 6,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "fontPx": 11.52,
+        "floorPx": 28,
+        "seconds": 2,
+        "elements": [
+          {
+            "selector": "div.catalog-hist > button:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "5–10k",
+            "fontPx": 11.52,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "div.catalog-hist > button:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "12",
+            "fontPx": 11.52,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "div.catalog-hist > button:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "10–25k",
+            "fontPx": 11.52,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "div.catalog-hist > button:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "5",
+            "fontPx": 11.52,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "div.catalog-shelves > a:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "fihaara · Male City/Male",
+            "fontPx": 12.48,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "div.catalog-shelves > a:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "MvMobile · island not stated",
+            "fontPx": 12.48,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "p.cart-item__meta",
+            "text": "1 item · MVR 12,500",
+            "fontPx": 12.8,
+            "time": 0,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "camera",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "electronics",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Malé",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Seller: not stated",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "span.lf-flag.lf-flag--fresh",
+            "text": "fresh",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "home",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "home",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Hithadhoo",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "MVR 450",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "span.lf-flag.lf-flag--hot",
+            "text": "hot",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "fashion",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "fashion",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(2) > p:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Fuvahmulah",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(2) > p:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Seller: Island Threads",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "new",
+            "fontPx": 12.8,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s4 > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "Seller shelves",
+            "fontPx": 12.8,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "#s4 > div:nth-of-type(1) > p:nth-of-type(2)",
+            "text": "Showing 2 of 30 items",
+            "fontPx": 12.8,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "#s4 > div:nth-of-type(1) > p:nth-of-type(3)",
+            "text": "Latest events from the Zero Wazan seller catalog topic.",
+            "fontPx": 12.8,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "span.cat-card__meta",
+            "text": "128 finds",
+            "fontPx": 12.8,
+            "time": 8,
+            "seconds": 2
+          },
+          {
+            "selector": "#s5 > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "Window",
+            "fontPx": 12.8,
+            "time": 8,
+            "seconds": 2
+          },
+          {
+            "selector": "div.live-window-readout",
+            "text": "15 nodes · 3 zones",
+            "fontPx": 12.8,
+            "time": 8,
+            "seconds": 2
+          },
+          {
+            "selector": "div.modal__panel > div:nth-of-type(1) > label:nth-of-type(1)",
+            "text": "Title",
+            "fontPx": 13.12,
+            "time": 2,
+            "seconds": 2
+          },
+          {
+            "selector": "div.modal__panel > div:nth-of-type(1) > label:nth-of-type(2)",
+            "text": "Price (MVR)",
+            "fontPx": 13.12,
+            "time": 2,
+            "seconds": 2
+          },
+          {
+            "selector": "p.live-card__price.is-unpriced",
+            "text": "Price not listed",
+            "fontPx": 13.12,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "button.catalog-more",
+            "text": "Load more (2 of 30)",
+            "fontPx": 13.12,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "p.live-search-card__meta",
+            "text": "Cool Air Maldives · Malé",
+            "fontPx": 13.12,
+            "time": 8,
+            "seconds": 2
+          },
+          {
+            "selector": "span.cat-card__desc",
+            "text": "Bodies, lenses, tripods",
+            "fontPx": 13.44,
+            "time": 8,
+            "seconds": 2
+          },
+          {
+            "selector": "div.catalog-shelves > a:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "MVR 7,399.00",
+            "fontPx": 13.76,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "span.catalog-item__price.is-unpriced",
+            "text": "not listed",
+            "fontPx": 13.76,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "a.cart-item__title",
+            "text": "SuperAndyUltraMegaCameraLensBundleLimitedEditionWithExtras",
+            "fontPx": 14.08,
+            "time": 0,
+            "seconds": 2
+          },
+          {
+            "selector": "div.catalog-shelves > a:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "JBL PartyBox 120 portable speaker",
+            "fontPx": 14.08,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "div.catalog-shelves > a:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "SuperAndyUltraMegaCameraLensBundleLimitedEditionWithExtras",
+            "fontPx": 14.08,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "footer.drawer__foot > p:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Subtotal",
+            "fontPx": 14.4,
+            "time": 0,
+            "seconds": 2
+          },
+          {
+            "selector": "footer.drawer__foot > p:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "MVR 12,500",
+            "fontPx": 14.4,
+            "time": 0,
+            "seconds": 2
+          },
+          {
+            "selector": "a.btn.btn--primary",
+            "text": "View cart",
+            "fontPx": 14.4,
+            "time": 0,
+            "seconds": 2
+          },
+          {
+            "selector": "button.btn.btn--primary",
+            "text": "Publish listing",
+            "fontPx": 14.4,
+            "time": 2,
+            "seconds": 2
+          },
+          {
+            "selector": "p.live-search-card__title",
+            "text": "AC servicing",
+            "fontPx": 15.04,
+            "time": 8,
+            "seconds": 2
+          },
+          {
+            "selector": "p.live-search-card__price",
+            "text": "MVR 750.00",
+            "fontPx": 16,
+            "time": 8,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(2) > h2:nth-of-type(1)",
+            "text": "SuperAndyUltraMegaCameraLensBundleLimitedEditionWithExtrasAndMore",
+            "fontPx": 16.32,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(2) > h2:nth-of-type(1)",
+            "text": "Coconut shell bowl set",
+            "fontPx": 16.32,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(2) > h2:nth-of-type(1)",
+            "text": "Maldivian fish-pattern shirt",
+            "fontPx": 16.32,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "MVR 450",
+            "fontPx": 17.28,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "MVR 320",
+            "fontPx": 17.28,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "span.cat-card__name",
+            "text": "Cameras",
+            "fontPx": 17.28,
+            "time": 8,
+            "seconds": 2
+          },
+          {
+            "selector": "header.drawer__head > h2:nth-of-type(1)",
+            "text": "Your cart",
+            "fontPx": 19.2,
+            "time": 0,
+            "seconds": 2
+          },
+          {
+            "selector": "h2.live-panel__title",
+            "text": "On the shelf",
+            "fontPx": 22.4,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "#s1 > p:nth-of-type(1)",
+            "text": "audit · drawer open",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 2
+          },
+          {
+            "selector": "#s2 > p:nth-of-type(1)",
+            "text": "audit · modal open",
+            "fontPx": 24,
+            "time": 2,
+            "seconds": 2
+          },
+          {
+            "selector": "#sellTitle",
+            "text": "Post something to the market",
+            "fontPx": 24,
+            "time": 2,
+            "seconds": 2
+          },
+          {
+            "selector": "#s3 > p:nth-of-type(1)",
+            "text": "audit · worst-case cards",
+            "fontPx": 24,
+            "time": 4,
+            "seconds": 2
+          },
+          {
+            "selector": "#s4 > p:nth-of-type(1)",
+            "text": "audit · seller shelves",
+            "fontPx": 24,
+            "time": 6,
+            "seconds": 2
+          },
+          {
+            "selector": "#s5 > p:nth-of-type(1)",
+            "text": "audit · tile system",
+            "fontPx": 24,
+            "time": 8,
+            "seconds": 2
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 80
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

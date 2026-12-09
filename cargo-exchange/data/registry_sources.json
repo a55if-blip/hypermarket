@@ -1,0 +1,63 @@
+{
+  "audited": "2026-12-09",
+  "principle": "Public/official sources only. Login-gated portals are recorded as channels, never entered with anyone's credentials. Confidential taxpayer filings (MIRAconnect) and personal records (named drivers/officers) are out of scope by design — role-based public office contacts are used instead.",
+  "sources": [
+    {
+      "name": "CAM — Communications Authority of Maldives, Marine Vessel Communication Search",
+      "url": "https://www.cam.gov.mv/vessel_com.php",
+      "access": "public-search",
+      "query": "GET https://www.cam.gov.mv/vessel_search.php?query=<MMSI|ShipName>",
+      "yields": "serial, MMSI, ship name, callsign, ship class, tonnage/length/breadth figures, contact_no, address (ship-station licence register)",
+      "correlated": ["Naalu -> MMSI 455173880, callsign 8QT8748, contact_no matches Raajje Logistics published phone +960 3333818", "Alaka (Raajje) -> MMSI 455174670, callsign 8QT8423, same company contact", "FATHOLHU -> no record found under Fatholhu/Fatholu/FATHOLHU spellings on 2026-12-09"]
+    },
+    {
+      "name": "Transport eServices / ePortal (Ministry of Transport & Civil Aviation; now Ministry of Economic Development, Transport & Trade)",
+      "url": "https://eservices.mta.gov.mv/",
+      "access": "login-portal",
+      "yields": "Vessel registration & maritime services are administered here (trade.gov.mv maritime transport services: vessel registration, boat hull numbers, electro-technical certs). Portal requires login — recorded as the official channel, not entered.",
+      "correlated": []
+    },
+    {
+      "name": "CAA — Maldives Civil Aviation Authority aircraft register",
+      "url": "https://www.caa.gov.mv/operations/registration-of-aircraft-and-mortgages",
+      "access": "public-document",
+      "yields": "Public PDF list 'Aircraft currently registered in the Republic of Maldives' (edition as of 03 Feb 2026 found) with registration marks (8Q-), owner, MTOW. Air-cargo correlation at operator level (Maldivian/FlyMe/Manta/Villa schedules already public in logistics-network provenance).",
+      "correlated": []
+    },
+    {
+      "name": "MIRA — Maldives Inland Revenue Authority, GST Lookup",
+      "url": "https://www.mira.gov.mv/Pages/View/gstlookup",
+      "access": "public-lookup-by-TIN",
+      "yields": "Validates GST registration status for a TIN supplied by the counterparty. GST filings/returns themselves are confidential taxpayer data via MIRAconnect (login) — NOT accessed, NOT needed: cargo-exchange stores only the TIN the wholesaler/retailer themselves presents, for status validation.",
+      "correlated": []
+    },
+    {
+      "name": "Maldives Customs — prohibited & restricted items / permitting authorities",
+      "url": "https://www.customs.gov.mv/Business/Importers/import-prohibited-restricted-items",
+      "access": "public-document",
+      "yields": "Which goods need which prior permit, from which authority (MFDA for commercial food/medicine, MNDF/Defence for chemicals/firearms, Fisheries & Agriculture for plants/live fish, Transport for vehicles, CAM for >100mW radio gear, Port Health for live fish/frozen meat). Encoded in compliance.py.",
+      "correlated": []
+    },
+    {
+      "name": "MFDA — Maldives Food and Drug Authority standards (via health.gov.mv)",
+      "url": "https://health.gov.mv/en/downloads/standard-for-transport-handling-and-storage-of-food-1",
+      "access": "public-document",
+      "yields": "Standard for Transport, Handling and Storage of Food (06 Sep 2022); Guideline for Good Import Practice (23 Jul 2022); standard for importing food (commercial vs personal use). Border food-control role contact published as border.foodcontrol@health.gov.mv.",
+      "correlated": []
+    },
+    {
+      "name": "AIS aggregators (VoyageRadar / MarineTraffic public pages)",
+      "url": "https://aisvesseltracker.com/vessels/mv",
+      "access": "public-web (partial); API via licensed aggregator key (ais.py integration point, no key = no calls)",
+      "yields": "~90 Maldives-flagged vessels tracked. Raajje MMSI 455173880 (Naalu) and 455174670 (Alaka) were NOT found on the checked aggregator list on 2026-12-09 — correlation status: registry-confirmed, AIS-absent here (small/local vessels often do not broadcast or are not in this feed). Absence is reported as absence, never as 'stationary'.",
+      "correlated": []
+    },
+    {
+      "name": "Land transport — Transport Division (taxi permission, vehicle categories)",
+      "url": "https://trade.gov.mv/en/land-transport-services/",
+      "access": "public-document",
+      "yields": "Taxi driving requires Transport Division permission + B1 licence (egov service page: Transport Division, Huravee Building, Ameer Ahmed Magu, Malé, +960 3343433, 08:00-16:00 working days, ~3 days). Taxi Regulation 132-R/2022. Named driver lists are NOT published/used; heavy-vehicle capacity is engaged at company level (e.g. Raajje Logistics heavy-vehicle rental fleet).",
+      "correlated": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Regulated payments foundation sprint — brief
+- Objective (today-buildable): regulatory pack, funds-flow, PG payments schema, adapter framework+mock, KYB, Shariah pack, state machine, financial tests, readiness evidence. NOT: bank/MMA approval, credentials, pooling/wallet/escrow, go-live.
+- Skills: leader-agent (driving); find-skills ran (no MV skill, none installed); gstack-browse probed (Aside absent Darwin, $B Chromium missing -> BLOCKED, official pages fetched directly, labelled); reverse-api-engineer 0.17.0 present, deliberately not run vs banks; gstack upgrade snoozed 24h (leader deferral).
+
+| iteration | gap | change | command | result |
+|---|---|---|---|---|
+| 0 | audit+skills+browser+domain | existing Rust ledger/escrow/recon reused (untouched, dirty preserved); npx skills find; Aside probe NEEDS_ASIDE + B_READY binary but chromium missing; whois .mv unreachable authoritative, DNS indicative | grep/npx/dig | logged in docs/payments/readiness-evidence.md |
+| 1 | payments tests RED | payments/test_payments.py (8 tests) | python3 payments/test_payments.py | RED ModuleNotFoundError kyb (expected) |
+| 2 | adapter+state machine+ledger+recon+KYB | payments/{provider,mock_provider,state_machine,ledger,reconcile,kyb}.py | test suite | 8 PASS (HMAC callback, duplicate idempotent, illegal transitions, A6 guard, KYB gate) |
+| 3 | PG payments schema | migrations/postgres/payments_schema.sql + Tier2 apply-twice in migrations test | test_postgres_migration.py | PASS on real local PG (7 pay tables) |
+| 4 | docs pack | docs/payments/{regulatory-classification,funds-flow,bank-integration-spec,kyb-and-compliance,islamic-commerce-policy,onboarding-pack,readiness-evidence}.md | - | written, no compliance claimed |
+| 5 | verify | scripts/verify.sh += payments | ./scripts/verify.sh --quiet | ALL SUITES PASS (payments 8, migrations 4, aggregator 85, hermetic PASS) |
+| - | Phase 0 security review | ses_da7266022ffewgqIbmaoL3dk2X (unregistered-record fix) | - | STILL PENDING — DONE not claimed |
+| 6 | P0 Durable Commerce Foundation follow-up | stream_server env already local-fixed (remote audit was HEAD-only); unified_kafka_router main() DB paths -> env/flags; Tier2 +unique constraints +pg_dump/restore drill; simulated E2E test; synced_late boolean bug found by REAL db migration and fixed | test_payments (9 PASS), test_postgres_migration (4 PASS incl restore), migrate_real_dbs.py on copies: aggregator+tracking counts reconcile, verify.sh ALL PASS | done |
+| - | security review follow-up | sent expanded-scope follow-up to ses_da7266022ffewgqIbmaoL3dk2X | subagent | PENDING at report time |
+| 7 | Phase2 gaps: concurrency/rollback/versioned migrations | Tier2 +racing idempotency inserts (exactly one wins), BEGIN/ROLLBACK leaves no row, migrate.py runner records 001_base/002_payments in schema_migrations, repeat-safe | test_postgres_migration | 4 PASS on real PG |
+| 8 | Local Commander P0 core | local-commander/{local_commander.py,README.md,test_local_commander.py}: confined queue, no-shell exec, approval gate, 0600 token, audit; CLI smoke: echo done, git-push awaiting_approval NOT run | test_local_commander 6 PASS; verify.sh ALL PASS incl local-commander row | done (GUI P1 deferred: needs user Accessibility grant) |
+| 9 | security review attempt 1 errored | ses_da7266022ffewgqIbmaoL3dk2X ended in error (compaction/output token limit) — NO verdict | background-result | redispatch |
+| 10 | security review attempt 2 | fresh ses_da683a18bffei0g2A2gNQHoiqE, strict concise output contract, bounded scope (provenance+PG+payments+commander) | subagent dispatch | RUNNING |
+| 11 | security review attempt 2 errored | ses_da683a18bffei0g2A2gNQHoiqE same compaction/output-limit error — NO verdict | background-result | escalate |
+| 12 | security review attempt 3 (sliced) | fresh code-reviewer ses_da67c8f70ffeWxMdjTi73MI1wy, provenance/store slice only, named line ranges, 60-line cap | subagent dispatch | RUNNING |
+| 13 | security review attempt 3 errored; probe OK | ses_da67c8f70ffeWxMdjTi73MI1wy same compaction error; trivial general probe ses_da66f5a08ffeIw5EGR56RanQ3N completed OK -> infra works, exploration size is the trigger | background-results | micro-slice |
+| 14 | self-review bypass probes (NOT independent) | 8 probes: pending+fab, DB-record-returned, mismatch, expired, direct provider/offer writes, audited legacy path, revoked+stale | self_review_probes.py | 8/8 PASS |
+| 15 | security review attempt 4 (micro-slice) | general agent ses_da65874d7ffettvuN8IHZGkS0B, provenance slice, max 6 tool calls, 40-line cap | subagent dispatch | RUNNING |
+| 16 | security review slice 1 PASS | ses_da65874d7ffettvuN8IHZGkS0B micro-slice provenance/store: PASS 0/0/0, bypass denied | background-result | proceed |
+| 17 | security review slice 2 dispatched | payments package micro-review ses_da6582e56ffesQn8IQv3utd8l1 | subagent dispatch | RUNNING |
+| 18 | slice2 FAIL findings fixed (1 HIGH + 5 MEDIUM) | cumulative refund cap; terminal-callback flip rejection; KYB approve requires submitted; bps<=10000; A6 case-insensitive + unknown-account fail-closed; aggregation requires explicit aggregator_account | payments tests 15 PASS (6 new RED->GREEN) | done |
+| 19 | security slice 3 dispatched | PG migration/config + local-commander micro-review ses_da656ff32ffeHCyy6pzgMneW3C | subagent | RUNNING |
+| 20 | slice3 FAIL findings fixed (1C+2H+5M) | commander: git subcommand parsing past global opts, python/cargo code-exec -> approval, argv path confinement (submit+run), token O_EXCL 0600 + sha256 fingerprint, nonzero exit = failed; db_config: sslmode allowlist, user/password fail-closed (loopback exception), port ConfigError, libpq-quote all values; sqlite_to_postgres: finite-number guard; migrate.py version allowlist | commander 9 PASS, migrations 7 PASS | done |
+| 21 | re-reviews dispatched | slice2 ses_da61f4969ffe85b3e0zJ8zS9Y9 + slice3 ses_da61f4968fferDexDsWsQeNgkY (general, micro) | subagent | RUNNING |
+| 22 | slice2 re-review PASS + LOW fixed | ses_da61f4969ffe85b3e0zJ8zS9Y9 PASS 0/0/0, LOW whitespace aggregator_account -> strip check + test | payments suite | PASS |
+| 23 | slice3 re-review FAIL findings fixed (2H+2M) | git -c/--config (separate+attached) -> approval; --git-dir/-C attached detected; _validate_argv_paths: path-taking opts + attached short-opt values confined (submit+run); token chmod repair; PORT 1..65535 both paths | commander 11 PASS, migrations 8 PASS (one transient Tier2 failure observed once, then 3 consecutive PASS) | done |
+| 24 | slice3 re-re-review dispatched | ses_da61cef4bffeo7aItqbvnVfbWi micro | subagent | RUNNING |
+| 25 | slice3 re-re-review FAIL (1 MEDIUM) fixed | URL port 0 coerced to 5432 -> `p.port if not None else 5432` + range check; test covers :0/ | migrations suite | 8 PASS |
+| 26 | FINAL micro re-check PASS | ses_da61c0a2effez6ya76fSRCpMIK PASS: port 0/99999 rejected, 5432 accepted, no other fail-open | background-result | done |
+| 27 | COMBINED PHASE-0 VERDICT | slice1 PASS 0/0/0; slice2 PASS 0/0/0 (+1 LOW fixed); slice3 PASS after fixes (final check PASS); verify.sh ALL SUITES PASS (payments 15, migrations 8, commander 11, aggregator 85) | ./scripts/verify.sh --quiet | GATE CLOSED for local tree (uncommitted; no commit/push/deploy/provisioning) |
+| 28 | late duplicate error from attempt-1 session | ses_da7266022ffewgqIbmaoL3dk2X (original follow-up) errored again compaction — superseded by sliced independent PASS verdicts + final verify (iterations 16-27); no action | background-result | ignored |

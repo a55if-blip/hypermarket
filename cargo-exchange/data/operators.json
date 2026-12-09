@@ -1,0 +1,169 @@
+{
+  "fetched": "2026-12-09",
+  "notice": "Public-listed business contacts only (operator websites, fetched 2026-12-09). No private APIs, no personal data beyond published business channels. Booking happens with the operator via the listed channel until/unless an operator onboards an API.",
+  "operators": [
+    {
+      "id": "raajje-logistics",
+      "name": "Raajje Logistics Pvt Ltd",
+      "type": "marine-cargo",
+      "base": "Malé (STO Trade Centre, Orchid Magu)",
+      "contact": {
+        "phone": "+960 3333818",
+        "email": null,
+        "web": "https://rlm.com.mv/contact-us/",
+        "channel": "phone / contact form"
+      },
+      "vessels": [
+        {
+          "name": "ALAKA",
+          "kind": "landing craft",
+          "capacity_t": 230,
+          "cruise_kn": 10,
+          "crane": false,
+          "mmsi": "455174670",
+          "callsign": "8QT8423",
+          "ship_class": "C5808B-16-10-T",
+          "cam_registry_serial": "5633",
+          "ais_status": "not found on checked aggregator (VoyageRadar MV list) 2026-12-09 — registry-confirmed, AIS-absent there",
+          "correlation": "CAM public search returns several vessels named Alaka (different owners/MMSIs) — book by MMSI 455174670, never by name alone; registry contact matches Raajje published phone"
+        },
+        {
+          "name": "Naalu",
+          "kind": "landing craft",
+          "capacity_t": 450,
+          "cruise_kn": 10,
+          "crane": false,
+          "mmsi": "455173880",
+          "callsign": "8QT8748",
+          "ship_class": "C6573B-16-10-T",
+          "cam_registry_serial": "5570",
+          "ais_status": "not found on checked aggregator (VoyageRadar MV list) 2026-12-09 — registry-confirmed, AIS-absent there",
+          "correlation": "CAM ship-station registry public search; registry contact_no matches operator's published phone +960 3333818"
+        },
+        {
+          "name": "FATHOLHU",
+          "kind": "steel dhoni",
+          "capacity_t": 250,
+          "crane": true,
+          "cam_search": "no record found under Fatholhu/Fatholu/FATHOLHU in CAM public search 2026-12-09",
+          "ais_status": "unknown — no MMSI on file; do not fabricate a position"
+        }
+      ],
+      "cargo_kinds": [
+        "heavy industrial equipment",
+        "vehicles",
+        "marine cargo",
+        "general inter-island cargo"
+      ],
+      "source": "https://rlm.com.mv/services/"
+    },
+    {
+      "id": "litus-maldives",
+      "name": "LITUS Maldives",
+      "type": "inter-atoll-freight",
+      "base": "Maldives",
+      "contact": {
+        "phone": "+960 797 9055",
+        "email": "sales@litusmaldives.com",
+        "web": "https://www.litusmaldives.com/contact-us-litus-maldives",
+        "channel": "phone / email / quote form"
+      },
+      "vessels": [],
+      "cargo_kinds": [
+        "general cargo",
+        "inter-atoll freight"
+      ],
+      "source": "https://www.litusmaldives.com/services/freight-inter-atoll-transportation"
+    },
+    {
+      "id": "mtcc-cargo-ferry",
+      "name": "MTCC — Maldives Transport & Contracting Co. (RTL / cargo ferry)",
+      "type": "scheduled-ferry-cargo",
+      "base": "Malé / Villimalé + regional cargo ferry routes",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "web": "https://stl.mtcc.mv/",
+        "channel": "published cargo-ferry timetables (mtcc.mv); STL booking for passenger tickets"
+      },
+      "vessels": [],
+      "cargo_kinds": [
+        "scheduled cargo ferry legs (see published timetables)",
+        "passenger ferry (cargo by operator policy, not assumed)"
+      ],
+      "source": "https://mtcc.mv/wp-content/uploads/2022/03/Cargo-Ferry-Schedule-2026-V4.pdf"
+    },
+    {
+      "id": "mgh-island-transport",
+      "name": "MGH Island Transport Pvt Ltd (est. 2005)",
+      "type": "resort-supply-and-consolidated-cargo",
+      "base": "Maldives (nationwide vessel network)",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "web": "https://www.mgh.com.mv/contact-us/",
+        "channel": "website contact / annual contracts"
+      },
+      "vessels": [
+        {
+          "name": "(resort supply vessels, client-built)",
+          "kind": "refrigerated supply vessel",
+          "reefer": true
+        },
+        {
+          "name": "(open dock vessels)",
+          "kind": "project cargo vessel",
+          "dock": true
+        }
+      ],
+      "cargo_kinds": [
+        "resort supply (refrigerated)",
+        "project items",
+        "consolidated inter-atoll cargo",
+        "speedboat guest/VIP transfers"
+      ],
+      "source": "https://www.mgh.com.mv/mgh-island-transport/"
+    },
+    {
+      "id": "mpl-ports",
+      "name": "Maldives Ports Limited (MPL)",
+      "type": "port-authority",
+      "base": "Malé Port / regional ports",
+      "contact": {
+        "phone": "+960 332-9339",
+        "email": "info@port.mv",
+        "web": "https://www.port.mv/contact-us/",
+        "channel": "MyPort portal (cargo clearance, transshipment) + port ops"
+      },
+      "vessels": [],
+      "cargo_kinds": [
+        "port handling",
+        "cargo clearance",
+        "transshipment",
+        "perishable cargo handling/consolidation"
+      ],
+      "source": "https://www.port.mv/contact-us/"
+    },
+    {
+      "id": "centurion-plc",
+      "name": "Centurion PLC — Shipping & Logistics",
+      "type": "forwarder-broker-3pl",
+      "base": "Malé",
+      "contact": {
+        "phone": null,
+        "email": null,
+        "web": "https://centurion.mv/supply-chain/end-to-end-logistics/",
+        "channel": "website (global freight, customs brokerage, warehouse & distribution, perishable, project cargo)"
+      },
+      "vessels": [],
+      "cargo_kinds": [
+        "global freight",
+        "customs brokerage",
+        "warehouse & distribution",
+        "perishables",
+        "project cargo"
+      ],
+      "source": "https://centurion.mv/supply-chain/end-to-end-logistics/"
+    }
+  ]
+}

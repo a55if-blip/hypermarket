@@ -1,0 +1,322 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "-apple-system",
+      "fontSize": "73.6px",
+      "fontWeight": "700",
+      "lineHeight": "76.544px",
+      "letterSpacing": "-3.5328px",
+      "color": "#1D1D1F",
+      "sampleText": "Everything the islands are selling.In one place."
+    },
+    {
+      "role": "heading",
+      "fontFamily": "-apple-system",
+      "fontSize": "46.4px",
+      "fontWeight": "700",
+      "lineHeight": "50.112px",
+      "letterSpacing": "-1.856px",
+      "color": "#1D1D1F",
+      "sampleText": "Six clean shelves"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "-apple-system",
+      "fontSize": "24px",
+      "fontWeight": "700",
+      "lineHeight": "25.92px",
+      "letterSpacing": "-0.96px",
+      "color": "#1D1D1F",
+      "sampleText": "A market that respects the ferry timetable."
+    },
+    {
+      "role": "body",
+      "fontFamily": "-apple-system",
+      "fontSize": "17.12px",
+      "fontWeight": "400",
+      "lineHeight": "25.68px",
+      "letterSpacing": "-0.0856px",
+      "color": "#5A5A60",
+      "sampleText": "Shopping here is scattered across Instagram pages, Facebook "
+    },
+    {
+      "role": "body-small",
+      "fontFamily": "-apple-system",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "#1D1D1F",
+      "sampleText": "From the camera shelf MVR 29,999.00 Condition shown before p"
+    },
+    {
+      "role": "label",
+      "fontFamily": "-apple-system",
+      "fontSize": "14.72px",
+      "fontWeight": "700",
+      "lineHeight": "22.08px",
+      "letterSpacing": "1.472px",
+      "color": "#5A5A60",
+      "sampleText": "Island economics"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "-apple-system",
+      "fontSize": "12.8px",
+      "fontWeight": "700",
+      "lineHeight": "13.824px",
+      "letterSpacing": "1.28px",
+      "color": "#1D1D1F",
+      "sampleText": "Market"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20
+    ],
+    "baseUnit": 4
+  },
+  "radius": [
+    "14px",
+    "18px",
+    "50%",
+    "999px"
+  ],
+  "shadows": [
+    {
+      "value": "rgba(0, 0, 0, 0.03) 0px 1px 2px 0px, rgba(0, 0, 0, 0.05) 0px 10px 30px 0px",
+      "count": 11
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.12) 0px 2px 8px 0px",
+      "count": 4
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.08) 0px 10px 30px 0px",
+      "count": 2
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.18) 0px 8px 22px 0px",
+      "count": 1
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.16) 0px 24px 60px 0px",
+      "count": 1
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Search",
+      "background": "#0071E3",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "8px 17px",
+      "borderRadius": "999px",
+      "border": "0px none rgb(255, 255, 255)",
+      "boxShadow": "none",
+      "fontSize": "12.8px",
+      "fontWeight": "600",
+      "height": "44px"
+    },
+    {
+      "label": "0",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1D1D1F",
+      "padding": "1px 6px",
+      "borderRadius": "50%",
+      "border": "1px solid rgb(216, 216, 222)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "44px"
+    },
+    {
+      "label": "Cart\n        0",
+      "background": "#1D1D1F",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "8px 15px",
+      "borderRadius": "999px",
+      "border": "1px solid rgb(29, 29, 31)",
+      "boxShadow": "none",
+      "fontSize": "13.12px",
+      "fontWeight": "600",
+      "height": "44px"
+    },
+    {
+      "label": "Find it",
+      "background": "#0071E3",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "13px 24px",
+      "borderRadius": "999px",
+      "border": "1px solid rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(0, 0, 0, 0.18) 0px 8px 22px 0px",
+      "fontSize": "14.4px",
+      "fontWeight": "600",
+      "height": "49.6094px"
+    },
+    {
+      "label": "Cameras",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1D1D1F",
+      "padding": "7px 15px",
+      "borderRadius": "999px",
+      "border": "1px solid rgb(216, 216, 222)",
+      "boxShadow": "none",
+      "fontSize": "12.8px",
+      "fontWeight": "500",
+      "height": "35.1875px"
+    },
+    {
+      "label": "Tech & GadgetsCameras, phones, audio and",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1D1D1F",
+      "padding": "18px 20px",
+      "borderRadius": "18px",
+      "border": "1px solid rgb(236, 236, 241)",
+      "boxShadow": "rgba(0, 0, 0, 0.03) 0px 1px 2px 0px, rgba(0, 0, 0, 0.05) 0px 10px 30px 0px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "112px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1D1D1F",
+      "padding": "18px 20px",
+      "borderRadius": "18px",
+      "border": "1px solid rgb(236, 236, 241)",
+      "boxShadow": "rgba(0, 0, 0, 0.03) 0px 1px 2px 0px, rgba(0, 0, 0, 0.05) 0px 10px 30px 0px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "112px"
+    },
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1D1D1F",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "283.5px"
+    },
+    {
+      "label": "card",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1D1D1F",
+      "padding": "15px 16px 16px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(29, 29, 31)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "141.906px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "transparent",
+    "backgroundImage": "",
+    "backdropFilter": "",
+    "color": "#E1E1E6",
+    "padding": "0px",
+    "borderRadius": "0px",
+    "border": "0px none rgb(225, 225, 230)",
+    "boxShadow": "none",
+    "fontSize": "12.8px",
+    "fontWeight": "400",
+    "height": "19.1875px"
+  },
+  "chips": [
+    {
+      "label": "Cameras",
+      "background": "#FFFFFF",
+      "color": "#1D1D1F",
+      "padding": "7px 15px",
+      "borderRadius": "999px",
+      "border": "1px solid rgb(216, 216, 222)",
+      "boxShadow": "none",
+      "fontSize": "12.8px",
+      "fontWeight": "500",
+      "height": "35.1875px"
+    },
+    {
+      "label": "New",
+      "background": "#FFFFFF",
+      "color": "#157347",
+      "padding": "4px 10px",
+      "borderRadius": "999px",
+      "border": "0px none rgb(21, 115, 71)",
+      "boxShadow": "none",
+      "fontSize": "12.8px",
+      "fontWeight": "700",
+      "height": "27.1875px"
+    },
+    {
+      "label": "1",
+      "background": "#1D1D1F",
+      "color": "#FFFFFF",
+      "padding": "0px",
+      "borderRadius": "50%",
+      "border": "0px none rgb(255, 255, 255)",
+      "boxShadow": "none",
+      "fontSize": "13.12px",
+      "fontWeight": "700",
+      "height": "30px"
+    }
+  ],
+  "statCells": [],
+  "tabs": [],
+  "backgrounds": [
+    {
+      "value": "radial-gradient(1100px 540px at 82% -12%, rgba(0, 113, 227, 0.1), rgba(0, 0, 0, 0) 62%), radial-gradient(900px 500px at 8% 112%, rgba(217, 75, 61, 0.07), rgba(0, 0, 0, 0) 60%), none",
+      "area": 1370550
+    }
+  ],
+  "glass": [
+    {
+      "backdropFilter": "saturate(1.8) blur(20px)",
+      "background": "rgba(255, 255, 255, 0.8)",
+      "border": "",
+      "borderRadius": "0px",
+      "boxShadow": "",
+      "area": 132480
+    }
+  ]
+}

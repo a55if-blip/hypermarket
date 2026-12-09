@@ -1,0 +1,46 @@
+# Go-live stack for the hypermarket umbrella services (tracking already runs per its README).
+# Usage (from repo root):  docker compose -f hypermarket-os/docker-compose.go-live.yml up -d --build
+# Secrets come from the host env / .env — never commit real tokens. Unset tokens = writes fail closed (401).
+services:
+  hypermarket-os:
+    build:
+      context: ..
+      dockerfile: hypermarket-os/Dockerfile
+    ports:
+      - "8104:8104"
+    environment:
+      HYPER_PORT: "8104"
+      HYPER_HOST: "0.0.0.0"
+      HYPER_WRITE_TOKENS: "${HYPER_WRITE_TOKENS:-}"
+      CORS_ORIGINS: "${CORS_ORIGINS:-}"
+    volumes:
+      - hyper-data:/app/hypermarket-os
+    restart: unless-stopped
+  cargo-exchange:
+    build:
+      context: ..
+      dockerfile: cargo-exchange/Dockerfile
+    ports:
+      - "8103:8103"
+    environment:
+      CARGO_PORT: "8103"
+      CARGO_HOST: "0.0.0.0"
+      CARGO_WRITE_TOKENS: "${CARGO_WRITE_TOKENS:-}"
+      CORS_ORIGINS: "${CORS_ORIGINS:-}"
+    volumes:
+      - cargo-data:/app/cargo-exchange
+    restart: unless-stopped
+  tracking:
+    image: python:3.13-alpine
+    working_dir: /app/tracking
+    command: ["python3", "api.py"]
+    ports:
+      - "8099:8099"
+    volumes:
+      - ../tracking:/app/tracking
+      - tracking-data:/app/tracking-data
+    restart: unless-stopped
+volumes:
+  hyper-data:
+  cargo-data:
+  tracking-data:

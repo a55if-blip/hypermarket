@@ -758,10 +758,16 @@ def main() -> int:
     ap.add_argument("--sink", choices=["file", "stdout", "auto"], default="auto")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--duty-rate", type=float, default=0.0)
+    ap.add_argument("--db", default=os.environ.get(
+        "AGGREGATOR_DB", str(IBAY_ROOT / "aggregator" / "aggregator.db")),
+        help="aggregator DB path (env AGGREGATOR_DB)")
+    ap.add_argument("--tracking-db", default=os.environ.get(
+        "TRACKING_DB", str(IBAY_ROOT / "tracking" / "tracking.db")),
+        help="tracking DB path (env TRACKING_DB)")
     args = ap.parse_args()
 
-    db_path = IBAY_ROOT / "aggregator" / "aggregator.db"
-    tracking_db_path = IBAY_ROOT / "tracking" / "tracking.db"
+    db_path = Path(args.db)
+    tracking_db_path = Path(args.tracking_db)
     out_dir = IBAY_ROOT / "zero-wazan-kernel" / "out" / "kafka_topics"
 
     if not db_path.exists():

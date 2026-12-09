@@ -1,6 +1,6 @@
 # ibay-com-mv — build map
 
-Twelve suites, ~440 checks, all green on the last full pass (2026-12-07).
+Twelve suites, ~442 checks, all green on the last full pass (2026-12-09).
 Python stdlib modules, a Rust workspace, SQLite stores and static files: no
 external service is needed at test time.
 
@@ -19,7 +19,7 @@ external service is needed at test time.
 | `organism-*` (Rust) | φ layout, spring physics, Flash stage, wasm bridge | in 134 |
 | `organism-guide/` (Node) | atoll projection, partner dashboard, accessible cues | 35 |
 
-Rust workspace: `cargo test --workspace` → 134 passed.
+Rust workspace: `cargo test --workspace` → 135 passed.
 
 Python:
 

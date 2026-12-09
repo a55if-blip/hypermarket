@@ -95,8 +95,11 @@ pub fn require_balanced(
 /// Pure integer arithmetic: no floats and no tolerance band. The sign is applied
 /// after rounding, so `round_half_even_ratio(-num, den) == -round_half_even_ratio(num, den)`
 /// holds identically and a reversal mirrors its original posting to the exact
-/// minor unit. Ties are compared as `r` vs `d - r` (never `2 * r`) so the whole
-/// `i128` domain is handled without intermediate overflow.
+/// minor unit. Ties are compared as `r` vs `d - r` (never `2 * r`) so no
+/// intermediate overflows near `i128::MAX`.
+///
+/// Operands whose magnitude is not representable (`i128::MIN`) and a zero
+/// denominator fail loudly with [`LedgerError::Overflow`]; no silent wrap.
 pub fn round_half_even_ratio(num: i128, den: i128) -> Result<i128, LedgerError> {
     if den == 0 {
         return Err(LedgerError::Overflow);

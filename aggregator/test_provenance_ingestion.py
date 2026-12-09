@@ -101,9 +101,13 @@ def test_feed_ingest_expired_approval_writes_nothing():
 
 def test_feed_ingest_approved_source_ingests_with_provenance():
     c, _ = _fresh()
+    # Legacy in-memory approval enters only via the audited registration
+    # path, which persists the source + approval history first.
+    record = _approved("seller_feed")
+    provenance.register_approved_source(c, record)
     out = feed_ingest.ingest_seller_items(
         c, [{"title": "AC unit", "price": 6500, "seller": "S", "island": "Male"}],
-        source_record=_approved("seller_feed"))
+        source_record=record)
     assert out["ingested"] == 1, out
     row = c.execute("SELECT source, observed_at FROM offers").fetchone()
     assert row["source"] == "seller_feed" and row["observed_at"], dict(row)
@@ -302,6 +306,76 @@ def test_direct_store_provider_bypass_is_denied():
     else:
         raise AssertionError("upsert_service_provider must deny unregistered source")
     assert c.execute("SELECT COUNT(*) FROM service_providers").fetchone()[0] == 0
+
+
+def _fabricated_approved(source):
+    """An approved-looking record constructed by a caller, never persisted
+    to the registry (no `sources` row, no `source_events` history)."""
+    return provenance.SourceRecord(
+        source=source, lawful_basis="contract", retention_days=180,
+        permitted_access=True, status=provenance.STATUS_APPROVED,
+        approved_by="fabricated_operator")
+
+
+def test_unregistered_approved_record_denied_at_gate():
+    """P0: a caller-supplied approved record with no registry row must not
+    satisfy denial_reason/require_ingestible — the persistent registry is
+    the only authority. Legacy records enter via register_approved_source
+    (audited), never by trusting the in-memory object."""
+    c, _ = _fresh()
+    fabricated = _fabricated_approved("fabricated_feed")
+    assert provenance.is_ingestible(fabricated, now=NOW)  # looks approved
+    reason = provenance.denial_reason(
+        c, "fabricated_feed", source_record=fabricated, now=NOW)
+    assert reason and "not registered" in reason, reason
+    try:
+        provenance.require_ingestible(
+            c, "fabricated_feed", source_record=fabricated, now=NOW)
+    except provenance.ProvenanceDenied:
+        pass
+    else:
+        raise AssertionError("require_ingestible must deny unregistered record")
+    assert provenance.get_source(c, "fabricated_feed") is None
+
+
+def test_fabricated_approved_record_cannot_write_through_store():
+    """P0: direct store writes with a fabricated approved record deny and
+    write nothing (no goods, providers, services, or registry rows)."""
+    c, _ = _fresh()
+    fabricated = _fabricated_approved("fabricated_feed")
+    attempts = [
+        lambda: store.upsert_offer(
+            c, title="Fabricated Widget", price=1, seller="S",
+            source="fabricated_feed", source_record=fabricated),
+        lambda: store.upsert_service_provider(
+            c, "Fabricated Prov", scope="Plumbing",
+            source="fabricated_feed", source_record=fabricated),
+        lambda: store.upsert_service_offering(
+            c, provider_id="fabricated_prov", service_scope="Plumbing",
+            title="Fabricated fix", price=10,
+            source="fabricated_feed", source_record=fabricated),
+    ]
+    for attempt in attempts:
+        try:
+            attempt()
+        except provenance.ProvenanceDenied:
+            pass
+        else:
+            raise AssertionError("store must deny unregistered fabricated record")
+    _assert_nothing_written(c)
+    assert c.execute("SELECT COUNT(*) FROM products").fetchone()[0] == 0
+    assert c.execute("SELECT COUNT(*) FROM sellers").fetchone()[0] == 0
+    assert provenance.get_source(c, "fabricated_feed") is None
+
+
+def test_fabricated_approved_record_writes_nothing_via_feed_ingest():
+    """P0: the feed path must also deny a fabricated approved record."""
+    c, _ = _fresh()
+    out = feed_ingest.ingest_seller_items(
+        c, [{"title": "Fabricated Widget", "price": 1, "seller": "S"}],
+        source_record=_fabricated_approved("seller_feed"))
+    assert out["ingested"] == 0, out
+    _assert_nothing_written(c)
 
 
 def test_registry_roundtrip_and_migration_is_idempotent():

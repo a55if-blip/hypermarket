@@ -45,7 +45,7 @@ def mirror_rows(mirror: sqlite3.Connection, limit: int | None = None) -> list[tu
 def ingest(mirror: sqlite3.Connection, aggregator: sqlite3.Connection,
            limit: int | None = None, source_record=None, now=None) -> dict:
     """Seed OSM services. Default-deny: raises ProvenanceDenied before any
-    write unless `osm_odbl` is approved (or a matching approved record given)."""
+    write unless `osm_odbl` has an approved persistent registry row."""
     provenance.require_ingestible(
         aggregator, SOURCE, source_record=source_record, now=now)
     providers: set[str] = set()

@@ -6,6 +6,7 @@
 //! for raw SQL that bypasses this module.
 
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use rusqlite::Connection;
 use serde::Deserialize;
@@ -85,6 +86,16 @@ fn epoch_nanos() -> u128 {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_nanos())
         .unwrap_or(0)
+}
+
+/// Monotonic per-process sequence: time alone is not unique enough for ids
+/// (two postings can share a nanosecond, which would collide on the
+/// `ledger_entries` primary key).
+static JOURNAL_SEQ: AtomicU64 = AtomicU64::new(0);
+
+fn next_journal_id(prefix: &str) -> String {
+    let seq = JOURNAL_SEQ.fetch_add(1, Ordering::Relaxed);
+    format!("{prefix}_{}_{seq}", epoch_nanos())
 }
 
 fn ledger_error(err: ledger::LedgerError) -> AppError {
@@ -314,6 +325,9 @@ type JournalRow = (String, LegDirection, MinorUnits, Option<String>);
 #[derive(Clone, Copy)]
 struct JournalEventContext<'a> {
     action: &'a str,
+    /// The journal this one reverses, if any (payload `reversal_of`).
+    reversal_of: Option<&'a str>,
+    /// The journal/event that caused this one (envelope `causation_id`).
     causation_id: Option<&'a str>,
 }
 
@@ -375,7 +389,7 @@ fn post_journal_in_tx(
             "entries": rows.len(),
             "debits_minor": debits,
             "credits_minor": credits,
-            "reversal_of": event_context.causation_id,
+            "reversal_of": event_context.reversal_of,
             "actor_id": actor_id,
         }),
         Some(journal_id),
@@ -434,6 +448,7 @@ pub fn append_journal(
         actor_id,
         JournalEventContext {
             action: "append_journal",
+            reversal_of: None,
             causation_id: None,
         },
     )
@@ -516,6 +531,7 @@ pub fn append_reversal(
         actor_id,
         JournalEventContext {
             action: "append_reversal",
+            reversal_of: Some(journal_id),
             causation_id: Some(journal_id),
         },
     )
@@ -687,6 +703,7 @@ pub fn append_commission_split(
             actor_id,
             JournalEventContext {
                 action: "append_journal",
+                reversal_of: None,
                 causation_id: None,
             },
         )?;
@@ -707,6 +724,7 @@ pub fn append_commission_split(
                 actor_id,
                 JournalEventContext {
                     action: "append_journal",
+                    reversal_of: None,
                     causation_id: Some(client_journal_id.as_str()),
                 },
             )?;

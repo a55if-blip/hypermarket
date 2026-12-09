@@ -16,6 +16,7 @@ private fleet telemetry.
 | `data/islands.geojson` | Island footprints from **OneMap** | OneMap Data Usage Licence |
 | `data/atolls.geojson` | Convex hulls of COD-AB v02 / OneMap polygons — display only, not a legal boundary | public |
 | `data/config.json`, `meta.json` | Router thresholds and build metadata | public repo |
+| `data-nationwide/` | **Nationwide bundle from the same upstream repo** (`app/src/router/__realdata__/`, fetched 2026-12-09): 143 stops, 342 legs (311 MTCC official + 31 inferred), census 143, `fixture: false`. Note: its meta records `timezoneStatus: unconfirmed` | public repo |
 
 Source: `https://github.com/NewGate110/datathon-2026-final` (branch `main`,
 `app/public/data/`), bundle build `2026-10-24T21:00+05:00`, `fixture: false`.
@@ -40,9 +41,7 @@ operational data and accessing them is unauthorised.
 
 ## Coverage limits — read before promising a delivery
 
-- **Central region only.** 35 of the 143 nationwide stops (AA, ADh, K, V,
-  Greater Malé). A nationwide bundle existed (143 stops, 342 legs) before the
-  region cut; it is not in this repo.
+- **Central region is the default graph** (35 stops: AA, ADh, K, V, Greater Malé). The nationwide bundle (143 stops, 342 legs) now lives in `data-nationwide/` (integrated 2026-12-09) and loads via `network.load("data-nationwide")`. Verified: within-region journeys plan fine (Malé→Rasdhoo MTCC 303; Kulhudhuffushi multi-hop north). Malé↔far-region chains (Addu etc.) return no journey — the source bundle does not link them — that gap is real data, negotiated via cargo-exchange operators, never invented here.
 - **Speedboat legs are inferred**, not scheduled. They carry `evidence.devices`
   and `evidence.days`. Treat them as "a boat probably goes", not "a boat is
   booked". `unconfirmedOriginShare: 1.0` means the origin island was not

@@ -52,59 +52,162 @@ pub fn allowed(from: &str, to: &str) -> bool {
     )
 }
 
+const ESCROW_OBLIGATIONS_TABLE_DDL: &str = "
+    CREATE TABLE IF NOT EXISTS escrow_obligations (
+        id            TEXT PRIMARY KEY,
+        package_id    TEXT NOT NULL,
+        amount_minor  INTEGER NOT NULL CHECK (amount_minor > 0),
+        currency      TEXT NOT NULL,
+        status        TEXT NOT NULL DEFAULT 'pending_acceptance'
+                      CHECK (status IN ('pending_acceptance','accepted','disputed',
+                                        'checker_approved','instruction_sent','settled','refunded')),
+        maker_id      TEXT,
+        checker_id    TEXT,
+        created_at    TEXT NOT NULL,
+        updated_at    TEXT NOT NULL
+    );";
+
+const ESCROW_OBLIGATIONS_INDEX_DDL: &str = "
+    CREATE INDEX IF NOT EXISTS idx_escrow_obligations_package
+        ON escrow_obligations(package_id);";
+
+const ESCROW_FORWARD_ONLY_TRIGGER_DDL: &str = "
+    -- FR-012: obligation status only ever moves forward (A7: never to 'released').
+    CREATE TRIGGER IF NOT EXISTS trg_escrow_forward_only
+        BEFORE UPDATE ON escrow_obligations
+        WHEN CASE NEW.status
+                WHEN 'pending_acceptance' THEN 0
+                WHEN 'accepted' THEN 1
+                WHEN 'disputed' THEN 1
+                WHEN 'checker_approved' THEN 2
+                WHEN 'instruction_sent' THEN 3
+                WHEN 'settled' THEN 4
+                WHEN 'refunded' THEN 4
+                ELSE 99 END
+           < CASE OLD.status
+                WHEN 'pending_acceptance' THEN 0
+                WHEN 'accepted' THEN 1
+                WHEN 'disputed' THEN 1
+                WHEN 'checker_approved' THEN 2
+                WHEN 'instruction_sent' THEN 3
+                WHEN 'settled' THEN 4
+                WHEN 'refunded' THEN 4
+                ELSE 99 END
+        BEGIN
+            SELECT RAISE(ABORT, 'FR-012: escrow status is forward-only');
+        END;";
+
+const ESCROW_IDEMPOTENCY_DDL: &str = "
+    CREATE TABLE IF NOT EXISTS escrow_idempotency (
+        key                 TEXT PRIMARY KEY,
+        request_fingerprint TEXT NOT NULL,
+        obligation_id       TEXT NOT NULL,
+        response            TEXT NOT NULL,
+        created_at          TEXT NOT NULL
+    );";
+
 /// Create the escrow obligation table and its guards. Idempotent.
 pub fn ensure_escrow_tables(conn: &Connection) -> Result<(), AppError> {
-    conn.execute_batch(
-        "CREATE TABLE IF NOT EXISTS escrow_obligations (
-            id            TEXT PRIMARY KEY,
-            package_id    TEXT NOT NULL,
-            amount_minor  INTEGER NOT NULL CHECK (amount_minor > 0),
-            currency      TEXT NOT NULL,
-            status        TEXT NOT NULL DEFAULT 'pending_acceptance'
-                          CHECK (status IN ('pending_acceptance','accepted','disputed',
-                                            'checker_approved','instruction_sent','settled','refunded')),
-            maker_id      TEXT,
-            checker_id    TEXT,
-            created_at    TEXT NOT NULL,
-            updated_at    TEXT NOT NULL
-        );
-        CREATE INDEX IF NOT EXISTS idx_escrow_obligations_package
-            ON escrow_obligations(package_id);
-        -- Replay-safe create: one stored response per idempotency key.
-        CREATE TABLE IF NOT EXISTS escrow_idempotency (
-            key                 TEXT PRIMARY KEY,
-            request_fingerprint TEXT NOT NULL,
-            obligation_id       TEXT NOT NULL,
-            response            TEXT NOT NULL,
-            created_at          TEXT NOT NULL
-        );
-        -- FR-012: obligation status only ever moves forward (A7: never to 'released').
-        CREATE TRIGGER IF NOT EXISTS trg_escrow_forward_only
-            BEFORE UPDATE ON escrow_obligations
-            WHEN CASE NEW.status
-                    WHEN 'pending_acceptance' THEN 0
-                    WHEN 'accepted' THEN 1
-                    WHEN 'disputed' THEN 1
-                    WHEN 'checker_approved' THEN 2
-                    WHEN 'instruction_sent' THEN 3
-                    WHEN 'settled' THEN 4
-                    WHEN 'refunded' THEN 4
-                    ELSE 99 END
-               < CASE OLD.status
-                    WHEN 'pending_acceptance' THEN 0
-                    WHEN 'accepted' THEN 1
-                    WHEN 'disputed' THEN 1
-                    WHEN 'checker_approved' THEN 2
-                    WHEN 'instruction_sent' THEN 3
-                    WHEN 'settled' THEN 4
-                    WHEN 'refunded' THEN 4
-                    ELSE 99 END
-            BEGIN
-                SELECT RAISE(ABORT, 'FR-012: escrow status is forward-only');
-            END;",
-    )
+    conn.execute_batch(&format!(
+        "{ESCROW_OBLIGATIONS_TABLE_DDL}
+         {ESCROW_OBLIGATIONS_INDEX_DDL}
+         {ESCROW_IDEMPOTENCY_DDL}
+         {ESCROW_FORWARD_ONLY_TRIGGER_DDL}"
+    ))
     .map_err(|err| AppError::Db(err.to_string()))?;
+
+    let schema = format!(
+        "SELECT COALESCE(sql, '') FROM sqlite_master WHERE type = ?1 AND name = ?2"
+    );
+    let table_sql: String = conn
+        .query_row(&schema, ["table", "escrow_obligations"], |row| row.get(0))
+        .optional()
+        .map_err(|err| AppError::Db(err.to_string()))?
+        .unwrap_or_default();
+    let trigger_sql: String = conn
+        .query_row(
+            &schema,
+            ["trigger", "trg_escrow_forward_only"],
+            |row| row.get(0),
+        )
+        .optional()
+        .map_err(|err| AppError::Db(err.to_string()))?
+        .unwrap_or_default();
+
+    if !table_sql.is_empty() && !table_sql.contains("'refunded'") {
+        rebuild_escrow_obligations_with_refunded(conn)?;
+    } else if !trigger_sql.contains("'refunded'") {
+        recreate_forward_only_trigger_with_refunded(conn)?;
+    }
     Ok(())
+}
+
+fn db_err(err: rusqlite::Error) -> AppError {
+    AppError::Db(err.to_string())
+}
+
+/// SQLite cannot widen a CHECK constraint. Rebuild an older table in one
+/// transaction, copying every obligation; never delete or recreate user data.
+fn rebuild_escrow_obligations_with_refunded(conn: &Connection) -> Result<(), AppError> {
+    in_immediate_transaction(conn, || {
+        const BACKUP_TABLE: &str = "escrow_obligations_pre_refunded";
+        let backup_exists: bool = conn
+            .query_row(
+                "SELECT EXISTS(
+                    SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?1
+                )",
+                [BACKUP_TABLE],
+                |row| row.get(0),
+            )
+            .map_err(db_err)?;
+        if backup_exists {
+            return Err(AppError::Db(format!(
+                "migration backup table {BACKUP_TABLE} already exists"
+            )));
+        }
+
+        conn.execute("DROP TRIGGER IF EXISTS trg_escrow_forward_only", [])
+            .map_err(db_err)?;
+        conn.execute("DROP INDEX IF EXISTS idx_escrow_obligations_package", [])
+            .map_err(db_err)?;
+        conn.execute(
+            &format!("ALTER TABLE escrow_obligations RENAME TO {BACKUP_TABLE}"),
+            [],
+        )
+        .map_err(db_err)?;
+        conn.execute_batch(ESCROW_OBLIGATIONS_TABLE_DDL)
+            .map_err(db_err)?;
+        conn.execute_batch(ESCROW_OBLIGATIONS_INDEX_DDL)
+            .map_err(db_err)?;
+        conn.execute_batch(ESCROW_FORWARD_ONLY_TRIGGER_DDL)
+            .map_err(db_err)?;
+        conn.execute(
+            "INSERT INTO escrow_obligations
+                (id, package_id, amount_minor, currency, status, maker_id, checker_id,
+                 created_at, updated_at)
+             SELECT id, package_id, amount_minor, currency, status, maker_id, checker_id,
+                    created_at, updated_at
+               FROM escrow_obligations_pre_refunded",
+            [],
+        )
+        .map_err(db_err)?;
+        conn.execute(
+            &format!("DROP TABLE {BACKUP_TABLE}"),
+            [],
+        )
+        .map_err(db_err)?;
+        Ok(())
+    })
+}
+
+fn recreate_forward_only_trigger_with_refunded(conn: &Connection) -> Result<(), AppError> {
+    in_immediate_transaction(conn, || {
+        conn.execute("DROP TRIGGER IF EXISTS trg_escrow_forward_only", [])
+            .map_err(db_err)?;
+        conn.execute_batch(ESCROW_FORWARD_ONLY_TRIGGER_DDL)
+            .map_err(db_err)?;
+        Ok(())
+    })
 }
 
 #[derive(Debug, Clone, Deserialize)]

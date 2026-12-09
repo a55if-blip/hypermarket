@@ -544,5 +544,25 @@
 <script src="assets/data.js"></script>
 <script src="assets/live-feed.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/maldiv-emitter.js"></script>
+<script>
+/* Hypermarket OS emitter wiring: every published listing also enters the canonical
+   event ledger (offline-queued in the browser, idempotent by client_event_id).
+   Never blocks the existing local publish flow. */
+document.querySelectorAll("[data-sell-form]").forEach(function (form) {
+  form.addEventListener("submit", function () {
+    try {
+      var fd = new FormData(form);
+      window.MalDivEmit && MalDivEmit("listing_created", {
+        island: String(fd.get("island") || "").toUpperCase(),
+        category: String(fd.get("group") || ""),
+        amount_mvr: fd.get("price") ? Number(fd.get("price")) : null,
+        ref: "sell-form",
+        payload: { title: String(fd.get("title") || "").slice(0, 72), cond: String(fd.get("cond") || ""), kind: String(fd.get("kind") || "good") }
+      });
+    } catch (e) { /* emitter must never break publishing */ }
+  });
+});
+</script>
 </body>
 </html>

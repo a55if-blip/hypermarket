@@ -6,3 +6,6 @@ runOnSave = true
 
 [languages.oxfmt]
 runOnSave = true
+
+[languages.typescript]
+watchProblems = true

@@ -67,6 +67,11 @@ def connect(db_path: Path | str = DEFAULT_DB) -> sqlite3.Connection:
 
 def init_db(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA.read_text())
+    # Additive migration: optional temperature at scan (cold-chain evidence).
+    # Existing DBs gain the column on next init; old rows read NULL.
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(scan_events)")}
+    if "temp_c" not in cols:
+        conn.execute("ALTER TABLE scan_events ADD COLUMN temp_c REAL")
 
 
 def hash_key(key: str) -> str:
@@ -148,7 +153,7 @@ def _parse_iso(s: str) -> datetime:
 def record_scan(conn, *, package_id: str, client_event_id: str, handler_id: str,
                 event_type: str, device_time: str, location_id: str | None = None,
                 lat: float | None = None, lon: float | None = None,
-                note: str | None = None) -> dict:
+                note: str | None = None, temp_c: float | None = None) -> dict:
     """Insert one scan. Idempotent on (package_id, client_event_id)."""
     if event_type not in VALID_EVENTS:
         raise ValueError(f"invalid event_type: {event_type!r}")
@@ -169,10 +174,10 @@ def record_scan(conn, *, package_id: str, client_event_id: str, handler_id: str,
     try:
         conn.execute(
             "INSERT INTO scan_events (id,package_id,client_event_id,handler_id,location_id,"
-            "event_type,device_time,server_time,lat,lon,note,synced_late)"
-            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            "event_type,device_time,server_time,lat,lon,note,synced_late,temp_c)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (eid, package_id, client_event_id, handler_id, location_id,
-             event_type, device_time, server_time, lat, lon, note, late),
+             event_type, device_time, server_time, lat, lon, note, late, temp_c),
         )
     except sqlite3.IntegrityError:
         existing = conn.execute(
@@ -196,7 +201,7 @@ def record_scan(conn, *, package_id: str, client_event_id: str, handler_id: str,
         "event": {
             "id": eid, "package_id": package_id, "event_type": event_type,
             "device_time": device_time, "server_time": server_time,
-            "synced_late": bool(late), "location_id": location_id,
+            "synced_late": bool(late), "location_id": location_id, "temp_c": temp_c,
         },
         "status": status,
     }
@@ -215,7 +220,7 @@ def record_batch(conn, handler_id: str, scans: list[dict]) -> dict:
                 event_type=s["event_type"],
                 device_time=s.get("device_time") or now_iso(),
                 location_id=s.get("location_id"),
-                lat=s.get("lat"), lon=s.get("lon"), note=s.get("note"),
+                lat=s.get("lat"), lon=s.get("lon"), note=s.get("note"), temp_c=s.get("temp_c"),
             )
             (duplicates if r["duplicate"] else accepted).append(s.get("client_event_id"))
         except Exception as exc:  # noqa: BLE001

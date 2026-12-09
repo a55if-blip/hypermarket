@@ -74,9 +74,10 @@ def upsert_product(conn, title: str) -> tuple[str, str]:
 
 
 def _require_source(conn, source: str, source_record=None) -> None:
-    """Central persistence-boundary gate (Phase 3): writes need an approved,
-    unexpired registry source. No bypass switch — internal callers must
-    register+approve their source (audited) or pass an approved record."""
+    """Central persistence-boundary gate (Phase 3): writes need a persistent
+    approved, unexpired registry source. No bypass switch — a caller-supplied
+    record is never authoritative; internal callers must register+approve
+    their source first (audited in `source_events`)."""
     provenance.require_ingestible(conn, source, source_record=source_record)
 
 
@@ -199,8 +200,8 @@ def upsert_service_provider(conn, name: str | None, scope: str | None = None,
     """Insert or update a service provider. Returns the provider id.
 
     Gated like every other store write: `source` must be an approved,
-    unexpired registry source (or a matching approved record, subject to
-    registry authority when a row exists)."""
+    unexpired persistent registry source (a supplied record is never
+    authoritative)."""
     _require_source(conn, source, source_record)
     status = nz.seller_status(name)
     display = (name or "Not stated").strip()

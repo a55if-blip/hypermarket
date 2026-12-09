@@ -487,21 +487,22 @@ def denial_reason(
 ) -> str | None:
     """None when `source` may ingest, else the human-readable denial reason.
 
-    The persistent registry is authoritative: when a registry row exists for
-    `source`, its current status decides — a caller-retained approved record
-    cannot survive a later DB revocation/expiry. A supplied record is only
-    consulted when the source has no registry row (legacy pure callers).
+    The persistent registry is the only authority: a registry row must
+    exist and be currently approved. A caller-supplied `source_record` is
+    never trusted for authorization — with no registry row the source is
+    denied as unregistered, and with a row the row's current status decides
+    (a caller-retained approved record cannot survive DB revocation/expiry,
+    and a fabricated record cannot substitute for registration). Legacy
+    in-memory records enter only through the audited registration paths
+    (`register_approved_source` / `ensure_approved_source`), which persist
+    the source and its approval history before any ingestion.
     """
-    if source_record is not None:
-        if source_record.source != source:
-            return (f"source_record {source_record.source!r} does not match "
-                    f"source {source!r}")
-        db_record = get_source(conn, source)
-        record = db_record if db_record is not None else source_record
-    else:
-        record = get_source(conn, source)
-        if record is None:
-            return f"source {source!r} is not registered"
+    if source_record is not None and source_record.source != source:
+        return (f"source_record {source_record.source!r} does not match "
+                f"source {source!r}")
+    record = get_source(conn, source)
+    if record is None:
+        return f"source {source!r} is not registered"
     if is_ingestible(record, now=now):
         return None
     detail = approval_error(record, now=now)
@@ -516,15 +517,16 @@ def require_ingestible(
     source_record: SourceRecord | None = None,
     now: str | datetime | None = None,
 ) -> SourceRecord:
-    """Return the ingestible record or raise ProvenanceDenied (default-deny)."""
+    """Return the ingestible registry record or raise ProvenanceDenied.
+
+    Default-deny at every persistence boundary: only a currently approved,
+    unexpired persistent registry row qualifies. A supplied `source_record`
+    is accepted for call compatibility (and mismatch checking) but never
+    returned or trusted — unregistered/fabricated records raise here.
+    """
     reason = denial_reason(conn, source, source_record=source_record, now=now)
     if reason is not None:
         raise ProvenanceDenied(reason)
-    db_record = get_source(conn, source)
-    if db_record is not None:
-        return db_record
-    if source_record is not None:
-        return source_record
     record = get_source(conn, source)
-    assert record is not None
+    assert record is not None  # denial_reason passed only for a registry row
     return record

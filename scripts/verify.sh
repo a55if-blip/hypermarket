@@ -54,7 +54,7 @@ rust_n=$(printf '%s\n' "$rust_out" | grep -oE 'test result: ok\. [0-9]+ passed' 
 record "Rust workspace (cargo test)" "$rust_n" "$rust_failed"
 
 for dir in logistics-network tracking aggregator logistics-exceptions demand-planning \
-           live-commerce zero-wazan-kernel research/maldives-online-businesses; do
+           live-commerce zero-wazan-kernel migrations/postgres payments local-commander research/maldives-online-businesses; do
   run_python_dir "$dir"
 done
 

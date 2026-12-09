@@ -46,8 +46,9 @@ def ingest_seller_items(
     now: str | None = None,
 ) -> dict[str, Any]:
     """Ingest seller items. Default-deny: each item's source must be an
-    approved, unexpired registry row (or a matching approved `source_record`);
-    denied items write nothing and are reported as `source_not_approved`."""
+    approved, unexpired persistent registry row (a supplied `source_record`
+    is never authoritative — register first via the audited paths); denied
+    items write nothing and are reported as `source_not_approved`."""
     results: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
     goods_count = 0

@@ -45,6 +45,9 @@ impl FromStr for Store {
 /// any error rolls the whole mutation back, so a row can never commit without
 /// its audit twin. Validation rejections are audited before this boundary and
 /// are intentionally not rolled back.
+///
+/// A failed COMMIT or ROLLBACK never masks the original error: the rollback is
+/// best effort and the caller sees the commit error, or the body's own error.
 pub(crate) fn in_immediate_transaction<T>(
     conn: &Connection,
     body: impl FnOnce() -> Result<T, AppError>,
@@ -52,14 +55,15 @@ pub(crate) fn in_immediate_transaction<T>(
     conn.execute("BEGIN IMMEDIATE", [])
         .map_err(|err| AppError::Db(err.to_string()))?;
     match body() {
-        Ok(value) => {
-            conn.execute("COMMIT", [])
-                .map_err(|err| AppError::Db(err.to_string()))?;
-            Ok(value)
-        }
+        Ok(value) => match conn.execute("COMMIT", []) {
+            Ok(_) => Ok(value),
+            Err(commit_err) => {
+                let _ = conn.execute("ROLLBACK", []);
+                Err(AppError::Db(commit_err.to_string()))
+            }
+        },
         Err(err) => {
-            conn.execute("ROLLBACK", [])
-                .map_err(|err| AppError::Db(err.to_string()))?;
+            let _ = conn.execute("ROLLBACK", []);
             Err(err)
         }
     }
@@ -88,9 +92,15 @@ impl Registry {
 
     /// Open a connection to the store. Reads issue SELECT statements only;
     /// writes are confined to the typed mutation functions.
+    ///
+    /// A busy timeout is installed so writer/writer contention on the WAL
+    /// databases waits instead of failing immediately with `SQLITE_BUSY`.
     pub fn connect(&self, store: Store) -> Result<Connection, AppError> {
         let path = self.path(store)?;
-        Connection::open(path).map_err(|e| AppError::Db(e.to_string()))
+        let conn = Connection::open(path).map_err(|e| AppError::Db(e.to_string()))?;
+        conn.busy_timeout(std::time::Duration::from_secs(5))
+            .map_err(|e| AppError::Db(e.to_string()))?;
+        Ok(conn)
     }
 
     /// Derive table and column metadata from the live database schema.

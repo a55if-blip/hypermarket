@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import normalize as nz
+import provenance
 
 HERE = Path(__file__).parent
 DEFAULT_DB = Path(os.environ.get("AGGREGATOR_DB", HERE / "aggregator.db"))
@@ -72,9 +73,18 @@ def upsert_product(conn, title: str) -> tuple[str, str]:
     return sig, brand
 
 
+def _require_source(conn, source: str, source_record=None) -> None:
+    """Central persistence-boundary gate (Phase 3): writes need an approved,
+    unexpired registry source. No bypass switch — internal callers must
+    register+approve their source (audited) or pass an approved record."""
+    provenance.require_ingestible(conn, source, source_record=source_record)
+
+
 def upsert_offer(conn, *, title: str, price: float | None, seller: str | None,
                  location: str | None = None, url: str | None = None,
-                 source: str = "ibay", condition: str | None = None) -> dict:
+                 source: str = "ibay", condition: str | None = None,
+                 source_record=None) -> dict:
+    _require_source(conn, source, source_record)
     pid, brand = upsert_product(conn, title)
     sid = upsert_seller(conn, seller, island=location)
     oid = offer_id(source, url, title, seller)
@@ -208,8 +218,10 @@ def upsert_service_offering(conn, *, provider_id: str, service_scope: str,
                             title: str, price: float | None,
                             island: str | None = None,
                             url: str | None = None,
-                            source: str = "seller_feed") -> dict:
+                            source: str = "seller_feed",
+                            source_record=None) -> dict:
     """Insert or update a service offering. Returns offer info dict."""
+    _require_source(conn, source, source_record)
     oid = "so_" + hashlib.sha1(
         f"{provider_id}|{service_scope}|{url or ''}|{title}".encode()
     ).hexdigest()[:16]

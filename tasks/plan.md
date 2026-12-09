@@ -1,7 +1,33 @@
 # Implementation Plan: Gap Analysis & Enhancement (Q1=B / Q2=A / Q3=C)
 
 Source spec: `specs/001-gap-analysis-enhancement-plan/spec.md`
-**Not implementing.** `writing-skools`, `careful`, `verification-before-completion`, `systematic-debugging`, `research-ops`, `spec-driven-development`. **Scope Q2=A:** Mal.Div `app/` + `maldives-scraper` + `aggregator`. **Q1=B:** `EPIPE`/`ERR_ABORTED`/`ERR_CONNECTION_RESET` robustness; `EPIPE` already handled in `difyctl`. **Q3=C:** no literal neural engine. **Not claiming industry-standard/go-live/quantum-kernel.**
+
+## Authoritative execution-plan correction (2026-12-08, supersedes "Not implementing" below)
+
+The read-only plan below is preserved as history. Per `docs/agent-ops/leader-agent-handoff.md`
+(broader marketplace build, local implementation authorized) the active milestone is now:
+
+1. **Provenance enforcement at every ingestion boundary** (seller feeds, OSM import,
+   public scraper sync, legacy build) — default-deny for unregistered, pending,
+   rejected, or expired sources; tests must prove it. This is the next engineering build.
+2. Then, in order: unified canonical listing contract → buyer search/comparison →
+   seller/provider workspace + messaging → repair bookings/logistics.
+
+Reconciled again 2026-12-09 against the external audit of remote branch tip `7fdf4e3`:
+that audit inspected GitHub (no local tree, no PRs) — locally, HEAD is the same `7fdf4e3`
+with the provenance/canonical work present as **uncommitted** changes, per the
+stop-before-commit boundary below. The audit's auditability gaps (source category,
+audit timestamps, persistent approval/rejection history) are closed by Milestone R in
+`tasks/todo.md`. Historical "Not implementing" text below is preserved as history only.
+
+Unchanged safety constraints (not superseded): the legacy escrow migration's production
+application stays gated (Task L4: human review + production backup + staging rehearsal);
+no deploy, commit, push, merge, live-data migration, external contact, or spending
+without explicit approval. **Not claiming industry-standard/go-live/quantum-kernel.**
+
+---
+
+**Not implementing (historical, superseded above).** `writing-skools`, `careful`, `verification-before-completion`, `systematic-debugging`, `research-ops`, `spec-driven-development`. **Scope Q2=A:** Mal.Div `app/` + `maldives-scraper` + `aggregator`. **Q1=B:** `EPIPE`/`ERR_ABORTED`/`ERR_CONNECTION_RESET` robustness; `EPIPE` already handled in `difyctl`. **Q3=C:** no literal neural engine. **Not claiming industry-standard/go-live/quantum-kernel.**
 
 ## Overview
 Prioritized, verified slices to close gaps + harden reliability + document plan, without untested changes. `maldives-scraper` already implements COLLECT→FILTER→STORE; `writing-skools` says stop; minimal verified changes only.
@@ -67,3 +93,7 @@ Prioritized, verified slices to close gaps + harden reliability + document plan,
 
 ## Notes
 `spec-driven-development`: human reviews + approves plan before implement. **Not implementing.**
+
+## Authoritative reconciliation note (2026-12-09, unified provenance enforcement)
+
+This section records the currently authorized milestone without overwriting the historical read-only plan above. Per `docs/agent-ops/leader-agent-handoff.md`, local implementation and tests are authorized while commits, pushes, deployment, live-data migration, external contact and spending remain gated. Milestones P/R/U in `tasks/todo.md` are the active provenance work: persistent source registry with approval, rejection, lawful-access fields and append-only audit history; default-deny gates at all four ingestion paths; and regression tests for unregistered, pending, rejected, expired and invalid sources. Later workstreams (canonical listing contract, buyer discovery, seller workspace, repair bookings, logistics, trust/settlement) remain sequenced after provenance.

@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT / "aggregator"))
 sys.path.insert(0, str(ROOT / "zero-wazan-kernel"))
 
 import feed_ingest  # noqa: E402
+import provenance  # noqa: E402
 import store  # noqa: E402
 
 
@@ -17,6 +18,12 @@ class Phase3SellerSubmitTests(unittest.TestCase):
         self.db_path = Path(self.tmp.name) / "agg.db"
         self.conn = store.connect(self.db_path)
         store.init_db(self.conn)
+        for source in ("seller_feed", "seller_csv"):  # default-deny gate
+            rec = provenance.register_source(
+                source=source, lawful_basis="user_consent", retention_days=180,
+                permitted_access=True)
+            provenance.register_approved_source(
+                self.conn, provenance.approve_source(rec, approved_by="ops_lead"))
 
     def tearDown(self) -> None:
         self.conn.close()

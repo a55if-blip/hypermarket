@@ -13,7 +13,16 @@ sys.path.insert(0, str(ROOT / "zero-wazan-kernel"))
 sys.path.insert(0, str(ROOT / "aggregator"))
 
 import event_log  # noqa: E402
+import provenance  # noqa: E402
 import store as agg_store  # noqa: E402
+
+
+def _approve_source(conn, source: str, category: str = "legacy") -> None:
+    rec = provenance.register_source(
+        source=source, lawful_basis="contract", retention_days=365,
+        permitted_access=True, category=category)
+    provenance.register_approved_source(
+        conn, provenance.approve_source(rec, approved_by="ops_lead"))
 
 
 class TestEventDrivenSubstrate(unittest.TestCase):
@@ -104,7 +113,36 @@ class TestEventDrivenSubstrate(unittest.TestCase):
         self.assertEqual(len(dlq), 1)
         self.assertEqual(dlq[0]["event_id"], "outbox_whk_fail")
 
+    def test_projection_rebuild_denies_unregistered_source(self) -> None:
+        event_log.append_event(self.tconn, {
+            "topic": "maldiv.products.offers",
+            "event_id": "sub_unregistered_1",
+            "payload": {"title": "Sneaky Widget", "seller": "Anon", "price_mvr": 10},
+        })
+        result = event_log.rebuild_aggregator_projection(self.tconn, self.aconn)
+        self.assertEqual(result["denied"], 1, result)
+        n = self.aconn.execute("SELECT COUNT(*) FROM offers").fetchone()[0]
+        self.assertEqual(n, 0)
+
+    def test_projection_rebuild_accepts_approved_payload_source(self) -> None:
+        _approve_source(self.aconn, "approved_feed", category="seller_feed")
+        event_log.append_event(self.tconn, {
+            "topic": "maldiv.products.offers",
+            "event_id": "sub_approved_1",
+            "payload": {
+                "title": "Legit Widget", "seller": "Shop", "price_mvr": 42,
+                "island": "male", "source": "approved_feed",
+            },
+        })
+        result = event_log.rebuild_aggregator_projection(self.tconn, self.aconn)
+        self.assertEqual(result["applied"], 1, result)
+        row = self.aconn.execute(
+            "SELECT source FROM offers WHERE id = 'prj_sub_approved_1'").fetchone()
+        self.assertIsNotNone(row)
+        self.assertEqual(row[0], "approved_feed")
+
     def test_projection_rebuild_and_observability(self) -> None:
+        _approve_source(self.aconn, "event_projection")  # default projection source
         event_log.append_event(self.tconn, {
             "topic": "maldiv.sellers.submissions",
             "event_id": "sub_proj_1",

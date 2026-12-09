@@ -37,7 +37,17 @@ from unified_kafka_router import (  # noqa: E402
 
 AGGREGATOR_ROOT = HERE.parent / "aggregator"
 sys.path.insert(0, str(AGGREGATOR_ROOT))
+import provenance  # noqa: E402
 import store  # noqa: E402
+
+
+def _approve_seller_feed(conn) -> None:
+    # Store boundary is default-deny: seed only via an approved registry source.
+    rec = provenance.register_source(
+        source="seller_feed", lawful_basis="contract", retention_days=180,
+        permitted_access=True, category="seller_feed")
+    provenance.register_approved_source(
+        conn, provenance.approve_source(rec, approved_by="ops_lead"))
 
 
 def fresh_agg_db() -> Path:
@@ -51,6 +61,7 @@ def fresh_agg_db() -> Path:
 def seed_offers(db: Path) -> None:
     conn = store.connect(db)
     store.init_db(conn)
+    _approve_seller_feed(conn)
     store.upsert_offer(conn, title="Daikin 12,000 BTU Split AC", price=6500, seller="CoolTech", location="Hulhumalé", source="seller_feed")
     store.upsert_offer(conn, title="Mitsubishi 18,000 BTU Split AC", price=9500, seller="IslandCool", location="Malé", source="seller_feed")
     store.upsert_offer(conn, title="LG Window AC 12,000 BTU", price=None, seller="HomeMart", location="Hulhumalé", source="seller_feed")

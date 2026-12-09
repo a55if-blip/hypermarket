@@ -5,6 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import ingest_osm_services as seed
+import provenance
 
 SCHEMA = HERE / "schema.sql"
 
@@ -26,6 +27,11 @@ def _mirror():
 def _aggregator():
     conn = sqlite3.connect(":memory:")
     conn.executescript(SCHEMA.read_text())
+    rec = provenance.register_source(
+        source="osm_odbl", lawful_basis="public_crawl", retention_days=365,
+        permitted_access=True)
+    provenance.register_approved_source(
+        conn, provenance.approve_source(rec, approved_by="ops_lead"))
     return conn
 
 

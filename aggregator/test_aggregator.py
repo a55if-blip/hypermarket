@@ -2,11 +2,22 @@
 import sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-import normalize as nz, store
+import normalize as nz, provenance, store
+
+def _approve(c, *sources):
+    # Store boundary is default-deny: seed only via approved registry sources.
+    for s in sources:
+        rec = provenance.register_source(
+            source=s, lawful_basis="contract", retention_days=180,
+            permitted_access=True, category="legacy")
+        provenance.register_approved_source(
+            c, provenance.approve_source(rec, approved_by="ops_lead"))
 
 def fresh():
     db = Path(tempfile.mkdtemp()) / "t.db"
-    c = store.connect(db); store.init_db(c); return c
+    c = store.connect(db); store.init_db(c)
+    _approve(c, "ibay", "seller_feed")
+    return c
 
 def test_noise_stripped_same_signature():
     a = nz.signature("Marshall Acton III 3 Speaker - Brown Leather")

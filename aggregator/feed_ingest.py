@@ -12,6 +12,7 @@ import io
 import sqlite3
 from typing import Any
 
+import provenance
 import store
 
 
@@ -41,8 +42,12 @@ def ingest_seller_items(
     conn: sqlite3.Connection,
     items: list[dict[str, Any]],
     default_source: str = "seller_feed",
+    source_record: provenance.SourceRecord | None = None,
+    now: str | None = None,
 ) -> dict[str, Any]:
-    """Ingest a list of seller-submitted good/service dicts into aggregator.db."""
+    """Ingest seller items. Default-deny: each item's source must be an
+    approved, unexpired registry row (or a matching approved `source_record`);
+    denied items write nothing and are reported as `source_not_approved`."""
     results: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
     goods_count = 0
@@ -64,6 +69,13 @@ def ingest_seller_items(
         island = _clean_opt(item.get("island") or item.get("location"))
         url = _clean_opt(item.get("url"))
         source = _clean_opt(item.get("source")) or default_source
+
+        denial = provenance.denial_reason(
+            conn, source, source_record=source_record, now=now)
+        if denial is not None:
+            errors.append({"index": idx, "error": "source_not_approved",
+                           "source": source, "reason": denial})
+            continue
 
         if kind == "service":
             scope = _clean_opt(item.get("scope") or item.get("service_scope")) or "general"
@@ -87,6 +99,7 @@ def ingest_seller_items(
                 island=island,
                 url=url,
                 source=source,
+                source_record=source_record,
             )
             services_count += 1
             results.append({"kind": "service", **res})
@@ -100,6 +113,7 @@ def ingest_seller_items(
                 url=url,
                 source=source,
                 condition=_clean_opt(item.get("condition")),
+                source_record=source_record,
             )
             goods_count += 1
             results.append({"kind": "good", **res})
@@ -117,8 +131,12 @@ def ingest_csv_text(
     conn: sqlite3.Connection,
     csv_text: str,
     default_source: str = "seller_csv",
+    source_record: provenance.SourceRecord | None = None,
+    now: str | None = None,
 ) -> dict[str, Any]:
     """Parse CSV text with header row and ingest into aggregator.db."""
     reader = csv.DictReader(io.StringIO(csv_text.strip()))
     items = [dict(row) for row in reader]
-    return ingest_seller_items(conn, items, default_source=default_source)
+    return ingest_seller_items(
+        conn, items, default_source=default_source,
+        source_record=source_record, now=now)

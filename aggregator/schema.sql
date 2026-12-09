@@ -58,6 +58,39 @@ CREATE TABLE IF NOT EXISTS price_snapshots
     observed_at TEXT NOT NULL
 );
 
+-- Source provenance registry (FR-003): default-deny. Ingestion entry points
+-- require an approved, unexpired row here (see aggregator/provenance.py).
+CREATE TABLE IF NOT EXISTS sources
+(
+    source TEXT PRIMARY KEY,
+    lawful_basis TEXT NOT NULL,
+    retention_days INTEGER NOT NULL,
+    permitted_access INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL CHECK (status IN ('pending', 'approved', 'rejected')),
+    approved_by TEXT,
+    rejection_reason TEXT,
+    expires_at TEXT,
+    category TEXT NOT NULL DEFAULT 'unknown',
+    registered_at TEXT,
+    updated_at TEXT,
+    name TEXT,
+    origin TEXT,
+    approved_at TEXT,
+    revoked_at TEXT
+);
+
+-- Append-only approval/rejection history (auditability): transitions append
+-- events here; the `sources` row keeps only current state.
+CREATE TABLE IF NOT EXISTS source_events
+(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source TEXT NOT NULL,
+    event TEXT NOT NULL CHECK (event IN ('registered', 'approved', 'rejected')),
+    actor TEXT,
+    reason TEXT,
+    created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_offers_product ON offers(product_id);
 CREATE INDEX IF NOT EXISTS idx_offers_seller ON offers(seller_id);
 CREATE INDEX IF NOT EXISTS idx_offers_status ON offers(price_status);
@@ -100,6 +133,28 @@ CREATE TABLE IF NOT EXISTS service_offerings
     source TEXT,
     observed_at TEXT NOT NULL
 );
+
+-- Canonical listing contract view (Priority 3): one row shape for goods and
+-- services over offers/service_offerings. Mirror of aggregator/listings.py UNION_SQL.
+CREATE VIEW IF NOT EXISTS canonical_listings AS
+SELECT 'good:' || o.id AS listing_id, 'good' AS kind, o.id AS record_id,
+       o.title_raw AS title, o.price_mvr AS price_mvr, o.price_status AS price_status,
+       s.name AS seller_name, s.status AS seller_status, o.island AS island,
+       NULL AS atoll, o.url AS url, o.source AS source, o.observed_at AS observed_at,
+       o.condition AS condition, NULL AS scope, o.product_id AS subject_id,
+       p.canonical_name AS subject_name, p.brand AS brand, o.location AS location,
+       NULL AS typical_rate_mvr, NULL AS contact_mobile, NULL AS contact_email,
+       o.product_id AS product_id, NULL AS provider_id
+  FROM offers o
+  JOIN sellers s ON s.id = o.seller_id
+  JOIN products p ON p.id = o.product_id
+UNION ALL
+SELECT 'service:' || o.id, 'service', o.id, o.title_raw, o.price_mvr, o.price_status,
+       pr.name, pr.status, COALESCE(o.island, pr.island), pr.atoll, o.url, o.source,
+       o.observed_at, NULL, o.service_scope, pr.id, pr.name, NULL, NULL,
+       pr.typical_rate_mvr, pr.contact_mobile, pr.contact_email, NULL, pr.id
+  FROM service_offerings o
+  JOIN service_providers pr ON pr.id = o.provider_id;
 
 CREATE INDEX IF NOT EXISTS idx_service_offerings_provider ON service_offerings(provider_id);
 CREATE INDEX IF NOT EXISTS idx_service_offerings_scope ON service_offerings(service_scope);

@@ -12,14 +12,24 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import provenance  # noqa: E402
 import store  # noqa: E402
 import feed_import  # noqa: E402
+
+
+def _approve(conn, source="seller_feed"):
+    rec = provenance.register_source(
+        source=source, lawful_basis="contract", retention_days=180,
+        permitted_access=True)
+    provenance.register_approved_source(
+        conn, provenance.approve_source(rec, approved_by="ops_lead"))
 
 
 def fresh() -> Path:
     db = Path(tempfile.mkdtemp()) / "feed.db"
     conn = store.connect(db)
     store.init_db(conn)
+    _approve(conn)  # ingestion is default-deny: happy paths need an approved source
     conn.close()
     return db
 

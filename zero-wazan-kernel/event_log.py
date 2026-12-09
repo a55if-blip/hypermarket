@@ -13,9 +13,18 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 import uuid
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
+
+# Provenance gate lives with the aggregator (sibling of zero-wazan-kernel/).
+_AGGREGATOR = Path(__file__).resolve().parent.parent / "aggregator"
+if str(_AGGREGATOR) not in sys.path:
+    sys.path.insert(0, str(_AGGREGATOR))
+
+import provenance  # noqa: E402
 
 ENVELOPE_VERSION = 1
 
@@ -412,8 +421,16 @@ def rebuild_aggregator_projection(
     *,
     consumer_id: str = "aggregator_projection",
     from_start: bool = False,
+    source_record=None,
+    now=None,
 ) -> Dict[str, int]:
-    """Project `events` into aggregator.db idempotently using processed_events."""
+    """Project `events` into aggregator.db idempotently using processed_events.
+
+    Provenance-gated: an event's payload `source` (default
+    `event_projection`) must be an approved registry source or the event is
+    denied (counted in `denied`, nothing written). Denied events are marked
+    processed; approve the source and call with `from_start=True` to replay.
+    """
     ensure_event_tables(tracking_conn)
     if from_start:
         tracking_conn.execute("DELETE FROM processed_events WHERE consumer_id = ?", (consumer_id,))
@@ -428,6 +445,7 @@ def rebuild_aggregator_projection(
     events = replay_events(tracking_conn, after_seq=after_seq, limit=1000)
     applied = 0
     skipped = 0
+    denied = 0
     max_seq = after_seq
 
     for ev in events:
@@ -440,6 +458,14 @@ def rebuild_aggregator_projection(
             p = ev["payload"]
             title = p.get("title") or p.get("title_raw")
             if isinstance(title, str) and title.strip():
+                source = str(p.get("source") or "event_projection").strip() \
+                    or "event_projection"
+                denial = provenance.denial_reason(
+                    agg_conn, source, source_record=source_record, now=now)
+                if denial is not None:
+                    denied += 1
+                    skipped += 1
+                    continue
                 seller_name = str(p.get("seller") or p.get("seller_name") or "Mal.Div Seller").strip()
                 seller_id = f"sel_{abs(hash(seller_name)) % 10**10}"
                 agg_conn.execute(
@@ -476,7 +502,7 @@ def rebuild_aggregator_projection(
                         price_status,
                         p.get("condition") or "New",
                         p.get("island"),
-                        "event_projection",
+                        source,
                         ev["occurred_at"],
                     ),
                 )
@@ -485,7 +511,8 @@ def rebuild_aggregator_projection(
     if max_seq > after_seq:
         ack_consumer_offset(tracking_conn, consumer_id, max_seq)
 
-    return {"applied": applied, "skipped": skipped, "last_seq": max_seq}
+    return {"applied": applied, "skipped": skipped, "denied": denied,
+            "last_seq": max_seq}
 
 
 def get_observability(conn: sqlite3.Connection) -> Dict[str, Any]:

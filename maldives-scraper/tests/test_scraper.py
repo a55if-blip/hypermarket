@@ -86,6 +86,13 @@ def test_storage_feeds_aggregator():
     from storage.sqlite_sync import sync
 
     db = Path(tempfile.mkdtemp()) / "agg.db"
+    import provenance as _prov  # default-deny gate: approve the dhivo source first
+    _c = agg.connect(db); agg.init_db(_c)
+    _rec = _prov.register_source(source="dhivo", lawful_basis="public_crawl",
+                                 retention_days=180, permitted_access=True)
+    _prov.register_approved_source(
+        _c, _prov.approve_source(_rec, approved_by="ops_lead"))
+    _c.close()
     items = [
         {"name": "Test Widget", "price_mvr": 250.0, "seller": "ShopA",
          "url": "https://x/1", "source": "dhivo"},

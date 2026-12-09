@@ -14,7 +14,10 @@ import argparse
 import sqlite3
 import sys
 
+import provenance
 import store
+
+SOURCE = "osm_odbl"
 
 SCOPE_BY_FCLASS = {
     "pharmacy": "Pharmacy",
@@ -40,7 +43,11 @@ def mirror_rows(mirror: sqlite3.Connection, limit: int | None = None) -> list[tu
 
 
 def ingest(mirror: sqlite3.Connection, aggregator: sqlite3.Connection,
-           limit: int | None = None) -> dict:
+           limit: int | None = None, source_record=None, now=None) -> dict:
+    """Seed OSM services. Default-deny: raises ProvenanceDenied before any
+    write unless `osm_odbl` is approved (or a matching approved record given)."""
+    provenance.require_ingestible(
+        aggregator, SOURCE, source_record=source_record, now=now)
     providers: set[str] = set()
     offering_ids: set[str] = set()
     skipped = 0
@@ -62,7 +69,8 @@ def ingest(mirror: sqlite3.Connection, aggregator: sqlite3.Connection,
             price=None,
             island=None,
             url=None,
-            source="osm_odbl",
+            source=SOURCE,
+            source_record=source_record,
         )
         providers.add(provider_id)
         offering_ids.add(result["offering_id"])
@@ -75,10 +83,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mirror", required=True)
     parser.add_argument("--aggregator", required=True)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--lawful-basis", help="With --approved-by/--retention-days/--permitted-access: register+approve osm_odbl")
+    parser.add_argument("--retention-days", type=int)
+    parser.add_argument("--permitted-access", action="store_true")
+    parser.add_argument("--approved-by", help="Named operator approving osm_odbl")
+    parser.add_argument("--expires-at")
+    parser.add_argument("--category", default="osm", choices=sorted(provenance.CATEGORIES), help="Source category recorded in the registry")
     args = parser.parse_args(argv)
     mirror = sqlite3.connect(f"file:{args.mirror}?mode=ro", uri=True)
     aggregator = sqlite3.connect(args.aggregator)
     try:
+        if args.approved_by:
+            if not (args.lawful_basis and args.retention_days and args.permitted_access):
+                parser.error("--approved-by requires --lawful-basis, --retention-days and --permitted-access")
+            provenance.ensure_approved_source(
+                aggregator, SOURCE, lawful_basis=args.lawful_basis,
+                retention_days=args.retention_days, permitted_access=True,
+                approved_by=args.approved_by, expires_at=args.expires_at, category=args.category)
         print(ingest(mirror, aggregator, args.limit))
     finally:
         mirror.close()
